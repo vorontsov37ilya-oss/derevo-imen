@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дерево имён — живой атлас происхождения</title>
+<meta name="theme-color" content="#102720">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Alegreya+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+
+/*
+VOICE: сказочный ночной сад, тёплый и любопытный — игра, а не учебник.
+IDEA: живое родословное дерево имени, которое посетитель сам выращивает и распускает ответами.
+PICTURE: иллюстрированное дерево, собранное из данных: корни = язык-источник, ветви = языки-посредники, листья-карточки = формы имени.
+COLOUR and TYPE: ночная бирюза + зелень кроны + золото светлячков; карточки цветом семьи языков. Forum для имён, Alegreya Sans для текста.
+LAYOUT: сцена с деревом слева, панель игры справа; на телефоне сцена сверху, панель под ней.
+*/
+:root{color-scheme:dark;--bg:#0B1C26;--bg2:#10303A;--ink:#F1ECDD;--soft:#B9CBC3;--mute:#86A096;--panel:rgba(12,34,42,.86);--line:rgba(241,236,221,.14);--gold:#E8B84E;--gold2:#F6D58A;--ok:#7FD69B;--bad:#F08A7A;
+--c-lat:#9ED6B4;--c-sla:#F2C46B;--c-grk:#A6CBFA;--c-sem:#F4987F;--c-cal:#CDB5F2;
+--f-d:'Forum','Times New Roman',serif;--f-b:'Alegreya Sans','Segoe UI',system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:radial-gradient(120% 80% at 35% 30%,#143A44 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.5 var(--f-b);overflow-x:clip;min-height:100vh}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a{color:var(--gold2)}
+.top{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:0}
+.logo b{font:400 30px/1 var(--f-d);letter-spacing:.01em}
+.nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.nav button{background:none;border:1px solid transparent;border-radius:999px;padding:8px 14px;color:var(--soft);cursor:pointer;min-height:40px}
+.nav button:hover{color:var(--ink);border-color:var(--line)}
+.nav button[aria-current=true]{background:var(--ink);color:#0B1C26;font-weight:700}
+
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:clamp(12px,2vw,24px) max(3vw,16px);max-width:1500px;margin:0 auto;align-items:center}
+.scene{position:relative}
+.scene svg{display:block;width:100%;height:auto;overflow:visible}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.4vw,32px);box-shadow:0 30px 80px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.ch{color:var(--gold);font-weight:700;font-size:15px;margin:0 0 6px}
+h1,h2{font:400 clamp(36px,4.2vw,52px)/1.05 var(--f-d);margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(30px,3.4vw,42px)}
+.lead{color:var(--soft);margin:0 0 18px;max-width:46ch}
+.field{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px;position:relative}
+.field input{flex:1 1 200px;min-height:52px;font-size:20px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.06)}
+.field input:focus{border-color:var(--gold);outline:none}
+.btn{min-height:48px;border:0;border-radius:14px;padding:10px 20px;background:var(--gold);color:#1B1608;font-weight:800;cursor:pointer;font-size:17px}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink);font-weight:700}
+.btn.ghost:hover{border-color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px;color:var(--soft)}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--gold);color:var(--ink)}
+.note{font-size:15px;color:var(--mute);margin:10px 0 0}
+.sugg{position:absolute;left:0;right:0;top:100%;z-index:5;background:#10303A;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.sugg button{display:flex;justify-content:space-between;gap:10px;width:100%;padding:10px 16px;border:0;background:none;text-align:left;cursor:pointer}
+.sugg button:hover,.sugg button.act{background:rgba(232,184,78,.14)}
+.sugg small{color:var(--mute)}
+.prog{display:flex;gap:5px;margin:4px 0 16px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.ok{background:var(--ok)}.prog i.bad{background:var(--bad)}.prog i.cur{background:var(--gold)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.q{font-size:21px;margin:8px 0 16px}
+.q b{color:var(--gold2);font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:56px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);font-size:20px;font-weight:700;cursor:pointer;text-align:left;padding:10px 16px;transition:transform .12s,border-color .12s}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:rgba(127,214,155,.16)}
+.opt.wrong{border-color:var(--bad);background:rgba(240,138,122,.16)}
+.fb{margin-top:14px;min-height:1.5em;color:var(--soft)}
+.fb b.y{color:var(--ok)}.fb b.n{color:var(--bad)}
+.big{font:400 clamp(64px,8vw,92px)/1 var(--f-d);color:var(--gold2);font-variant-numeric:tabular-nums}
+dl.facts{display:grid;gap:10px;margin:14px 0 0}
+dl.facts dt{font-size:14px;color:var(--mute)}
+dl.facts dd{margin:0}
+.fact{border-left:3px solid var(--gold);padding-left:12px;color:var(--soft)}
+.tally{display:grid;gap:8px;margin:14px 0}
+.tally div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+.tally b{font-variant-numeric:tabular-nums}
+.survey{margin-top:18px;padding:16px;border-radius:16px;background:rgba(232,184,78,.1);border:1px solid rgba(232,184,78,.35)}
+.band{padding:clamp(20px,3vw,40px) max(3vw,16px);max-width:1500px;margin:0 auto}
+
+
+
+
+.dot{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);justify-content:center;margin-top:4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+footer{border-top:1px solid var(--line);padding:22px max(3vw,16px) 34px;color:var(--mute);font-size:15px;max-width:1500px;margin:0 auto}
+/* svg */
+.tl{font:500 15px var(--f-b);fill:#CFE0D8;paint-order:stroke;stroke:#0B1C26;stroke-width:4px;stroke-linejoin:round}
+.bn{font:800 22px var(--f-b);fill:#10261E;text-anchor:middle}
+.bl{font:500 13.5px var(--f-b);fill:rgba(16,38,30,.78);text-anchor:middle}
+.lf{cursor:default}.lf.open{cursor:pointer}
+.lf.miss rect{opacity:.55}
+.lf.ask .ring{opacity:1;animation:pulse 1.2s ease-in-out infinite}
+.lf.hl .ring{stroke:var(--gold2);stroke-width:4;opacity:1}
+.gw{transform-box:view-box;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+.fly{animation:fly 5s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scale(0);opacity:0}}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+@keyframes pulse{50%{stroke-width:7;opacity:.4}}
+@keyframes fly{to{transform:translate(8px,-14px);opacity:.25}}
+@media (prefers-reduced-motion:reduce){.gw,.pop,.fly,.lf.ask .ring{animation:none}}
+@media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.panel{order:2}}
+@media (max-width:900px){.stage.is-home .panel{order:-1}}
+@media (max-width:700px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 16px 6px}.nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.nav button{flex:none}}
+@media (max-width:520px){.opt{font-size:18px;min-height:52px;padding:8px 12px}.logo b{font-size:25px}.nav button{padding:6px 12px;font-size:15px;min-height:38px}.panel{padding:18px;border-radius:18px}.q{font-size:19px}.legend{font-size:13px}body{font-size:16px}}
+#tree.compact .bn{font-size:30px}#tree.compact .bl{font-size:18px}#tree.compact .tl{display:none}
+
+/* ---- v2: ранги, главы, игры, карточки ---- */
+#rank{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:40px}
+#rank:hover{border-color:var(--gold)}
+.rk{font-weight:800;color:var(--gold2);white-space:nowrap}.lv{color:var(--soft);font-size:14px;white-space:nowrap}
+.rb{width:64px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;display:block}.rb b{display:block;height:100%;background:linear-gradient(90deg,#78BF73,var(--gold))}
+.chead{display:flex;gap:12px;align-items:center;margin-bottom:14px}.chead .ch{margin:0}
+.cnum{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50% 6px 50% 6px;background:linear-gradient(135deg,#F6D58A,#C98A10);color:#1B1608;font:400 26px/1 var(--f-d);box-shadow:0 6px 18px rgba(232,184,78,.3)}
+.ctitle{font:400 28px/1.1 var(--f-d)}
+.result{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:4px 0 6px}.big small{font-size:.45em;color:var(--mute)}
+.stars{display:inline-flex;gap:2px}.stars i{font-style:normal;color:#2E4248;font-size:26px;line-height:1}.stars i.on{color:var(--gold);text-shadow:0 0 12px rgba(232,184,78,.6)}
+.opt.right{animation:glow .9s}.opt.wrong,.step.shake{animation:shake .4s}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(127,214,155,.7)}100%{box-shadow:0 0 0 16px rgba(127,214,155,0)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#arena{position:relative;aspect-ratio:1200/860;border-radius:24px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;border:1px solid var(--line);
+ background:radial-gradient(60% 40% at 50% 0%,rgba(232,184,78,.16),transparent 70%),linear-gradient(180deg,#0E2630,#123A3F 70%,#1B2C22)}
+#arena::before{content:"";position:absolute;left:-5%;right:-5%;top:-40px;height:110px;pointer-events:none;
+ background:radial-gradient(circle at 5% 40%,#2FA352 0 46px,transparent 47px),radial-gradient(circle at 16% 20%,#248A47 0 58px,transparent 59px),radial-gradient(circle at 30% 45%,#45BA60 0 44px,transparent 45px),radial-gradient(circle at 44% 15%,#1C6B3A 0 62px,transparent 63px),radial-gradient(circle at 58% 40%,#2FA352 0 50px,transparent 51px),radial-gradient(circle at 72% 18%,#45BA60 0 56px,transparent 57px),radial-gradient(circle at 86% 42%,#248A47 0 50px,transparent 51px),radial-gradient(circle at 97% 20%,#2FA352 0 52px,transparent 53px)}
+#arena::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;pointer-events:none;background:radial-gradient(70% 100% at 50% 100%,#3C2D1E,transparent 70%)}
+.idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:20px}
+.idle span{color:var(--soft);font-size:18px}.idle b{font:400 clamp(56px,9vw,110px)/1 var(--f-d);color:var(--gold2);text-shadow:0 0 30px rgba(232,184,78,.4)}.idle em{font-style:normal;color:var(--soft)}
+.fl{position:absolute;left:0;top:0;width:156px;height:76px;border:0;border-radius:72% 6px 72% 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#10261E;cursor:pointer;touch-action:manipulation;box-shadow:0 10px 22px rgba(0,0,0,.35),inset 0 -6px 0 rgba(0,0,0,.08);will-change:transform;padding:0 12px}
+.fl b{font:800 20px/1.05 var(--f-b);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl small{font:600 12px var(--f-b);opacity:.72}
+.fl.got{animation:got .5s forwards}.fl.bad{animation:bad .5s forwards}
+@keyframes got{to{opacity:0;filter:brightness(1.8) drop-shadow(0 0 18px #F6D58A)}}@keyframes bad{0%,60%{background:#F08A7A}to{opacity:0;background:#F08A7A}}
+.timer{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0 12px}.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#78BF73,var(--gold))}
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--soft)}.hud b{font:400 38px/1 var(--f-d);color:var(--gold2)}
+.lives{display:flex;gap:6px}.lives i{width:24px;height:24px;border-radius:0 100% 0 100%;background:#2E4248;display:block}.lives i.on{background:#78BF73;box-shadow:0 0 10px rgba(120,191,115,.6)}
+.steps{display:grid;gap:10px}
+.step{display:flex;align-items:center;gap:12px;text-align:left;min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);padding:8px 16px;cursor:pointer}
+.step b{font-size:20px}.step small{color:var(--mute);margin-left:auto;font-size:14px}.step:hover:not(:disabled){border-color:var(--gold)}
+.step.done{border-color:var(--ok);background:rgba(127,214,155,.12);cursor:default}.step .no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ok);color:#10261E;font-weight:800;flex:none}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.bhead h2{margin:0}
+.sumup{display:flex;align-items:center;gap:10px;background:none;border:1px solid var(--line);border-radius:999px;padding:5px 16px 5px 5px;cursor:pointer;color:var(--soft)}.sumup b{color:var(--gold2)}.sumup:hover{border-color:var(--gold)}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.chcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
+.chcard:hover{transform:translateY(-3px);border-color:rgba(232,184,78,.5)}
+.chcard h3{font:400 27px/1.1 var(--f-d);margin:6px 0 0}.chcard p{margin:0;color:var(--soft);font-size:15px;flex:1}.chtop{display:flex;justify-content:space-between;align-items:center}.chcard .btn{align-self:flex-start;margin-top:8px}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:16px}
+.ncard{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;min-height:156px;transition:transform .15s,border-color .15s}
+.ncard:hover{border-color:var(--gold);transform:translateY(-2px)}.ncard.seen{border-color:rgba(232,184,78,.35)}
+.ncard b{font:400 32px/1.05 var(--f-d)}.nt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.nm2{color:var(--soft);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ncard small{color:var(--mute);margin-top:auto}
+.ncardx{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px)}
+.ncardx header{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}.nm{font-size:clamp(48px,6vw,72px);margin:0}
+.rootbox{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#2B1D12;border:1.5px solid var(--gold);border-radius:16px;padding:14px 22px}
+.rootbox small{color:var(--mute)}.rootbox b{font:400 34px/1.1 var(--f-d)}.rootbox span{color:var(--gold2);font-size:22px}.rootbox em{font-style:normal;color:var(--soft);font-size:14px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:20px}
+.trail{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.trail span{display:inline-flex;flex-direction:column;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:700}
+.trail small{font-weight:400;color:var(--mute);font-size:12px}.trail i{font-style:normal;color:var(--gold)}
+.fq{margin:0;font:400 23px/1.35 var(--f-d);border-left:3px solid var(--gold);padding-left:16px;color:var(--ink)}
+.h3{font:400 30px var(--f-d);margin:28px 0 12px}
+.fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.fams section{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.fams h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;color:var(--soft)}
+.fm{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.fm span{color:var(--mute);font-size:14px}.fm b{text-align:right}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;margin:18px 0 6px}
+.rung{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 4px;border-radius:14px;border:1px solid var(--line);opacity:.5}
+.rung.on{opacity:1}.rung.cur{border-color:var(--gold);background:rgba(232,184,78,.1)}.rung b{font-size:14px}.rung small{font-size:12px;color:var(--mute)}
+.medals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 24px}
+.mcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 12px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.mcard.on{border-color:rgba(232,184,78,.5);background:radial-gradient(circle at 50% 30%,rgba(232,184,78,.16),transparent 70%)}
+.mcard small{color:var(--mute);font-size:13px}.mcard:not(.on) b{color:var(--mute)}
+#toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:14px;background:#10303A;border:1px solid rgba(232,184,78,.55);border-radius:18px;padding:12px 18px 12px 12px;box-shadow:0 20px 50px rgba(0,0,0,.5);transform:translateY(150%);opacity:0;transition:transform .45s cubic-bezier(.2,1.2,.4,1),opacity .3s;max-width:min(380px,calc(100vw - 32px));pointer-events:none}
+#toast.show{transform:none;opacity:1}#toast small{display:block;color:var(--gold);font-weight:700;font-size:13px}#toast b{display:block;font:400 24px/1.1 var(--f-d)}#toast span{color:var(--soft);font-size:14px}
+.rkbig{flex:none;display:block;width:52px;height:52px;border-radius:50% 6px 50% 6px;background:linear-gradient(135deg,#9BE38A,#1C6B3A)}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:55}
+#confetti i{position:absolute;top:-24px;width:14px;height:14px;border-radius:0 100% 0 100%;animation:drop linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(var(--r))}}
+.survey .btn{text-decoration:none;display:inline-flex;align-items:center}
+@media (max-width:900px){.medals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.medals{grid-template-columns:repeat(2,minmax(0,1fr))}.logo b{font-size:23px}}
+@media (max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){#rank{grid-row:1;grid-column:2;padding:6px 12px}}
+@media (max-width:640px){#arena{aspect-ratio:4/5}}
+@media (max-width:560px){.fl{width:124px;height:64px}.fl b{font-size:17px}}
+@media (max-width:440px){.rb{display:none}.lv{font-size:13px}.ctitle{font-size:24px}.ncard b{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.opt.right,.opt.wrong,.step.shake{animation:none}#toast{transition:none}}
+
+/* Редизайн: ботанический атлас */
+:root{--bg:#081a18;--bg2:#122e28;--ink:#f7f1df;--soft:#c4d2c3;--mute:#a1b5a8;--panel:#112923;--line:rgba(193,218,194,.17);--gold:#edc879;--gold2:#ffe0a0;--f-b:'Alegreya Sans','Segoe UI',sans-serif}
+body{background:radial-gradient(ellipse at 18% 18%,#203f31 0,transparent 48%),radial-gradient(ellipse at 95% 55%,#26372b 0,transparent 38%),#081a18;min-height:100vh}
+.top{position:sticky;top:0;z-index:20;background:#0b211deF;backdrop-filter:blur(20px);padding:16px max(3vw,20px);gap:12px 24px}.logo b{font-size:30px}.nav{justify-content:center;gap:3px}.nav button{font-size:15px;padding:8px 11px}.nav button[aria-current=true]{background:#dce7cf;color:#17342a}.nav button:hover{background:#ffffff0b}.stage{gap:26px;padding-top:34px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}.scene{border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at 50% 37%,#28533b66,transparent 62%),linear-gradient(155deg,#102c26,#0a201d);padding:20px 12px 16px;box-shadow:inset 0 0 70px #0002;overflow:hidden}.scene:before{content:'БОТАНИЧЕСКИЙ АТЛАС  /  ЖИВАЯ КАРТА ИМЁН';font-size:10px;letter-spacing:.18em;color:var(--mute);display:block;text-align:center;margin:0 0 4px}.scene svg{max-height:650px}.panel{padding:clamp(22px,3vw,42px);border-radius:28px;background:linear-gradient(145deg,#19372e,#102720);box-shadow:0 24px 70px #0003}.is-home .panel{background:transparent;border:0;box-shadow:none;padding:clamp(16px,2.4vw,36px)}.is-home h1{font-size:clamp(43px,4.7vw,72px);line-height:.98;letter-spacing:-.035em;margin:18px 0 22px}.eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}.eyebrow:before{content:'';height:1px;width:28px;background:var(--gold)}.is-home .lead{font-size:20px;line-height:1.45;margin-bottom:26px}.is-home .field{display:grid;grid-template-columns:1fr;gap:10px}.field input{background:#091e19;border-color:#75977a66;min-height:56px}.btn{background:linear-gradient(135deg,#ffe1a0,#d6ad58);border-radius:12px;box-shadow:0 5px 16px #0002;transition:transform .18s,filter .18s}.btn:hover{filter:brightness(1.09);transform:translateY(-2px)}.btn.ghost{box-shadow:none}.is-home .btn{min-height:56px}.chip{background:#17332b;border-color:#9bbf9d33}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}.stats div{display:flex;flex-direction:column}.stats b{font:400 33px/1 var(--f-d);color:var(--gold2)}.stats span{font-size:13px;color:var(--mute)}.band{padding-top:30px;padding-bottom:38px}.chgrid{gap:14px;grid-template-columns:repeat(5,minmax(0,1fr))}.chcard{background:linear-gradient(155deg,#1b392e,#102720);border-radius:20px;padding:20px;min-height:245px}.chcard h3{font-size:29px}.chcard .btn{width:100%;margin-top:16px}.cnum{border-radius:16px 4px 16px 4px}.chcard:nth-child(2) .cnum{background:#b4d7ac}.chcard:nth-child(3) .cnum{background:#c9c4e9}.chcard:nth-child(4) .cnum{background:#efac87}.chcard:nth-child(5) .cnum{background:#a9ced9}.ncard,.ncardx,.mcard,.fams section{background:linear-gradient(145deg,#1a342b,#102720)}.ncard{min-height:178px}.ncard:hover{box-shadow:0 10px 24px #0004}.cat{gap:16px}.opt,.step{background:#0b211b;border-color:#a6c5a43d}.opt:hover:not(:disabled),.step:hover:not(:disabled){background:#254535}.legend{padding:10px 12px 0;border-top:1px solid var(--line)}footer{font-size:14px}.tools{display:flex;gap:8px;justify-content:center;margin-top:10px}.tools button{background:#0b211d;border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;color:var(--soft)}.tools button:hover{border-color:var(--gold)}.scene:fullscreen{background:#102c26;display:flex;flex-direction:column;justify-content:center;align-items:center}.scene:fullscreen svg{max-height:85vh;width:auto;max-width:100%}.scene:fullscreen .legend{width:100%}.scene:fullscreen:before{display:none}
+@media(max-width:1100px){.chgrid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.top{gap:8px 14px}.nav{justify-content:flex-start}}@media(max-width:900px){.stage{grid-template-columns:1fr;padding-top:18px}.is-home .panel{padding:12px 4px}.is-home h1{font-size:clamp(43px,8vw,64px)}.scene svg{max-height:none}.scene{padding:14px 6px}.is-home .field{grid-template-columns:1fr auto}}@media(max-width:520px){.is-home .field{grid-template-columns:1fr}.chgrid{grid-template-columns:1fr 1fr;gap:9px}.chcard{padding:13px;min-height:220px}.chcard h3{font-size:24px}.chcard .btn{padding:8px}.top{padding:10px 12px}.logo b{font-size:24px}.panel{padding:19px}.scene:before{font-size:9px}.stats b{font-size:29px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="mg" cx=".35" cy=".3"><stop offset="0" stop-color="#FBE7A8"/><stop offset=".55" stop-color="#E8B84E"/><stop offset="1" stop-color="#9A6A0C"/></radialGradient></defs></svg>
+<header class="top">
+  <button class="logo" data-go="home" aria-label="На главную">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="12" r="10" fill="#2FA352"/><circle cx="10" cy="15" r="6" fill="#45BA60"/><circle cx="24" cy="15" r="6" fill="#248A47"/><path d="M15 33V18l-4-4m6 4 5-4m-5 4v15" stroke="#8C6844" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="17" cy="9" r="2.4" fill="#E8B84E"/></svg>
+    <b>Дерево имён</b>
+  </button>
+  <nav class="nav" aria-label="Разделы">
+    <button data-go="tree">1. Дерево</button>
+    <button data-go="kin">2. Родня</button>
+    <button data-go="pairs">3. Двойники</button>
+    <button data-go="fall">4. Листопад</button>
+    <button data-go="path">5. Путь</button>
+    <button data-go="names">Имена</button>
+    <button data-go="awards">Награды</button>
+  </nav>
+  <button id="rank" title="Ранг и награды"></button>
+</header>
+
+<main>
+  <div class="stage" id="stage">
+    <section class="scene" aria-label="Сцена">
+      <svg id="tree" viewBox="0 0 1200 860" role="img" aria-label="Родословное дерево имени"></svg>
+      <div id="arena" hidden></div>
+      <div class="legend" id="legend"></div><div class="tools" id="sceneTools"><button id="expandTree" type="button">⛶ На весь экран</button><button id="saveTree" type="button">↓ Сохранить дерево</button></div>
+    </section>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <section class="band" id="chapters" hidden></section>
+  <section class="band" id="cardBand" hidden></section>
+  <section class="band" id="names" hidden>
+    <h2>Имена нашей группы</h2>
+    <p class="lead">Карточка каждого имени: откуда оно пришло, что значит, как добралось до русского языка и как звучит в других странах. Плюс Татьяна, Наталья и Зарина.</p>
+    <div class="field" style="max-width:520px"><input id="qAll" placeholder="Найти имя на любом языке" autocomplete="off" aria-label="Поиск имени"></div>
+    <div class="chips" id="famChips"></div>
+    <div class="cat" id="cat"></div>
+  </section>
+  <section class="band" id="awardsBand" hidden></section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="confetti" aria-hidden="true"></div>
+
+<footer>
+  <p>Проект «Дерево имён» · Амирхан Шхацев и Илья Воронцов, РАНХиГС, 2026. Помогите проекту: <a href="https://forms.yandex.ru/u/6afcaba5ba5f025fddbffbe5" target="_blank" rel="noopener">пройдите опрос о вашем имени</a> (3 минуты).</p>
+  <p>Источники: Петровский Н. А. «Словарь русских личных имён»; Суперанская А. В. «Словарь русских имён»; Гафуров А. «Имя и история»; сайт <a href="https://www.behindthename.com" target="_blank" rel="noopener">Behind the Name</a>. Этимологии упрощены; у некоторых имён происхождение спорно — это указано в карточке. Формы на языках с нелатинским письмом даны в русской транскрипции.</p>
+</footer>
+
+<script>
+/* ---------- языки ---------- */
+// code: [название, семья, голос для озвучки]
+const LANGS = {
+  heb:['древнееврейский','sem'], arc:['арамейский','sem'], he:['иврит','sem'], ar:['арабский','sem'],
+  grc:['древнегреческий','grk'], el:['греческий','grk'],
+  lat:['латынь','lat','it-IT'], fr:['французский','lat','fr-FR'], es:['испанский','lat','es-ES'], it:['итальянский','lat','it-IT'], pt:['португальский','lat','pt-PT'], ro:['румынский','lat','ro-RO'],
+  gem:['древнегерманский','lat'], non:['древнескандинавский','lat'], ang:['древнеанглийский','lat'],
+  en:['английский','lat','en-GB'], de:['немецкий','lat','de-DE'], nl:['нидерландский','lat','nl-NL'], sv:['шведский','lat','sv-SE'], no:['норвежский','lat','nb-NO'], da:['датский','lat','da-DK'], is:['исландский','lat','is-IS'],
+  ga:['ирландский','lat','ga-IE'], gd:['гэльский','lat'], cy:['валлийский','lat','cy-GB'], fi:['финский','lat','fi-FI'], hu:['венгерский','lat','hu-HU'],
+  cu:['церковнославянский','sla'], sla:['древнерусский','sla'], ru:['русский','sla','ru-RU'], uk:['украинский','sla','uk-UA'], be:['белорусский','sla'], bg:['болгарский','sla','bg-BG'], sr:['сербский','sla','sr-RS'], hr:['хорватский','sla','hr-HR'], bs:['боснийский','sla','bs-BA'], pl:['польский','sla','pl-PL'], cs:['чешский','sla','cs-CZ'], sk:['словацкий','sla','sk-SK'],
+  peo:['древнеперсидский','sem'], ka:['грузинский','grk'], hy:['армянский','grk'],
+  tur:['тюркский','sem'], tr:['турецкий','sem','tr-TR'], az:['азербайджанский','sem'], tt:['татарский','sem'], kk:['казахский','sem','kk-KZ'], uz:['узбекский','sem'], fa:['персидский','sem'],
+  cal:['перевод смысла','cal'], par:['смысловые параллели','cal'], wrd:['слова того же корня','cal']
+};
+const FAM = {lat:'Романские и германские', sla:'Славянские', grk:'Греческий и Кавказ', sem:'Семитские, тюркские, иранские', cal:'Перевод смысла'};
+
+function leaves(s){
+  return s.split(';').map(p=>p.trim()).filter(Boolean).map(p=>{
+    const i=p.indexOf(':'); const l=p.slice(0,i).trim();
+    const forms=p.slice(i+1).split(',').map(x=>x.trim()).filter(Boolean);
+    return {l, f:forms[0], v:forms.slice(1), leaf:true, k:[]};
+  });
+}
+function T(l,f,nat,k){
+  let kids=[];
+  if(typeof k==='string') kids=leaves(k);
+  else if(Array.isArray(k)) kids=k.flatMap(x=>typeof x==='string'?leaves(x):[x]);
+  return {l,f,nat,k:kids};
+}
+
+/* ---------- база имён ---------- */
+const D = [
+{n:'Захар',a:'Захария, Закария',g:'m',m:'«Яхве вспомнил»',f:'Захар — народная форма церковного Захария.',
+ t:T('heb','Зехарья','זכריה',[T('grc','Захариас','Ζαχαρίας',[T('lat','Zacharias',null,'en:Zachary, Zach; de:Zacharias; fr:Zacharie; es:Zacarías; it:Zaccaria'),'ru:Захар, Захария; uk:Захар; el:Захариас']),T('ar','Закария','زكريا','tr:Zekeriya; az:Zəkəriyyə')])},
+{n:'Виктория',a:'Вика, Victoria',g:'f',m:'«победа»',f:'Виктория — римская богиня победы. Её греческая «коллега» — Ника, поэтому имена Виктория и Ника близки по смыслу.',
+ t:T('lat','Victoria',null,'en:Victoria, Vicky; de:Viktoria; fr:Victoire; es:Victoria; it:Vittoria; pt:Vitória; pl:Wiktoria; cs:Viktorie; hu:Viktória; ru:Виктория, Вика; uk:Вікторія; be:Вікторыя; bg:Виктория; el:Виктория')},
+{n:'Алина',a:'Aline, Adeline',g:'f',m:'происхождение спорно; чаще всего выводят из германского адал «благородный»',f:'Родственницы Алины — Аделина и Аделаида; во французском Aline — сокращение от Adeline.',
+ t:T('gem','Адал','adal',[T('lat','Adelina',null,'en:Adeline; fr:Aline, Adeline; it:Alina; es:Alina; de:Adelina; pl:Alina; ru:Алина; uk:Аліна')])},
+{n:'Екатерина',a:'Катя, Catherine',g:'f',m:'происхождение спорно; позже сближено с катарос «чистый»',f:'Шведское Karin и ирландское Kathleen — формы Екатерины.',
+ t:T('grc','Экатерине','Αἰκατερίνη',[T('lat','Catharina',null,'en:Catherine, Kate; de:Katharina; fr:Catherine; es:Catalina; it:Caterina; pt:Catarina; sv:Karin; pl:Katarzyna; cs:Kateřina; hu:Katalin; ga:Caitríona'),T('cu','Екатерина',null,'ru:Екатерина, Катя; uk:Катерина; be:Кацярына; bg:Екатерина'),'el:Экатерини; ka:Екатерине'])},
+{n:'Дарья',a:'Даша, Дарина',g:'f',m:'женская форма имени Дарий: древнеперсидское «владеющий благом»',f:'Дарья — «наследница» персидского царя Дария. В современном Иране мужское имя Дариуш — то же самое имя.',
+ t:T('peo','Дараявауш','Dārayavauš',[T('grc','Дарейос','Δαρεῖος',[T('lat','Daria',null,'en:Daria; de:Daria; fr:Daria; it:Daria; pl:Daria; cs:Darja'),T('cu','Дарiя',null,'ru:Дарья, Даша; uk:Дарина, Дарія; be:Дар\'я')]),'fa:Дариуш'])},
+{n:'Эдуард',a:'Edward, Eduardo',g:'m',m:'«страж богатства»',f:'Одно из немногих популярных имён, пришедших из древнеанглийского языка.',
+ t:T('ang','Эадвеард','Ēadweard','en:Edward, Ed; de:Eduard; fr:Édouard; es:Eduardo; it:Edoardo; pt:Eduardo; pl:Edward; ru:Эдуард')},
+{n:'Илья',a:'Илия, Ильяс',g:'m',m:'«мой Бог — Яхве»',f:'Ильяс — арабская форма имени пророка Илии; в Коране он тоже упоминается.',
+ t:T('heb','Элияху','אליהו',[T('grc','Илиас','Ἠλίας',[T('lat','Elias',null,'en:Elijah, Elias; de:Elias; fr:Élie; es:Elías; it:Elia; pl:Eliasz; hu:Illés'),T('cu','Илiя',null,'ru:Илья; uk:Ілля; bg:Илия; sr:Илија'),'el:Илиас; ka:Илья']),T('ar','Ильяс','إلياس','tr:İlyas; az:İlyas; tt:Ильяс; kk:Ілияс')])},
+{n:'Александр',a:'Саша, Искандер',g:'m',m:'«защитник людей»',f:'Слава Александра Македонского разнесла имя от Шотландии (Alasdair) до Средней Азии (Искандер).',
+ t:T('grc','Александрос','Ἀλέξανδρος',[T('lat','Alexander',null,'en:Alexander, Alex; de:Alexander; fr:Alexandre; es:Alejandro; it:Alessandro; pt:Alexandre; pl:Aleksander; cs:Alexandr; hu:Sándor; ga:Alastar; gd:Alasdair'),T('cu','Александръ',null,'ru:Александр, Саша; uk:Олександр; be:Аляксандр; bg:Александър; sr:Александар'),'el:Александрос; ro:Alexandru; ka:Александре; hy:Александр',T('ar','Искандар','الإسكندر','fa:Эскандар; tr:İskender; tt:Искәндәр; kk:Ескендір; uz:Iskandar; ru:Искандер')])},
+{n:'Софья',a:'София, Sophie',g:'f',m:'«мудрость»',f:'Арабское Сафия похоже, но не родственно: оно значит «чистая». Слово «философия» — «любовь к мудрости».',
+ t:T('grc','София','Σοφία',[T('lat','Sophia',null,'en:Sophia, Sophie; de:Sophie; fr:Sophie; es:Sofía; it:Sofia; pl:Zofia; cs:Žofie; hu:Zsófia; sv:Sofia'),T('cu','Софiя',null,'ru:Софья, София; uk:Софія; be:Сафія; bg:София'),'el:София; ka:Софио'])},
+{n:'Анастасия',a:'Настя',g:'f',m:'«воскресение»',f:'Мужская пара — Анастасий; от того же корня греческое анастасис «воскрешение».',
+ t:T('grc','Анастасия','Ἀναστασία',[T('lat','Anastasia',null,'en:Anastasia; fr:Anastasie; es:Anastasia; it:Anastasia; pl:Anastazja'),T('cu','Анастасiя',null,'ru:Анастасия, Настя; uk:Анастасія; be:Анастасія, Настасся'),'el:Анастасия; ka:Анастасия'])},
+{n:'Мария',a:'Марья, Маша, Марьям',g:'f',m:'значение спорно: «горькая», «желанная» или «любимая»',f:'Арабское Марьям и грузинское Мариам сохранили древнюю форму с конечным «м», которую в Европе потеряли.',
+ t:T('heb','Мирьям','מרים',[T('grc','Мариам','Μαριάμ',[T('lat','Maria',null,'en:Mary; de:Maria; fr:Marie; es:María; it:Maria; pt:Maria; pl:Maria; cs:Marie; hu:Mária; ga:Máire; fi:Maija'),T('cu','Марiя',null,'ru:Мария, Марья, Маша; uk:Марія; be:Марыя; bg:Мария; sr:Марија'),'el:Мария; ka:Мариам; hy:Мариам']),T('ar','Марьям','مريم','tr:Meryem; az:Məryəm; fa:Марьям; tt:Мәрьям')])},
+{n:'Василиса',a:'Василина',g:'f',m:'«царица», от греческого басилисса',f:'Родственница имени Василий и слова «базилика». В сказках Василиса Премудрая — буквально «царица премудрая».',
+ t:T('grc','Басилисса','Βασίλισσα',[T('lat','Basilissa',null,'it:Basilissa; fr:Basilisse; es:Basilisa'),T('cu','Василиса',null,'ru:Василиса; uk:Василина; be:Васіліса')])},
+{n:'Ольга',a:'Helga',g:'f',m:'«святая, священная»',f:'Женская пара к Олегу: княгиня Ольга носила скандинавское имя Хельга.',
+ t:T('non','Хельга','Helga','sv:Helga; no:Helga; de:Helga; is:Helga; ru:Ольга, Оля; uk:Ольга; be:Вольга; pl:Olga; cs:Olga; fr:Olga')},
+{n:'Валентина',a:'Валя, Valentine',g:'f',m:'«сильная, здоровая», от латинского valere',f:'Валентина Терешкова — первая женщина в космосе. Мужская пара — Валентин.',
+ t:T('lat','Valentina',null,'en:Valentina; fr:Valentine; es:Valentina; it:Valentina; de:Valentina; pl:Walentyna; cs:Valentýna; ru:Валентина, Валя; uk:Валентина; bg:Валентина')},
+{n:'Матвей',a:'Матфей, Matthew',g:'m',m:'«дар Яхве»',f:'Евангелист Матфей в русском народном произношении стал Матвеем.',
+ t:T('heb','Маттитьяху','מתתיהו',[T('grc','Матфеос','Ματθαῖος',[T('lat','Matthaeus',null,'en:Matthew, Matt; de:Matthäus; fr:Matthieu; es:Mateo; it:Matteo; pt:Mateus; pl:Mateusz; cs:Matouš; hu:Máté'),T('cu','Матфей',null,'ru:Матвей; uk:Матвій; be:Мацвей'),'el:Матеос; ka:Мате'])])},
+{n:'Владислав',a:'Влад, László',g:'m',m:'«владеющий славой»',f:'Венгерское László — это Владислав: имя пришло к венграм от славян, а в Европе его записывали как Ladislaus.',
+ t:T('sla','Володиславъ',null,['ru:Владислав, Влад; uk:Владислав; pl:Władysław; cs:Vladislav; sk:Vladislav; sr:Владислав; bg:Владислав; hu:László',T('lat','Ladislaus',null,'de:Ladislaus; it:Ladislao; es:Ladislao')])},
+{n:'Роман',a:'Romain',g:'m',m:'«римский, римлянин»',f:'Слова «роман» (жанр) и «романтика» восходят к тому же Roma.',
+ t:T('lat','Romanus',null,['en:Roman; fr:Romain; es:Román; it:Romano; pl:Roman; cs:Roman',T('grc','Романос','Ῥωμανός','ru:Роман; uk:Роман; el:Романос')])},
+{n:'Назар',a:'Назарий',g:'m',m:'от древнееврейского назир «посвящённый Богу»; по другой версии — «из Назарета»',f:'Назар — народная форма церковного Назарий. Во Франции то же имя звучит как Nazaire.',
+ t:T('heb','Назир','נזיר',[T('grc','Назариос','Ναζάριος',[T('lat','Nazarius',null,'it:Nazario; es:Nazario; fr:Nazaire'),T('cu','Назарiй',null,'ru:Назар, Назарий; uk:Назар; be:Назар')])])},
+{n:'Ариадна',a:'Ариана, Ariane',g:'f',m:'вероятно, «очень чистая, святая» (критское имя в греческих мифах)',f:'«Нить Ариадны» помогла Тесею выбраться из лабиринта. Европейская ракета Ariane названа французской формой этого имени.',
+ t:T('grc','Ариадне','Ἀριάδνη',[T('lat','Ariadna',null,'en:Ariadne; fr:Ariane; it:Arianna; es:Ariadna; de:Ariadne; pl:Ariadna'),'ru:Ариадна; uk:Аріадна; el:Ариадни'])},
+{n:'Владислава',a:'Влада',g:'f',m:'«владеющая славой»',f:'Женская пара к Владиславу. Короткая форма Влада стала самостоятельным именем.',
+ t:T('sla','Володислава',null,'ru:Владислава, Влада; uk:Владислава; pl:Władysława; cs:Vladislava; sk:Vladislava; sr:Владислава')},
+{n:'Ангелина',a:'Angelina',g:'f',m:'«вестница», от греческого ангелос «вестник»',f:'От того же слова — «ангел» и английское angel.',
+ t:T('grc','Ангелос','ἄγγελος',[T('lat','Angelina',null,'en:Angelina; fr:Angeline; es:Angelina; it:Angelina; de:Angelina; pl:Angelina'),T('cu','Ангелина',null,'ru:Ангелина, Геля; uk:Ангеліна; bg:Ангелина; sr:Анђелина')])},
+{n:'Ярослав',a:'Слава, Jarosław',g:'m',m:'«яркая, сильная слава»',f:'В скандинавских сагах Ярослав Мудрый зовётся Ярицлейв (Jarizleifr) — так скандинавы переделали его имя.',
+ t:T('sla','Ярославъ',null,'ru:Ярослав; uk:Ярослав; pl:Jarosław; cs:Jaroslav; sk:Jaroslav; sr:Јарослав; bg:Ярослав; non:Jarizleifr')},
+{n:'Даниил',a:'Данила, Даниял',g:'m',m:'«Бог — мой судья»',f:'Данила — народная русская форма книжного Даниил.',
+ t:T('heb','Даниэль','דניאל',[T('grc','Даниил','Δανιήλ',[T('lat','Daniel',null,'en:Daniel, Dan; de:Daniel; fr:Daniel; es:Daniel; it:Daniele; pl:Daniel; hu:Dániel'),T('cu','Даниилъ',null,'ru:Даниил, Данила; uk:Данило; sr:Данило'),'el:Даниил; ka:Даниел']),T('ar','Даниял','دانيال','tr:Danyal')])},
+{n:'Данил',a:'Даниил, Данила',g:'m',m:'«Бог — мой судья» — народная форма имени Даниил',f:'Данил и Данила — народные русские формы библейского Даниила.',
+ t:T('heb','Даниэль','דניאל',[T('grc','Даниил','Δανιήλ',[T('lat','Daniel',null,'en:Daniel, Dan; de:Daniel; fr:Daniel; es:Daniel; it:Daniele; pl:Daniel; hu:Dániel'),T('cu','Даниилъ',null,'ru:Данил, Даниил, Данила; uk:Данило; sr:Данило'),'el:Даниил; ka:Даниел']),T('ar','Даниял','دانيال','tr:Danyal')])},
+{n:'Таисия',a:'Тая, Thaïs',g:'f',m:'значение спорно: «принадлежащая Исиде» или «плодородная»',f:'Французская форма Thaïs дала название опере Массне «Таис».',
+ t:T('grc','Таисия','Ταϊσία',['el:Таисия',T('lat','Thais',null,'fr:Thaïs; en:Thais; it:Taide'),'ru:Таисия, Тая; uk:Таїсія'])},
+{n:'Диана',a:'Diane',g:'f',m:'имя римской богини охоты; вероятно, от dius «божественный»',f:'С библейским именем Дина не родственна, хотя звучит похоже.',
+ t:T('lat','Diana',null,'en:Diana, Diane; fr:Diane; es:Diana; it:Diana; de:Diana; pl:Diana; ru:Диана; uk:Діана; bg:Диана')},
+{n:'Арсений',a:'Арсен, Arsène',g:'m',m:'«мужественный, зрелый»',f:'Знаменитый французский вор-джентльмен Арсен Люпен носит французскую форму этого имени.',
+ t:T('grc','Арсениос','Ἀρσένιος',[T('lat','Arsenius',null,'fr:Arsène; it:Arsenio; es:Arsenio'),T('cu','Арсенiй',null,'ru:Арсений, Арсен; uk:Арсеній; sr:Арсеније'),'hy:Арсен; ka:Арсен'])},
+{n:'Егор',a:'Георгий, Юрий',g:'m',m:'«земледелец» — народная русская форма имени Георгий',f:'Егор, Юрий и Георгий — одно имя. Из церковного Георгий в народной речи получились Егорий, а затем Егор.',
+ t:T('grc','Георгиос','Γεώργιος',[T('lat','Georgius',null,'en:George; de:Georg, Jürgen; fr:Georges; es:Jorge; it:Giorgio; pt:Jorge; nl:Joris; sv:Göran; fi:Yrjö; pl:Jerzy; cs:Jiří; hu:György'),T('cu','Георгiй',null,'ru:Егор, Георгий, Юрий; uk:Юрій; be:Юрый, Ягор; bg:Георги; sr:Ђорђе'),'el:Йоргос; ka:Гиорги; hy:Геворг; ro:Gheorghe'])},
+{n:'Тимур',a:'Темир, Demir',g:'m',m:'«железо»',f:'Тамерлан — искажённое персидское Тимур-ленг «Тимур Хромой».',
+ t:T('tur','Темир','temür','tr:Demir, Timur; az:Teymur, Dəmir; tt:Тимер; kk:Темір; uz:Temur; fa:Теймур; ru:Тимур')},
+{n:'Стефания',a:'Stephanie, Стефа',g:'f',m:'«венок, корона»',f:'Женская пара к Степану и Стефану: у них один греческий корень.',
+ t:T('grc','Стефания','Στεφανία',[T('lat','Stephania',null,'en:Stephanie; fr:Stéphanie; es:Estefanía; it:Stefania; de:Stefanie; pl:Stefania'),'ru:Стефания; uk:Стефанія; el:Стефания'])},
+{n:'Азалия',a:'Azalea',g:'f',m:'по названию цветка азалии; греческое азалеос «сухой»',f:'Имя-цветок: в XX веке стало популярным в Татарстане и Башкирии.',
+ t:T('grc','Азалеос','ἀζαλέος',[T('lat','Azalea',null,'en:Azalea; es:Azalea; it:Azalea; ru:Азалия; tt:Азалия')])},
+{n:'Николай',a:'Коля, Klaus',g:'m',m:'«победитель народов»',f:'Санта-Клаус — это Святой Николай: нидерландское Sinterklaas превратилось в американское Santa Claus.',
+ t:T('grc','Николаос','Νικόλαος',[T('lat','Nicolaus',null,'en:Nicholas, Nick; de:Nikolaus, Klaus; fr:Nicolas; es:Nicolás; it:Nicola; pt:Nicolau; nl:Klaas; sv:Nils; pl:Mikołaj; cs:Mikuláš; hu:Miklós'),T('cu','Николай',null,'ru:Николай, Коля; uk:Микола; be:Мікалай; bg:Николай; sr:Никола'),'el:Никос; ka:Николоз; ro:Nicolae'])},
+{n:'Ульяна',a:'Юлиания, Juliana',g:'f',m:'«из рода Юлиев»',f:'Ульяна — народная форма Юлиании, родственница Юлии. Английское Gillian — тоже из этого имени.',
+ t:T('lat','Iuliana',null,['en:Juliana, Gillian; fr:Julienne; es:Juliana; it:Giuliana; de:Juliane; pl:Julianna',T('grc','Иулиане','Ἰουλιανή',[T('cu','Іуліанія',null,'ru:Ульяна, Юлиания; uk:Уляна; be:Ульяна')])])},
+{n:'Елизавета',a:'Лиза, Isabel',g:'f',m:'«Бог — клятва моя»',f:'Испанское Isabel и английское Elizabeth — одно имя. Isabel сложилось в Провансе и Испании.',
+ t:T('heb','Элишева','אלישבע',[T('grc','Элисабет','Ἐλισάβετ',[T('lat','Elisabeth',null,'en:Elizabeth, Liz; de:Elisabeth, Elise; fr:Élisabeth; es:Isabel; it:Elisabetta; pt:Isabel; pl:Elżbieta; cs:Alžběta; hu:Erzsébet'),T('cu','Елисаветъ',null,'ru:Елизавета, Лиза; uk:Єлизавета; bg:Елисавета'),'el:Элисавет; ka:Элисабед'])])},
+{n:'Степан',a:'Стефан, István',g:'m',m:'«венок, корона»',f:'Венгерское István — тоже Стефан: так звали первого короля Венгрии.',
+ t:T('grc','Стефанос','Στέφανος',[T('lat','Stephanus',null,'en:Stephen, Steven; de:Stefan; fr:Étienne; es:Esteban; it:Stefano; pt:Estêvão; pl:Szczepan; cs:Štěpán; hu:István'),T('cu','Стефанъ',null,'ru:Степан, Стефан; uk:Степан; sr:Стефан'),'el:Стефанос; ka:Степане; hy:Степан'])},
+{n:'Александра',a:'Саша, Sandra',g:'f',m:'«защитница людей»',f:'Сандра — сокращение от Александры, ставшее отдельным именем.',
+ t:T('grc','Александра','Ἀλεξάνδρα',[T('lat','Alexandra',null,'en:Alexandra, Sandra; de:Alexandra; fr:Alexandra; es:Alejandra; it:Alessandra; pl:Aleksandra; cs:Alexandra; hu:Alexandra'),T('cu','Александра',null,'ru:Александра, Саша; uk:Олександра; be:Аляксандра; sr:Александра'),'el:Александра'])},
+{n:'Ксения',a:'Оксана, Аксинья',g:'f',m:'«гостеприимство, чужестранка»',f:'Оксана — украинская форма Ксении, а Аксинья — старая русская народная.',
+ t:T('grc','Ксения','Ξενία',[T('lat','Xenia',null,'en:Xenia; de:Xenia; pl:Ksenia'),T('cu','Ксенiя',null,'ru:Ксения, Аксинья; uk:Оксана; be:Ксенія'),'el:Ксения'])},
+{n:'Милана',a:'Мила',g:'f',m:'от славянского мил «милый, дорогой»',f:'С итальянским городом Милан не родственна: Милан — от латинского Mediolanum.',
+ t:T('sla','Мила',null,'ru:Милана, Мила; uk:Мілана; sr:Милана; hr:Milana; cs:Milana; sk:Milana; bg:Милана')},
+{n:'Алиса',a:'Аделаида, Alice',g:'f',m:'«благородного рода», от германского Adalheidis',f:'Алиса и Аделаида — одно имя: старофранцузское Aaliz сократило Adelaide до Alice.',
+ t:T('gem','Адалхейдис','Adalheidis',['de:Adelheid; ru:Аделаида',T('lat','Aaliz',null,'fr:Alice; en:Alice; it:Alice; es:Alicia; pl:Alicja; cs:Alice; ru:Алиса; uk:Аліса')])},
+{n:'Богдан',a:'Bogdan',g:'m',m:'«Богом данный»',f:'Тот же смысл есть в греческом Феодот, древнееврейском Натанэль, французском Dieudonné и тюрко-арабском Аллахверди: корни разные, а смысл общий.',
+ t:T('sla','Богданъ',null,'ru:Богдан; uk:Богдан; pl:Bogdan; sr:Богдан; ro:Bogdan; cs:Bohdan')},
+{n:'Арина',a:'Ирина, Ярина, Irene',g:'f',m:'«мир, покой» — народная форма имени Ирина',f:'Арина — народная форма греческого Ирина. Так звали няню Пушкина, Арину Родионовну.',
+ t:T('grc','Эйрене','Εἰρήνη',[T('lat','Irene',null,'en:Irene; de:Irene; fr:Irène; es:Irene; it:Irene; pl:Irena; cs:Irena; hu:Irén'),T('cu','Ирина',null,'ru:Арина, Ирина; uk:Ірина, Ярина; be:Ірына'),'el:Ирини; ka:Ирине'])},
+{n:'Марк',a:'Mark, Marco',g:'m',m:'римское имя, вероятно связанное с богом Марсом',f:'Марко Поло — венецианский Марк. Сербское и украинское Марко — та же форма.',
+ t:T('lat','Marcus',null,['en:Mark, Marcus; de:Markus; fr:Marc; es:Marcos; it:Marco; pt:Marcos; pl:Marek; cs:Marek; hu:Márk',T('grc','Маркос','Μάρκος',[T('cu','Маркъ',null,'ru:Марк; uk:Марко; sr:Марко'),'el:Маркос'])])},
+{n:'Фёдор',a:'Феодор, Theodore',g:'m',m:'«дар Бога»',f:'Дорофей (Dorothy) — те же два корня в обратном порядке: «дар» + «Бог».',
+ t:T('grc','Теодорос','Θεόδωρος',[T('lat','Theodorus',null,'en:Theodore, Ted; de:Theodor; fr:Théodore; es:Teodoro; it:Teodoro; pl:Teodor; hu:Tivadar'),T('cu','Ѳеодоръ',null,'ru:Фёдор, Федя; uk:Федір; be:Фёдар; bg:Тодор; sr:Тодор'),'el:Теодорос; ka:Тевдоре'])},
+{n:'Артём',a:'Артемий, Artemio',g:'m',m:'«посвящённый Артемиде» или «невредимый»',f:'Одно из трёх самых популярных мужских имён у новорождённых в России в 2025 году.',
+ t:T('grc','Артемиос','Ἀρτέμιος',[T('lat','Artemius',null,'it:Artemio; es:Artemio'),T('cu','Артемiй',null,'ru:Артём, Артемий; uk:Артем; be:Арцём'),'el:Артемиос'])},
+{n:'Георгий',a:'Юрий, Егор, George',g:'m',m:'«земледелец»',f:'Юрий и Егор — народные русские формы Георгия.',
+ t:T('grc','Георгиос','Γεώργιος',[T('lat','Georgius',null,'en:George; de:Georg, Jürgen; fr:Georges; es:Jorge; it:Giorgio; pt:Jorge; nl:Joris; sv:Göran; fi:Yrjö; pl:Jerzy; cs:Jiří; hu:György'),T('cu','Георгiй',null,'ru:Георгий, Юрий, Егор; uk:Юрій; be:Юрый, Ягор; bg:Георги; sr:Ђорђе'),'el:Йоргос; ka:Гиорги; hy:Геворг; ro:Gheorghe'])},
+{n:'Жасмин',a:'Ясмина, Yasmin',g:'f',m:'по названию цветка жасмина; персидское ясамин',f:'Цветок и имя пришли в Европу из персидского через арабский.',
+ t:T('fa','Ясамин','یاسمین',[T('ar','Ясмин','ياسمين',['tr:Yasemin; az:Yasəmən; en:Yasmin',T('lat','Iasminum',null,'fr:Jasmine; en:Jasmine; es:Jazmín; it:Gelsomina; ru:Жасмин')])])},
+{n:'Ева',a:'Хава',g:'f',m:'«жизнь, живая»',f:'Хава — арабская и тюркская форма имени Евы, ближе к древнееврейскому оригиналу.',
+ t:T('heb','Хава','חוה',[T('grc','Эва','Εὕα',[T('lat','Eva',null,'en:Eve; de:Eva; fr:Ève; es:Eva; it:Eva; pl:Ewa; cs:Eva; hu:Éva'),'ru:Ева']),T('ar','Хавва','حواء','tr:Havva; az:Həvva; tt:Хава')])},
+{n:'Амирхан',a:'Emirhan',g:'m',m:'амир (араб.) «повелитель» + хан (тюрк.) «правитель»',f:'Имя-гибрид: арабский корень и тюркский титул в одном имени. Такие сочетания типичны для Кавказа, Поволжья и Турции.',
+ t:T('ar','Амир','أمير',[T('tur','Амир + хан',null,'tr:Emirhan; az:Əmirxan; tt:Әмирхан; kk:Әмірхан; uz:Amirxon; ru:Амирхан')])},
+{n:'Андрей',a:'Andrew, André',g:'m',m:'«мужественный», от анер «муж, мужчина»',f:'Апостол Андрей — покровитель и Шотландии, и России: Андреевский флаг и флаг Шотландии несут один крест.',
+ t:T('grc','Андреас','Ἀνδρέας',[T('lat','Andreas',null,'en:Andrew, Andy; de:Andreas; fr:André; es:Andrés; it:Andrea; pt:André; pl:Andrzej; cs:Ondřej; hu:András; gd:Anndra'),T('cu','Андрей',null,'ru:Андрей; uk:Андрій; be:Андрэй; bg:Андрей; sr:Андрија'),'el:Андреас; ka:Андриа; ro:Andrei'])},
+{n:'Татьяна',a:'Таня, Tatiana',g:'f',m:'от римского имени Tatius (сабинский царь Тит Таций)',f:'Имя прославил «Евгений Онегин»; в Западную Европу оно в основном пришло из России.',
+ t:T('lat','Tatiana',null,'ru:Татьяна, Таня; uk:Тетяна; be:Тацяна; bg:Татяна; en:Tatiana; fr:Tatiana; es:Tatiana; it:Tatiana')},
+{n:'Наталья',a:'Наташа, Nathalie',g:'f',m:'«рождественская», от dies natalis «день рождения»',f:'Французское Noël (Рождество) — от того же латинского слова.',
+ t:T('lat','Natalia',null,'en:Natalie; fr:Nathalie; es:Natalia; it:Natalia; de:Natalie; pl:Natalia; ru:Наталья, Наташа; uk:Наталія; be:Наталля')},
+{n:'Зарина',a:'Zarina',g:'f',m:'«золотая», от персидского зар «золото»',f:'Зарина созвучна русскому «заря», но не родственна ему: её корень — персидское зар «золото».',
+ t:T('fa','Зар','زر',[T('fa','Заррин','زرین','tt:Зарина; kk:Зарина; uz:Zarina; ru:Зарина')])}
+];
+
+const PAIRS = [
+ ['Егор','Георгий',1,'Егор и Юрий — народные русские формы греческого Георгия.'],
+ ['Арина','Ирина',1,'Арина — народная форма Ирины; так звали няню Пушкина.'],
+ ['Данил','Даниил',1,'Данил и Данила — народные формы библейского Даниила.'],
+ ['Ксения','Оксана',1,'Оксана — украинская форма греческого имени Ксения.'],
+ ['Ксения','ксенон',1,'Оба — от греческого ксенос «чужой, гость»: газ ксенон назвали «чужим».'],
+ ['Александр','Искандер',1,'Искандер — арабо-персидская форма имени Александра Македонского.'],
+ ['Илья','Ильяс',1,'Ильяс — арабская форма имени пророка Илии.'],
+ ['Тимур','Тамерлан',1,'Тамерлан — искажённое персидское Тимур-ленг, «Тимур Хромой».'],
+ ['Владислав','László',1,'Венгерское László пришло от славян и восходит к Владиславу.'],
+ ['Степан','István',1,'Венгерское István — форма греческого Стефанос.'],
+ ['Алиса','Аделаида',1,'Старофранцузское Aaliz сократило Аделаиду до Алисы.'],
+ ['Дарья','Дарий',1,'Дарья — женская форма имени персидского царя Дария.'],
+ ['Ульяна','Юлия',1,'Ульяна — народная форма Юлиании; оба имени — от римского рода Юлиев.'],
+ ['Захар','Закария',1,'Оба восходят к древнееврейскому Зехарья «Яхве вспомнил».'],
+ ['Ева','Хава',1,'Хава — арабская и тюркская форма имени Евы, она ближе к оригиналу.'],
+ ['Мария','Марьям',1,'Марьям — арабская форма, сохранившая древнее окончание на «м».'],
+ ['Елизавета','Isabel',1,'Испанское Isabel сложилось из имени Elisabeth.'],
+ ['Ангелина','Анжела',1,'Оба имени — от греческого ангелос «вестник».'],
+ ['Наталья','Noël',1,'Оба от латинского natalis: Noël по-французски «Рождество».'],
+ ['Жасмин','Ясмина',1,'Оба — от персидского названия цветка ясамин.'],
+ ['Николай','Klaus',1,'Немецкое Klaus — сокращение от Nikolaus.'],
+ ['Амирхан','адмирал',1,'«Адмирал» — от арабского амир «повелитель», как и первая часть имени Амирхан.'],
+ ['Стефания','Степан',1,'Оба — от греческого стефанос «венок».'],
+ ['Роман','роман (книга)',1,'Оба — от Рима: имя значит «римлянин», а жанр назван по старофранцузскому romanz «на романском языке».'],
+ ['Ярослав','Jarizleifr',1,'Так звали Ярослава Мудрого в скандинавских сагах.'],
+ ['Ариадна','Ariane',1,'Ariane — французская форма Ариадны; так названа европейская ракета.'],
+ ['Матвей','Matthew',1,'Оба — от древнееврейского Маттитьяху «дар Яхве».'],
+ ['Фёдор','Дорофей',1,'Те же два греческих корня в обратном порядке: Тео-дор и Доро-фей.'],
+ ['Андрей','андроид',1,'Оба — от греческого анер, андрос «мужчина».'],
+ ['Ольга','Хельга',1,'Княгиня Ольга носила скандинавское имя Хельга.'],
+ ['Виктория','victory',1,'Английское victory и имя Виктория — от латинского victoria «победа».'],
+ ['Софья','Сафия',0,'София — греческое «мудрость», Сафия — арабское «чистая». Сходство случайное.'],
+ ['Диана','Дина',0,'Диана — римская богиня, Дина — библейское имя (др.-евр. «суд»).'],
+ ['Марк','Мария',0,'Марк — римское имя, Мария — от древнееврейского Мирьям.'],
+ ['Милана','Милан',0,'Город Милан — от латинского Mediolanum, а Милана — от славянского «милый».'],
+ ['Зарина','заря',0,'Зарина — от персидского зар «золото», а «заря» — исконно славянское слово.'],
+ ['Виктория','Ника',0,'Смысл один — «победа», но корни разные: латинский и греческий.'],
+ ['Богдан','Феодот',0,'Оба значат «Богом данный», но это перевод смысла, а не общий корень.'],
+ ['Ева','Эвелина',0,'Эвелина — от старофранцузского Aveline германского происхождения, с Евой не связана.'],
+ ['Тимур','Тимофей',0,'Тимур — тюркское «железо», Тимофей — греческое «почитающий Бога».']
+];
+
+</script>
+<script>
+{
+const SURVEY='https://forms.yandex.ru/u/6afcaba5ba5f025fddbffbe5';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ё/g,'е').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const plural=(n,f)=>{const m=n%10,h=n%100;return f[(m===1&&h!==11)?0:(m>=2&&m<=4&&(h<10||h>=20))?1:2]};
+const lname=l=>(LANGS[l]||[l])[0];
+const fam=l=>(LANGS[l]||['','lat'])[1];
+const COL={lat:'#9ED6B4',sla:'#F2C46B',grk:'#A6CBFA',sem:'#F4987F',cal:'#CDB5F2'};
+
+/* ---------- индексы ---------- */
+const INDEX=[],BYLANG={};const ALL_LANGS=new Set();
+function walk(n,fn,ex=false){const x=ex||n.l==='par'||n.l==='wrd';fn(n,x);n.k.forEach(c=>walk(c,fn,x))}
+D.forEach((e,i)=>{
+  e.id=i;e.alts=(e.a||'').split(',').map(s=>s.trim()).filter(Boolean);
+  e.set=new Set([norm(e.n),...e.alts.map(norm)]);e.lv=[];
+  INDEX.push({k:norm(e.n),label:e.n,e,main:true});e.alts.forEach(a=>INDEX.push({k:norm(a),label:a,e}));
+  walk(e.t,(n,ex)=>{
+    if(n.leaf){if(ex)return;e.lv.push(n);ALL_LANGS.add(n.l);
+      [n.f,...n.v].forEach(f=>{e.set.add(norm(f));INDEX.push({k:norm(f),label:f,l:n.l,e})});
+      (BYLANG[n.l]||(BYLANG[n.l]=[])).push({f:n.f,e});}
+    else if(!['par','wrd','cal'].includes(n.l))INDEX.push({k:norm(n.f),label:n.f,l:n.l,e});
+  });
+  e.fam=fam(e.t.l);e.nl=new Set(e.lv.map(x=>x.l)).size;
+});
+function search(q){const k=norm(q);if(!k)return[];const a=[],b=[],seen=new Set(),out=[];
+  for(const it of INDEX){if(it.k.startsWith(k))a.push(it);else if(it.k.includes(k))b.push(it)}
+  a.sort((x,y)=>(y.main?1:0)-(x.main?1:0)||x.k.length-y.k.length);
+  for(const it of[...a,...b]){if(seen.has(it.e.id))continue;seen.add(it.e.id);out.push(it);if(out.length>=7)break}return out}
+const exact=q=>{const k=norm(q);const it=INDEX.find(i=>i.k===k);return it?it.e:null};
+
+/* ---------- голос ---------- */
+const canSpeak='speechSynthesis' in window;
+function speak(t,l){const c=(LANGS[l]||[])[2];if(!canSpeak||!c)return;try{const u=new SpeechSynthesisUtterance(t);u.lang=c;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(err){}}
+
+/* ---------- ширина подписей ---------- */
+const mctx=document.createElement('canvas').getContext('2d');
+function tw(t,font){mctx.font=font;return mctx.measureText(t).width}
+const compact=()=>matchMedia('(max-width:640px)').matches;
+const Z=()=>compact()?{bn:30,bl:18,h:70,bs:1.45,pf:34,pl:18,ph:84}:{bn:22,bl:13.5,h:54,bs:1,pf:26,pl:13,ph:64};
+const badgeW0=(n,l)=>Math.max(tw(n,"800 22px 'Alegreya Sans'"),tw(l,"500 13.5px 'Alegreya Sans'"))+34;
+const badgeW=(n,l)=>{const z=Z();return Math.max(tw(n,`800 ${z.bn}px 'Alegreya Sans'`),tw(l,`500 ${z.bl}px 'Alegreya Sans'`))+(z.bn>22?46:40)};
+
+/* ---------- раскладка дерева ---------- */
+const KEEP=['ru','en','fr','es','it','de','pl','uk','el','ka','hy','ar','tr','fa','he','tt','ga','hu','cs','sr','nl','sv','pt','az','ro','bg','be','fi','kk','uz','non','sk','hr','bs','cy','gd','da','no','is'];
+function layout(e){
+  // копия дерева без «параллелей» и «слов»
+  const copy=(n,d,p)=>{const o={l:n.l,f:n.f,nat:n.nat,leaf:!!n.leaf,v:n.v||[],d,p,k:[]};
+    if(!n.leaf)o.k=n.k.filter(c=>c.l!=='par'&&c.l!=='wrd').map(c=>copy(c,d+1,o));return o};
+  const root=copy(e.t,0,null);
+  let L=[];const coll=n=>{if(n.leaf)L.push(n);n.k.forEach(coll)};coll(root);
+  const MAX=compact()?10:16;
+  if(L.length>MAX){const pr=x=>{const i=KEEP.indexOf(x.l);return i<0?99:i};const keep=new Set([...L].sort((a,b)=>pr(a)-pr(b)).slice(0,MAX));L.forEach(x=>{if(!keep.has(x))x.cut=true})}
+  const prune=n=>{n.k=n.k.filter(c=>!c.cut);n.k.forEach(prune);n.k=n.k.filter(c=>c.leaf||c.k.length)};prune(root);
+  L=[];coll(root);
+  const C=compact(),CX=600,CY=C?420:395,RX=C?300:530,RY=C?385:335,n=L.length,xmin=C?252:0,xmax=C?948:1200;
+  const rings=n<=(C?5:8)?[1]:[1,C?.64:.7];
+  const a0=Math.PI-.3,a1=2*Math.PI+.3;
+  L.forEach((x,i)=>{const t=n===1?.5:i/(n-1);x.a=a0+(a1-a0)*t;const r=rings[i%rings.length];x.i=i;x.w=badgeW(x.f,lname(x.l));x.x=Math.min(xmax-x.w/2-6,Math.max(xmin+x.w/2+6,CX+RX*r*Math.cos(x.a)));x.y=Math.max(34,CY+RY*r*Math.sin(x.a))});
+  const setI=n=>{if(n.leaf)return[n.a];const as=n.k.flatMap(setI);n.a=as.reduce((s,v)=>s+v,0)/as.length;return as};setI(root);
+  const RD=[0,.3,.5,.64,.72];
+  const place=n=>{if(!n.leaf&&n.d>0){const r=RD[Math.min(n.d,4)];n.x=CX+RX*r*Math.cos(n.a);n.y=CY+RY*r*Math.sin(n.a)}n.k.forEach(place)};
+  root.x=600;root.y=575;place(root);
+  return{root,L};
+}
+
+/* ---------- рисование ---------- */
+function rng(seed){let s=0;for(const c of seed)s=(s*31+c.charCodeAt(0))|0;return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function taper(P,Q,C,w0,w1){const N=18,A=[],B=[];
+  for(let i=0;i<=N;i++){const t=i/N,u=1-t,x=u*u*P.x+2*u*t*Q.x+t*t*C.x,y=u*u*P.y+2*u*t*Q.y+t*t*C.y,dx=2*u*(Q.x-P.x)+2*t*(C.x-Q.x),dy=2*u*(Q.y-P.y)+2*t*(C.y-Q.y),l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*Math.pow(t,.75))/2;
+    A.push([x-dy/l*w,y+dx/l*w]);B.push([x+dy/l*w,y-dx/l*w])}
+  return'M'+A.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'L'+B.reverse().map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'}
+const GREENS=['#14532F','#1C6B3A','#248A47','#2FA352','#45BA60','#6CD077','#9BE38A'];
+const LIGHT=['#9BE38A','#C4F2A0','#B6EC7E'],SHADE=['#0B3A20','#0F4528'];
+// пышная листва: тень, масса, блики
+function foliage(rr,cx,cy,r,n,sp,op,anim){let s='';const c=(x,y,rad,fill,o)=>`<circle class="${anim?'gw':''}" style="${anim?anim(x,y):''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" fill="${fill}" opacity="${o.toFixed(2)}"/>`;
+  for(let i=0;i<Math.ceil(n/3);i++){const a=rr(0,6.28),d=rr(0,sp),x=cx+Math.cos(a)*d+r*.18,y=cy+Math.sin(a)*d*.8+r*.22;s+=c(x,y,rr(r*.6,r),SHADE[i%2],op*.9)}
+  for(let i=0;i<n;i++){const a=rr(0,6.28),d=rr(0,sp),x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*.8;s+=c(x,y,rr(r*.5,r),GREENS[1+Math.floor(rr(0,6))],Math.min(1,op*rr(.75,1.15)))}
+  for(let i=0;i<Math.ceil(n/3);i++){const a=rr(0,6.28),d=rr(0,sp*.8),x=cx+Math.cos(a)*d-r*.25,y=cy+Math.sin(a)*d*.8-r*.3;s+=c(x,y,rr(r*.2,r*.45),LIGHT[i%3],op*.45)}
+  return s}
+function flower(x,y,s,col){let p='';for(let k=0;k<5;k++){const a=k*1.2566;p+=`<circle cx="${(x+Math.cos(a)*s).toFixed(1)}" cy="${(y+Math.sin(a)*s).toFixed(1)}" r="${(s*.75).toFixed(1)}" fill="${col}"/>`}return p+`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(s*.55).toFixed(1)}" fill="#E8B84E"/>`}
+const leafPath=(x,y,a,s,fill,cls='',style='')=>`<g class="${cls}" style="${style}"><path d="M0 0Q${s*.55} ${-s*.38} ${s} 0Q${s*.55} ${s*.38} 0 0Z" fill="${fill}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a*57.3).toFixed(0)})"/></g>`;
+function budSVG(x){return`<g transform="scale(${Z().bs})"><circle class="ring" r="28" fill="none" stroke="var(--gold)" stroke-width="3" opacity="0"/><circle r="20" fill="url(#bud)"/><path d="M0-20C8-32 19-29 20-23C12-19 5-19 0-20Z" fill="#78BF73"/><text y="7" text-anchor="middle" style="font:800 20px var(--f-b);fill:#10261E">?</text></g>`}
+function badgeSVG(x,miss){const z=Z(),w=x.w,h=z.h,c=COL[fam(x.l)]||COL.lat;
+  return`<circle class="ring" r="0" fill="none"/><rect class="pop" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="18" fill="${c}" stroke="rgba(255,255,255,.6)" stroke-width="1.2" filter="url(#sh)"/>`+
+  `<rect class="ring" x="${-w/2-5}" y="${-h/2-5}" width="${w+10}" height="${h+10}" rx="19" fill="none" stroke="none"/>`+
+  `<text class="bn pop" y="${(-h*.02).toFixed(0)}">${esc(x.f)}</text><text class="bl pop" y="${(h*.35).toFixed(0)}">${esc(lname(x.l))}${miss?' · ✗':''}</text>`}
+function drawTree(e,opt={}){
+  const {root,L}=layout(e),R=rng(e.n),rr=(a,b)=>a+R()*(b-a),svg=$('#tree'),C0y=compact()?330:300;
+  const mode=opt.mode||'full',open=opt.open||new Set(),miss=opt.miss||new Set();
+  let back='',br='',fr='',lab='',lf='';
+  const dl=(d)=>`animation-delay:${d}ms`;
+  // звёзды
+  for(let i=0;i<60;i++)back+=`<circle cx="${rr(0,1200).toFixed(0)}" cy="${rr(0,560).toFixed(0)}" r="${rr(.6,1.8).toFixed(1)}" fill="#F0E2B4" opacity="${rr(.1,.45).toFixed(2)}"/>`;
+  back+=`<ellipse cx="600" cy="330" rx="560" ry="360" fill="url(#glow)"/>`;
+  // земля и трава
+  back+=`<ellipse cx="600" cy="812" rx="420" ry="52" fill="url(#soil)"/>`;
+  for(let i=0;i<70;i++){const gx=rr(300,900),gy=rr(780,800);back+=`<path d="M${gx.toFixed(0)} ${gy.toFixed(0)}q${rr(-3,3).toFixed(1)} -6 ${rr(-6,6).toFixed(1)} -${rr(7,15).toFixed(0)}" stroke="${GREENS[3+(i%3)]}" stroke-width="1.3" fill="none" opacity=".7"/>`}
+  // крона (задний план)
+  const blob=(cx,cy,r,n,sp,op,delay)=>foliage(rr,cx,cy,r,n,sp,op,(x,y)=>`transform-origin:${x.toFixed(0)}px ${y.toFixed(0)}px;${dl(delay+rr(0,300))}`);
+  back+=blob(600,C0y,80,90,300,.32,700);
+  // корни
+  const base={x:600,y:792};
+  [[-200,52,-100,12],[-130,78,-50,30],[-55,92,-15,48],[25,94,12,50],[100,82,55,30],[190,58,110,12],[-250,28,-150,2],[250,30,150,2]].forEach(([dx,dy,qx,qy])=>{
+    br+=`<path class="gw" style="transform-origin:600px 792px;${dl(0)}" d="${taper({x:base.x+dx*.08,y:base.y},{x:base.x+qx,y:base.y+qy+8},{x:base.x+dx,y:base.y+dy},17,2)}" fill="#3A2818"/>`});
+  // ствол
+  const top={x:root.x,y:root.y};
+  br+=`<path class="gw" style="transform-origin:600px 800px;${dl(100)}" d="${taper({x:600,y:806},{x:588,y:690},top,92,46)}" fill="url(#bark)"/>`;
+  for(let i=0;i<14;i++){const ox=rr(-30,30),y0=rr(600,780),len=rr(25,70);br+=`<path class="gw" style="transform-origin:600px 800px;${dl(100)}" d="M${(600+ox*(1-(800-y0)/500)).toFixed(1)} ${y0.toFixed(0)}q${rr(-3,3).toFixed(1)} ${(-len/2).toFixed(0)} ${rr(-4,4).toFixed(1)} ${(-len).toFixed(0)}" stroke="#2A1C10" stroke-width="1.3" fill="none" opacity=".45"/>`}
+  br+=`<ellipse class="gw" style="transform-origin:600px 800px;${dl(100)}" cx="590" cy="690" rx="7" ry="11" fill="#20150C"/>`;
+  // ветви
+  const W0=[34,17,10,7,6],W1=[17,10,7,5,4];
+  const branch=(n)=>{n.k.forEach(c=>{const P=n===root?top:n,Q={x:P.x+(c.x-P.x)*.28,y:P.y+(c.y-P.y)*.72},w0=W0[Math.min(n.d,4)],w1=c.leaf?2.6:W1[Math.min(n.d,4)],d=350+n.d*260;
+      br+=`<path class="gw" style="transform-origin:${P.x.toFixed(0)}px ${P.y.toFixed(0)}px;${dl(d)}" d="${taper(P,Q,{x:c.x,y:c.y},w0,w1)}" fill="${c.leaf?'#5A3E26':'url(#bark)'}"/>`;
+      for(let j=0;j<6;j++){const t=rr(.35,.95),u=1-t,px=u*u*P.x+2*u*t*Q.x+t*t*c.x,py=u*u*P.y+2*u*t*Q.y+t*t*c.y;fr+=leafPath(px+rr(-10,10),py+rr(-10,10),rr(0,6.28),rr(10,17),GREENS[3+Math.floor(rr(0,4))],'gw',`transform-origin:${px.toFixed(0)}px ${py.toFixed(0)}px;${dl(d+400+rr(0,300))}`)}
+      if(!c.leaf){back+=blob(c.x,c.y-24,52,18,66,.6,d+200);
+        lab+=`<text class="tl gw" style="transform-origin:${c.x.toFixed(0)}px ${c.y.toFixed(0)}px;${dl(d+300)}" x="${c.x.toFixed(0)}" y="${(c.y+30).toFixed(0)}" text-anchor="middle">${esc(lname(c.l))} · ${esc(c.nat||c.f)}</text>`}
+      branch(c)})};
+  branch(root);
+  const leafDelay=350+260*Math.max(...L.map(x=>x.d))+200;
+  L.forEach(x=>{[.45,.72].forEach(t=>back+=blob(top.x+(x.x-top.x)*t,top.y+(x.y-top.y)*t-10,44,9,40,.55,leafDelay-500));back+=blob(x.x,x.y,54,20,74,.68,leafDelay-200);
+    for(let i=0;i<3;i++){const a=rr(0,6.28),d=rr(40,80),fx=x.x+Math.cos(a)*d,fy=x.y+Math.sin(a)*d*.7;fr+=`<g class="gw" style="transform-origin:${fx.toFixed(0)}px ${fy.toFixed(0)}px;${dl(leafDelay+300+rr(0,400))}">${flower(fx,fy,rr(3,4.5),i%2?'#F7C6D9':'#FFF1C9')}</g>`}
+    for(let i=0;i<16;i++){const a=rr(0,6.28),d=rr(36,82);fr+=leafPath(x.x+Math.cos(a)*d,x.y+Math.sin(a)*d*.72,rr(0,6.28),rr(12,20),GREENS[3+Math.floor(rr(0,4))],'gw',`transform-origin:${x.x.toFixed(0)}px ${x.y.toFixed(0)}px;${dl(leafDelay+rr(0,300))}`)}});
+  // листья-карточки
+  L.forEach(x=>{const isOpen=mode==='full'||open.has(x.i),m=miss.has(x.i);
+    lf+=`<g class="lf${isOpen?' open':''}${m?' miss':''}${opt.hl===x.i?' hl':''}" id="lf-${x.i}" data-i="${x.i}" transform="translate(${x.x.toFixed(1)} ${x.y.toFixed(1)})"><g class="gw" style="transform-origin:${x.x.toFixed(0)}px ${x.y.toFixed(0)}px;${dl(leafDelay+x.i*45)}">${isOpen?badgeSVG(x,m):budSVG(x)}</g></g>`});
+  // табличка корня
+  const z=Z(),rl=e.t,rn=esc(rl.f),rw=Math.max(tw(rl.f,`400 ${z.pf}px Forum`)+(rl.nat?tw(rl.nat,`${z.pf*.75}px serif`)+18:0),tw('корень · '+lname(rl.l),`500 ${z.pl}px 'Alegreya Sans'`))+44;
+  lab+=`<g class="gw" style="transform-origin:600px 700px;${dl(600)}"><path d="M${600-rw/2+20} 690V668M${600+rw/2-20} 690V668" stroke="#2A1C10" stroke-width="3"/><rect x="${600-rw/2}" y="${690}" width="${rw}" height="${z.ph}" rx="10" fill="#2B1D12" stroke="var(--gold)" stroke-width="1.5"/>`+
+    `<text x="600" y="${690+z.ph*.5}" text-anchor="middle"><tspan style="font:400 ${z.pf}px var(--f-d);fill:var(--ink)">${rn}</tspan>${rl.nat?`<tspan dx="10" style="font:${z.pf*.75}px serif;fill:var(--gold2)">${esc(rl.nat)}</tspan>`:''}</text>`+
+    `<text x="600" y="${690+z.ph*.82}" text-anchor="middle" style="font:500 ${z.pl}px var(--f-b);fill:var(--soft)">корень · ${esc(lname(rl.l))}</text></g>`;
+  // светлячки
+  let ff='';for(let i=0;i<14;i++)ff+=`<circle class="fly" style="animation-delay:-${rr(0,5).toFixed(1)}s" cx="${rr(80,1120).toFixed(0)}" cy="${rr(60,700).toFixed(0)}" r="${rr(1.5,3).toFixed(1)}" fill="#F6D58A" opacity=".8"/>`;
+  svg.innerHTML=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#E8B84E" stop-opacity=".14"/><stop offset="1" stop-color="#E8B84E" stop-opacity="0"/></radialGradient>
+   <radialGradient id="soil"><stop offset="0" stop-color="#3C2D1E"/><stop offset="1" stop-color="#3C2D1E" stop-opacity="0"/></radialGradient>
+   <linearGradient id="bark" x1="0" x2="1"><stop offset="0" stop-color="#4A321F"/><stop offset=".45" stop-color="#7A5A3A"/><stop offset=".6" stop-color="#8C6844"/><stop offset="1" stop-color="#3E2A1A"/></linearGradient>
+   <radialGradient id="bud" cx=".35" cy=".35"><stop offset="0" stop-color="#C9EBB0"/><stop offset=".6" stop-color="#5AA866"/><stop offset="1" stop-color="#2A6342"/></radialGradient>
+   <filter id="sh" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".45"/></filter></defs>`+back+br+fr+lab+lf+ff;
+  svg.setAttribute('aria-label','Родословное дерево имени '+e.n);svg.setAttribute('viewBox',compact()?'250 0 700 860':'0 0 1200 860');svg.classList.toggle('compact',compact());
+  svg.querySelectorAll('.lf').forEach(g=>g.addEventListener('click',()=>{if(!g.classList.contains('open'))return;const x=L[+g.dataset.i];speak(x.f,x.l)}));
+  const fams=[...new Set(L.map(x=>fam(x.l)))];
+  $('#legend').innerHTML=fams.map(f=>`<span><i class="dot" style="background:${COL[f]}"></i>${FAM[f]}</span>`).join('')+(canSpeak?'<span>· нажмите на распустившийся лист, чтобы услышать имя</span>':'');
+  return{L};
+}
+function bloom(x,m){const g=$('#lf-'+x.i);if(!g)return;g.classList.add('open');if(m)g.classList.add('miss');g.classList.remove('ask');g.innerHTML=badgeSVG(x,m)}
+
+
+/* ---------- поиск с подсказками ---------- */
+function attach(input,onPick){let box=null,items=[],act=0;
+  const close=()=>{if(box){box.remove();box=null}};
+  const render=()=>{close();if(!items.length)return;box=document.createElement('div');box.className='sugg';
+    items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';if(i===act)b.className='act';
+      b.innerHTML=`<span>${esc(it.label)}</span>${it.main?'':`<small>${it.l?esc(lname(it.l))+' → ':'→ '}${esc(it.e.n)}</small>`}`;
+      b.addEventListener('mousedown',ev=>{ev.preventDefault();close();input.value=it.e.n;onPick(it.e)});box.appendChild(b)});
+    input.parentElement.appendChild(box)};
+  input.addEventListener('input',()=>{items=search(input.value);act=0;render()});
+  input.addEventListener('keydown',ev=>{if(ev.key==='ArrowDown'&&box){ev.preventDefault();act=(act+1)%items.length;render()}
+    else if(ev.key==='ArrowUp'&&box){ev.preventDefault();act=(act-1+items.length)%items.length;render()}
+    else if(ev.key==='Escape')close()
+    else if(ev.key==='Enter'){ev.preventDefault();const it=box?items[act]:search(input.value)[0];close();onPick(it?it.e:null,input.value)}});
+  input.addEventListener('blur',()=>setTimeout(close,150))}
+
+
+function kinCard(q){const svg=$('#tree');svg.classList.remove('compact');svg.setAttribute('viewBox',compact()?'170 120 860 560':'0 0 1200 860');const lw=Math.max(tw(q.x.f,"400 76px Forum")+120,420);
+  let s=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#E8B84E" stop-opacity=".18"/><stop offset="1" stop-color="#E8B84E" stop-opacity="0"/></radialGradient></defs><ellipse cx="600" cy="400" rx="520" ry="340" fill="url(#glow)"/>`;
+  for(let i=0;i<26;i++){const a=i/26*6.28,r=300+(i%3)*40;s+=leafPath(600+Math.cos(a)*r,400+Math.sin(a)*r*.62,a+1.2,18+(i%4)*5,GREENS[2+i%4],'pop',`animation-delay:${i*20}ms;opacity:.85`)}
+  s+=`<g class="pop"><path d="M${600-lw/2} 400C${600-lw/2+60} 230 ${600+lw/2-60} 230 ${600+lw/2} 400C${600+lw/2-60} 570 ${600-lw/2+60} 570 ${600-lw/2} 400Z" fill="${COL[fam(q.x.l)]}"/><path d="M${600-lw/2+30} 400H${600+lw/2-30}" stroke="rgba(16,38,30,.25)" stroke-width="3"/>
+  <text x="600" y="395" text-anchor="middle" style="font:400 76px var(--f-d);fill:#10261E">${esc(q.x.f)}</text><text x="600" y="450" text-anchor="middle" style="font:700 30px var(--f-b);fill:rgba(16,38,30,.75)">${esc(lname(q.x.l))}</text></g>`;
+  svg.innerHTML=s;$('#legend').innerHTML='Какому русскому имени родственен этот лист?'}
+function pairsScene(a,b,state){const svg=$('#tree');svg.classList.remove('compact');svg.setAttribute('viewBox',compact()?'110 190 980 640':'0 0 1200 860');let s=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#E8B84E" stop-opacity=".14"/><stop offset="1" stop-color="#E8B84E" stop-opacity="0"/></radialGradient><radialGradient id="soil"><stop offset="0" stop-color="#3C2D1E"/><stop offset="1" stop-color="#3C2D1E" stop-opacity="0"/></radialGradient><linearGradient id="bark" x1="0" x2="1"><stop offset="0" stop-color="#4A321F"/><stop offset=".5" stop-color="#8C6844"/><stop offset="1" stop-color="#3E2A1A"/></linearGradient></defs><ellipse cx="600" cy="360" rx="560" ry="340" fill="url(#glow)"/><ellipse cx="600" cy="640" rx="560" ry="60" fill="url(#soil)"/>`;
+  const tree=(cx,name,col)=>{const R=rng(name),rr=(a,b)=>a+R()*(b-a);let t='';
+    [[-60,22],[-25,34],[20,34],[58,20]].forEach(([dx,dy])=>t+=`<path d="${taper({x:cx+dx*.1,y:645},{x:cx+dx*.6,y:650+dy*.6},{x:cx+dx,y:650+dy},14,2)}" fill="#3A2818"/>`);
+    t+=`<path d="${taper({x:cx,y:655},{x:cx-8,y:540},{x:cx,y:420},52,22)}" fill="url(#bark)"/>`;
+    [[-95,330],[0,300],[95,335]].forEach(([dx,y])=>t+=`<path d="${taper({x:cx,y:470},{x:cx+dx*.3,y:420},{x:cx+dx,y},14,4)}" fill="url(#bark)"/>`);
+    t+=foliage(rr,cx,330,68,64,150,.8);
+    for(let i=0;i<26;i++){const a=rr(0,6.28),d=rr(60,150);t+=leafPath(cx+Math.cos(a)*d,335+Math.sin(a)*d*.62,rr(0,6.28),rr(12,20),GREENS[3+Math.floor(rr(0,4))])}
+    for(let i=0;i<6;i++){const a=rr(0,6.28),d=rr(70,130);t+=flower(cx+Math.cos(a)*d,335+Math.sin(a)*d*.6,rr(3.5,5),i%2?'#F7C6D9':'#FFF1C9')}
+    const w=Math.max(tw(name,"400 46px Forum")+60,170);t+=`<rect x="${cx-w/2}" y="300" width="${w}" height="74" rx="22" fill="${col}" stroke="rgba(255,255,255,.6)"/><text x="${cx}" y="352" text-anchor="middle" style="font:400 46px var(--f-d);fill:#10261E">${esc(name)}</text>`;return t};
+  s+=tree(330,a,'#9ED6B4')+tree(870,b,'#A6CBFA');
+  if(state===1)s+=`<path class="gw" style="transform-origin:330px 660px" d="M330 650C380 790 820 790 870 650" stroke="var(--gold)" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="600" cy="755" r="12" fill="var(--gold)"/><text x="600" y="805" text-anchor="middle" style="font:700 34px var(--f-b);fill:var(--gold2)">общий корень</text>`;
+  if(state===0)s+=`<path d="M330 650q-30 60-80 80M330 650q30 70 70 80M870 650q-30 60-70 80M870 650q30 70 80 80" stroke="#3A2818" stroke-width="8" fill="none" stroke-linecap="round"/><text x="600" y="760" text-anchor="middle" style="font:700 34px var(--f-b);fill:var(--bad)">разные корни</text>`;
+  if(state==null)s+=`<text x="600" y="380" text-anchor="middle" style="font:400 90px var(--f-d);fill:var(--gold2)">?</text>`;
+  svg.innerHTML=s;$('#legend').innerHTML='Созвучие обманчиво: проверьте, общие ли у имён корни'}
+function questions(e,L){const qs=[];const used=new Set();
+  const c=shuffle(L.filter(x=>x.l!=='ru'));const nt=c.filter(x=>norm(x.f)!==norm(e.n)),tv=c.filter(x=>norm(x.f)===norm(e.n));
+  for(const x of[...nt,...tv]){if(used.has(x.l))continue;
+    const pool=shuffle((BYLANG[x.l]||[]).filter(p=>p.e!==e&&!e.set.has(norm(p.f)))).sort((a,b)=>(b.e.g===e.g)-(a.e.g===e.g));
+    const ds=[],seen=new Set([norm(x.f)]);for(const p of pool){const k=norm(p.f);if(!seen.has(k)){seen.add(k);ds.push(p.f)}if(ds.length===3)break}
+    if(ds.length<3)continue;used.add(x.l);qs.push({x,opts:shuffle([x.f,...ds])});if(qs.length===8)break}
+  return qs}
+
+/* ---------- прогресс, ранги, награды ---------- */
+const KEY='derevo-imen-v2';
+const ST={leaves:0,aw:{},best:{},seen:[],falseOk:0};
+try{Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(err){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(err){}};
+let streak=0,me=null,stop=null;
+const RANKS=[[0,'Семечко'],[5,'Росток'],[15,'Саженец'],[30,'Молодое дерево'],[50,'Могучий дуб'],[80,'Древо мудрости']];
+const rankOf=n=>RANKS.reduce((r,x,i)=>n>=x[0]?i:r,0);
+const GLYPH={leaf:'M4 20C4 10 10 4 20 4c0 10-6 16-16 16Z',flame:'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 2 4 3 4 0-3-1-6 0-9Z',tree:'M12 2a6 6 0 0 1 6 6 5 5 0 0 1-2 9h-3v5h-2v-5H8a5 5 0 0 1-2-9 6 6 0 0 1 6-6Z',star:'M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9Z',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm10-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',compass:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4 6-2.5 5.5L8 16l2.5-5.5Z',root:'M11 2h2v8l5 6-1.5 1.2L13 13v9h-2v-9l-3.5 4.2L6 16l5-6Z',crown:'M3 18h18l-1-10-5 4-3-7-3 7-5-4Z',people:'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-4 3-6 6-6s6 2 6 6Zm12 0c0-2-1-4-2-5 1-.6 2.5-1 4-1 3 0 6 2 6 6Z',mask:'M3 6h18v6a9 9 0 0 1-18 0Zm5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm8 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z',basket:'M3 9h18l-2 11H5Zm4-1 4-6h2l4 6h-2l-3-4-3 4Z',path:'M2 20c6 0 5-8 10-8s4-8 10-8v3c-4 0-3 8-10 8-4 0-4 8-10 8Z'};
+const AW=[
+ {id:'first',t:'Первый лист',d:'Дать первый верный ответ',g:'leaf'},
+ {id:'streak5',t:'Пять подряд',d:'5 верных ответов подряд',g:'flame'},
+ {id:'streak10',t:'Неудержимый',d:'10 верных ответов подряд',g:'flame'},
+ {id:'ch1',t:'Садовник',d:'Распустить своё дерево — глава 1',g:'tree'},
+ {id:'ch1p',t:'Всё в цвету',d:'Пройти главу 1 без ошибок',g:'star'},
+ {id:'ch2',t:'Следопыт',d:'Найти родню 6 раз из 8',g:'compass'},
+ {id:'ch3',t:'Знаток корней',d:'8 из 10 в главе «Родня или нет?»',g:'root'},
+ {id:'false3',t:'Не проведёшь',d:'Разоблачить 3 ложных созвучия',g:'mask'},
+ {id:'fall20',t:'Листолов',d:'Поймать 20 листьев за один листопад',g:'basket'},
+ {id:'fall0',t:'Зоркий глаз',d:'Листопад без ошибок — от 10 листьев',g:'eye'},
+ {id:'path',t:'Хранитель пути',d:'Пройти главу «Путь имени»',g:'path'},
+ {id:'path6',t:'Летописец',d:'Собрать все 6 путей без ошибок',g:'crown'},
+ {id:'group10',t:'Знаю свою группу',d:'Открыть 10 карточек одногруппников',g:'people'},
+ {id:'all5',t:'Все главы',d:'Пройти все пять глав',g:'star'},
+ {id:'oak',t:'Могучий дуб',d:'Собрать 50 листьев',g:'tree'}
+];
+function medal(a,on,size=64){const g=GLYPH[a.g];const stroke=false;
+  return`<svg class="medal" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="${on?'url(#mg)':'#24363B'}"/><circle cx="32" cy="32" r="24.5" fill="${on?'#123A2E':'#16252A'}" stroke="${on?'#F6D58A':'#2E4248'}" stroke-width="1.2"/>`+
+  (on?`<path d="M14 40c-4-8-2-16 4-21M50 40c4-8 2-16-4-21" stroke="#78BF73" stroke-width="2" fill="none" stroke-linecap="round"/>`:'')+
+  `<g transform="translate(20 20)"><path d="${g}" fill="${on?'#F6D58A':'#3B5258'}" fill-rule="evenodd"/></g></svg>`}
+const T_=(id)=>AW.find(a=>a.id===id);
+function updRank(){const n=ST.leaves,r=rankOf(n),nx=RANKS[r+1];const p=nx?((n-RANKS[r][0])/(nx[0]-RANKS[r][0]))*100:100;
+  $('#rank').innerHTML=`<span class="rk">${RANKS[r][1]}</span><span class="lv">${n} ${plural(n,['лист','листа','листьев'])}</span><i class="rb"><b style="width:${p.toFixed(0)}%"></b></i>`}
+function award(id){if(ST.aw[id])return;ST.aw[id]=Date.now();save();const a=T_(id);
+  toast(`${medal(a,true,52)}<div><small>Новая награда</small><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div>`);
+  if(id!=='all5'&&doneAll())award('all5')}
+const CH=[{id:'tree',t:'Распусти дерево',d:'Угадывай, как твоё имя звучит на других языках, — и бутоны раскроются.'},
+ {id:'kin',t:'Найди родню',d:'С дерева упал лист на чужом языке. Какому русскому имени он родственен?'},
+ {id:'pairs',t:'Родня или нет?',d:'Похожие имена бывают родственниками, а бывают двойниками. Разоблачи обман.'},
+ {id:'fall',t:'Листопад',d:'Аркада на скорость: лови только листья своего имени, чужие не трогай.'},
+ {id:'path',t:'Путь имени',d:'Собери путешествие имени по языкам — от древнего корня до наших дней.'}];
+const doneAll=()=>CH.every(c=>ST.best[c.id]!==undefined);
+function finish(id,frac){const was=ST.best[id];ST.best[id]=Math.max(was||0,frac);save();if(doneAll())award('all5');if(frac>=.6)confetti()}
+const stars=f=>f===undefined?0:f>=.9?3:f>=.6?2:1;
+const starRow=f=>`<span class="stars" aria-label="${stars(f)} из 3">${[0,1,2].map(i=>`<i class="${i<stars(f)?'on':''}">★</i>`).join('')}</span>`;
+function addLeaves(n){const r0=rankOf(ST.leaves);ST.leaves+=n;save();updRank();const r1=rankOf(ST.leaves);
+  if(r1>r0)toast(`<i class="rkbig"></i><div><small>Новый ранг</small><b>Ваше дерево выросло</b><span>${ST.leaves} ${plural(ST.leaves,['лист','листа','листьев'])} собрано</span></div>`);
+  if(ST.leaves>=50)award('oak')}
+function correct(){streak++;award('first');if(streak>=5)award('streak5');if(streak>=10)award('streak10')}
+function wrong(){streak=0}
+const tq=[];let tbusy=false;
+function toast(h){tq.push(h);if(!tbusy)nextToast()}
+function nextToast(){const h=tq.shift();const el=$('#toast');if(!h){tbusy=false;return}tbusy=true;el.innerHTML=h;el.classList.add('show');setTimeout(()=>{el.classList.remove('show');setTimeout(nextToast,450)},3200)}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=$('#confetti');
+  for(let i=0;i<46;i++){const s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.background=pick(['#78BF73','#E8B84E','#F7C6D9','#9ED6B4','#F2C46B','#A6CBFA']);
+    s.style.animationDelay=(Math.random()*.7)+'s';s.style.animationDuration=(2.2+Math.random()*1.6)+'s';s.style.setProperty('--r',(Math.random()*720-360)+'deg');box.appendChild(s);setTimeout(()=>s.remove(),4800)}}
+const chHead=(i,extra='')=>{const c=CH[i-1];return`<div class="chead"><span class="cnum">${i}</span><div><p class="ch">Глава ${i}${extra?' · '+extra:''}</p><b class="ctitle">${c.t}</b></div></div>`};
+
+/* ---------- навигация ---------- */
+const P=$('#panel');
+const VIEWS={home:['stage','chapters'],tree:['stage'],kin:['stage'],pairs:['stage'],fall:['stage'],path:['stage'],card:['stage','cardBand'],names:['names'],awards:['awardsBand']};
+let activeView='home', treeTimer;
+function nav(v){activeView=v;clearTimeout(treeTimer);$('#sceneTools').hidden=v==='fall';if(stop){stop();stop=null}
+  const cur=v==='card'?'names':v==='home'?'':v;
+  document.querySelectorAll('.nav button').forEach(b=>{const on=b.dataset.go===cur;b.setAttribute('aria-current',on);if(on)b.parentElement.scrollLeft=b.offsetLeft-b.parentElement.offsetLeft-16});
+  ['stage','chapters','cardBand','names','awardsBand'].forEach(id=>$('#'+id).hidden=!VIEWS[v].includes(id));
+  $('#stage').classList.toggle('is-home',v==='home');$('#tree').toggleAttribute('hidden',v==='fall');$('#arena').hidden=v!=='fall';$('#legend').hidden=v==='fall';
+  try{history.replaceState(null,'',v==='home'?location.pathname:'#'+(v==='card'?'names':v))}catch(err){}}
+function go(v){if(v==='tree'){me?startTree(me):home(true)}else if(v==='kin')kinStart();else if(v==='pairs')pairsStart();else if(v==='fall')fallStart();else if(v==='path')pathStart();else if(v==='names')namesView();else if(v==='awards')awardsView();else home();window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b){ev.preventDefault();go(b.dataset.go)}});
+$('#rank').addEventListener('click',()=>go('awards'));
+
+/* ---------- главная ---------- */
+const DEMO=D.find(e=>e.n==='Мария');
+function home(focus){nav('home');drawTree(me||DEMO);
+  P.innerHTML=`<div class="eyebrow">Интерактивный атлас имён</div><h1>У каждого имени<br>есть <span style="color:var(--gold2)">свои корни.</span></h1>
+  <p class="lead">Узнайте, откуда пришло ваше имя, как оно звучит в других странах и какие истории скрывают его корни. Исследуйте мир языков в пяти играх.</p>
+  <form class="field" id="fHome" autocomplete="off"><input id="qHome" placeholder="Ваше имя, например Амирхан" aria-label="Ваше имя"><button class="btn">Вырастить моё дерево →</button></form><div class="row" style="margin:8px 0 16px"><button class="btn ghost" data-go="names">Открыть каталог имён</button><button class="btn ghost" id="randomName">Случайное имя</button></div>
+  <div class="chips" id="hChips"></div><p class="note" id="hNote">${D.length} ${plural(D.length,['имя','имени','имён'])} нашей группы, ${ALL_LANGS.size} ${plural(ALL_LANGS.size,['язык','языка','языков'])}, 5 глав и ${AW.length} наград.</p><div class="stats"><div><b>${D.length}</b><span>имён в атласе</span></div><div><b>${ALL_LANGS.size}</b><span>языков</span></div><div><b>${CH.length}</b><span>игровых глав</span></div></div>`;
+  $('#randomName').onclick=()=>openCard(pick(D));
+  const inp=$('#qHome');
+  const choose=(e,raw)=>{if(e){me=e;startTree(e);return}const s=search(raw||inp.value);
+    $('#hNote').innerHTML=`Имени «${esc(raw||inp.value)}» нет в списке группы. ${s.length?'Может быть, '+s.slice(0,3).map(x=>`<button class="chip" data-n="${x.e.id}">${esc(x.e.n)}</button>`).join(' ')+'?':'Выберите имя ниже.'}`;
+    $('#hNote').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{me=D[+b.dataset.n];startTree(me)})};
+  attach(inp,choose);$('#fHome').addEventListener('submit',ev=>{ev.preventDefault();choose(exact(inp.value),inp.value)});
+  ['Амирхан','Илья','Виктория','Александр','Дарья','Ярослав','Зарина','Назар','Татьяна','Наталья'].forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>{me=D.find(e=>e.n===n);startTree(me)};$('#hChips').appendChild(b)});
+  if(focus){inp.focus();$('#hNote').textContent='Сначала введите своё имя — из него вырастет дерево.'}
+  renderChapters()}
+function renderChapters(){const got=Object.keys(ST.aw).length;
+  $('#chapters').innerHTML=`<div class="bhead"><div><div class="eyebrow">Учитесь играя</div><h2 style="margin-top:8px">Пять глав путешествия</h2></div><button class="sumup" data-go="awards">${medal(AW[0],got>0,40)}<span><b>${RANKS[rankOf(ST.leaves)][1]}</b> · ${ST.leaves} ${plural(ST.leaves,['лист','листа','листьев'])} · наград ${got} из ${AW.length}</span></button></div>
+  <div class="chgrid">${CH.map((c,i)=>`<article class="chcard"><div class="chtop"><span class="cnum">${i+1}</span>${starRow(ST.best[c.id])}</div><h3>${c.t}</h3><p>${c.d}</p><button class="btn ${ST.best[c.id]===undefined?'':'ghost'}" data-go="${c.id}">${ST.best[c.id]===undefined?'Играть':'Сыграть ещё'}</button></article>`).join('')}</div>`}
+
+/* ---------- глава 1: распусти дерево ---------- */
+let G=null;
+function startTree(e){nav('tree');me=e;const {L}=drawTree(e,{mode:'buds'});const qs=questions(e,L);G={e,L,qs,i:0,res:[]};
+  if(qs.length<3){L.forEach(x=>bloom(x));openCard(e);return}
+  P.innerHTML=chHead(1)+`<p class="lead" style="margin-top:12px">Дерево имени <b>${esc(e.n)}</b> выросло. На ветках ${qs.length} ${plural(qs.length,['бутон','бутона','бутонов'])} — раскройте их правильными ответами.</p>`;
+  treeTimer=setTimeout(()=>{if(activeView==='tree')ask()},650)}
+function ask(){const {e,qs,i,res}=G,q=qs[i];document.querySelectorAll('.lf.ask').forEach(g=>g.classList.remove('ask'));$('#lf-'+q.x.i)?.classList.add('ask');
+  P.innerHTML=chHead(1)+`<div class="prog">${qs.map((_,k)=>`<i class="${res[k]===true?'ok':res[k]===false?'bad':k===i?'cur':''}"></i>`).join('')}</div>
+  <div class="meta"><span>Бутон ${i+1} из ${qs.length}</span><span>${streak>1?'Серия '+streak:esc(e.n)}</span></div>
+  <p class="q">Как имя <b>${esc(e.n)}</b> звучит на языке <b>${esc(lname(q.x.l))}</b>?</p>
+  <div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  P.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=q.opts[+b.dataset.k]===q.x.f;res[i]=ok;if(ok){correct();addLeaves(1)}else wrong();
+    P.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(q.opts[+o.dataset.k]===q.x.f)o.classList.add('right');else if(o===b)o.classList.add('wrong')});
+    bloom(q.x,!ok);if(ok)speak(q.x.f,q.x.l);
+    $('#fb').innerHTML=(ok?'<b class="y">Бутон раскрылся!</b> ':'<b class="n">Не угадали.</b> ')+`${esc(lname(q.x.l))}: <b>${esc(q.x.f)}</b>${q.x.v.length?' (ещё '+esc(q.x.v.join(', '))+')':''}.`+
+      `<div class="row"><button class="btn" id="nx">${i+1<qs.length?'Следующий бутон':'Раскрыть всё дерево'}</button></div>`;
+    $('#nx').onclick=()=>{G.i++;G.i<qs.length?ask():treeEnd()};$('#nx').focus()})}
+function treeEnd(){const {e,L,qs,res}=G;const asked=new Set(qs.map(q=>q.x.i));L.filter(x=>!asked.has(x.i)).forEach((x,k)=>setTimeout(()=>bloom(x),k*70));
+  const s=res.filter(Boolean).length,f=s/qs.length;finish('tree',f);award('ch1');if(s===qs.length)award('ch1p');
+  P.innerHTML=chHead(1,'пройдена')+`<div class="result"><div class="big">${s}<small>/${qs.length}</small></div>${starRow(f)}</div>
+  <p class="lead">${s===qs.length?'Безупречно: вы узнаёте своё имя в любом наряде.':f>=.6?'Хороший результат — некоторые формы правда трудно узнать.':'Неожиданно, правда? Посмотрите, как сильно имя менялось в пути.'}</p>
+  <div class="row"><button class="btn" data-go="kin">Глава 2: Найди родню</button><button class="btn ghost" id="card1">Карточка имени</button></div>`;
+  $('#card1').onclick=()=>openCard(e)}
+
+/* ---------- глава 2: найди родню ---------- */
+const NEAR=new Set(['ru','uk','be','bg','sr']);
+let K=null;
+function kinRound(){for(let t=0;t<60;t++){const e=pick(D);const {L}=layout(e);const cand=L.filter(x=>!NEAR.has(x.l)&&norm(x.f)!==norm(e.n));if(!cand.length)continue;const x=pick(cand);
+    const others=shuffle(D.filter(o=>o!==e&&!o.set.has(norm(x.f)))).sort((a,b)=>(b.g===e.g)-(a.g===e.g)).slice(0,3);return{e,x,opts:shuffle([e,...others])}}}
+function kinStart(){nav('kin');K={i:0,n:8,ok:0,q:kinRound()};kinAsk()}
+function kinAsk(){const q=K.q;kinCard(q);
+  P.innerHTML=chHead(2)+`<div class="prog">${Array.from({length:K.n},(_,k)=>`<i class="${k<K.i?(K['r'+k]?'ok':'bad'):k===K.i?'cur':''}"></i>`).join('')}</div>
+  <div class="meta"><span>Лист ${K.i+1} из ${K.n}</span><span>${streak>1?'Серия '+streak:'Угадано '+K.ok}</span></div>
+  <p class="q">Лист <b>${esc(q.x.f)}</b> (${esc(lname(q.x.l))}) упал с дерева. С какого?</p>
+  <div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.n)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  P.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=q.opts[+b.dataset.k]===q.e;K['r'+K.i]=ok;if(ok){K.ok++;correct();addLeaves(1)}else wrong();
+    P.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(q.opts[+o.dataset.k]===q.e)o.classList.add('right');else if(o===b)o.classList.add('wrong')});
+    drawTree(q.e,{hl:q.x.i});
+    $('#fb').innerHTML=(ok?'<b class="y">Верно!</b> ':'<b class="n">Нет.</b> ')+`${esc(q.x.f)} — это <b>${esc(q.e.n)}</b>: ${esc(q.e.m)}. Лист подсвечен на дереве.`+
+      `<div class="row"><button class="btn" id="nx">${K.i+1<K.n?'Следующий лист':'Итог главы'}</button></div>`;
+    $('#nx').onclick=()=>{K.i++;if(K.i<K.n){K.q=kinRound();kinAsk()}else kinEnd()};$('#nx').focus()})}
+function kinEnd(){const f=K.ok/K.n;finish('kin',f);if(K.ok>=6)award('ch2');
+  P.innerHTML=chHead(2,'пройдена')+`<div class="result"><div class="big">${K.ok}<small>/${K.n}</small></div>${starRow(f)}</div><p class="lead">${K.ok>=6?'Отличное чутьё на родство имён.':K.ok>=4?'Неплохо: часть имён изменилась до неузнаваемости.':'Имена умеют маскироваться. Дальше будет хитрее.'}</p>
+  <div class="row"><button class="btn" data-go="pairs">Глава 3: Родня или нет?</button><button class="btn ghost" data-go="kin">Ещё раз</button></div>`}
+
+/* ---------- глава 3: родня или нет ---------- */
+let Q=null;
+function pairsStart(){nav('pairs');const t=shuffle(PAIRS.filter(p=>p[2])).slice(0,5),f=shuffle(PAIRS.filter(p=>!p[2])).slice(0,5);Q={qs:shuffle([...t,...f]),i:0,ok:0,r:[]};pairsAsk()}
+function pairsAsk(){const [a,b,yes,why]=Q.qs[Q.i];pairsScene(a,b,null);
+  P.innerHTML=chHead(3)+`<div class="prog">${Q.qs.map((_,k)=>`<i class="${k<Q.i?(Q.r[k]?'ok':'bad'):k===Q.i?'cur':''}"></i>`).join('')}</div>
+  <div class="meta"><span>Пара ${Q.i+1} из ${Q.qs.length}</span><span>${streak>1?'Серия '+streak:'Верно '+Q.ok}</span></div>
+  <p class="q">У <b>${esc(a)}</b> и <b>${esc(b)}</b> общий корень?</p>
+  <div class="opts"><button class="opt" data-v="1">Да, родня</button><button class="opt" data-v="0">Нет, двойники</button></div><div class="fb" id="fb"></div>`;
+  P.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{const ok=+btn.dataset.v===yes;Q.r[Q.i]=ok;if(ok){Q.ok++;correct();addLeaves(1);if(!yes){ST.falseOk=(ST.falseOk||0)+1;save();if(ST.falseOk>=3)award('false3')}}else wrong();
+    P.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.v===yes)o.classList.add('right');else if(o===btn)o.classList.add('wrong')});
+    pairsScene(a,b,yes);$('#fb').innerHTML=(ok?'<b class="y">Верно.</b> ':'<b class="n">Ошибка.</b> ')+esc(why)+`<div class="row"><button class="btn" id="nx">${Q.i+1<Q.qs.length?'Следующая пара':'Итог главы'}</button></div>`;
+    $('#nx').onclick=()=>{Q.i++;Q.i<Q.qs.length?pairsAsk():pairsEnd()};$('#nx').focus()})}
+function pairsEnd(){const f=Q.ok/Q.qs.length;finish('pairs',f);if(Q.ok>=8)award('ch3');
+  P.innerHTML=chHead(3,'пройдена')+`<div class="result"><div class="big">${Q.ok}<small>/${Q.qs.length}</small></div>${starRow(f)}</div><p class="lead">Похожее звучание ещё не родство: этимолог проверяет историю слова, а не созвучие.</p>
+  <div class="row"><button class="btn" data-go="fall">Глава 4: Листопад</button><button class="btn ghost" data-go="pairs">Новые пары</button></div>`}
+
+/* ---------- глава 4: листопад ---------- */
+const LEAFC=['#9ED6B4','#F2C46B','#A6CBFA','#F4987F','#C9E78F','#F7C6D9'];
+function fallStart(e0){nav('fall');const pool=D.filter(x=>x.lv.length>=7);const e=e0||(me&&me.lv.length>=6?me:pick(pool));
+  const ar=$('#arena');ar.querySelectorAll('.fl,.idle').forEach(x=>x.remove());
+  const idle=document.createElement('div');idle.className='idle';idle.innerHTML=`<span>Лови листья имени</span><b>${esc(e.n)}</b><em>${esc(e.lv.slice(0,4).map(x=>x.f).join(' · '))} …</em>`;ar.appendChild(idle);
+  P.innerHTML=chHead(4)+`<p class="q">Лови листья с именем <b>${esc(e.n)}</b> на других языках.</p><p class="lead">Листья падают всё быстрее. Чужое имя — минус жизнь, а их всего три. На игру 40 секунд.</p>
+  <div class="row"><button class="btn" id="go">Начать листопад</button><button class="btn ghost" id="other">Другое имя</button></div>`;
+  $('#go').onclick=()=>fallRun(e);$('#other').onclick=()=>fallStart(pick(pool.filter(x=>x!==e)))}
+function fallRun(e){const ar=$('#arena');ar.querySelectorAll('.fl,.idle').forEach(x=>x.remove());
+  const good=[];e.lv.forEach(x=>[x.f,...x.v].forEach(f=>{if(norm(f)!==norm(e.n))good.push([f,x.l])}));
+  const bad=[];D.forEach(o=>{if(o!==e)o.lv.forEach(x=>{if(!e.set.has(norm(x.f)))bad.push([x.f,x.l])})});
+  const dur=40000,small=ar.clientWidth<560;let t0=performance.now(),last=t0,next=t0+300,lives=3,caught=0,wrongs=0,alive=true,raf=0;const L=[];
+  P.innerHTML=chHead(4,'идёт листопад')+`<p class="q">Лови: <b>${esc(e.n)}</b></p><div class="timer"><i id="tbar"></i></div><div class="hud" id="hud"></div><p class="note">Нажимайте на листья с формами имени ${esc(e.n)}.</p><div class="row"><button class="btn ghost" id="quit">Закончить</button></div>`;
+  const hud=()=>{$('#hud').innerHTML=`<span><b>${caught}</b> поймано</span><span class="lives">${[0,1,2].map(i=>`<i class="${i<lives?'on':''}"></i>`).join('')}</span>`};hud();
+  function spawn(el){const ok=Math.random()<.5,[f,l]=ok?pick(good):pick(bad);const b=document.createElement('button');b.className='fl';b.type='button';
+    b.style.background=pick(LEAFC);b.innerHTML=`<b>${esc(f)}</b><small>${esc(lname(l))}</small>`;ar.appendChild(b);
+    const w=small?124:156,o={el:b,ok,x:Math.random()*(ar.clientWidth-w-8)+4,y:-80,vy:(small?62:72)+110*el/dur,a:12+Math.random()*26,ph:Math.random()*6,dead:false};
+    b.addEventListener('pointerdown',ev=>{ev.preventDefault();if(o.dead||!alive)return;o.dead=true;
+      if(o.ok){caught++;correct();addLeaves(1);b.classList.add('got')}else{lives--;wrongs++;wrong();b.classList.add('bad')}
+      hud();setTimeout(()=>b.remove(),520);if(lives<=0)end()});L.push(o)}
+  function loop(now){if(!alive)return;const dt=Math.min(.05,(now-last)/1000);last=now;const el=now-t0;
+    if(el>=dur)return end();if(now>=next){spawn(el);next=now+900-480*el/dur}
+    const H=ar.clientHeight;for(const o of L){if(o.dead&&!o.el.isConnected)continue;if(!o.dead)o.y+=o.vy*dt;
+      const x=o.x+Math.sin(now/650+o.ph)*o.a;o.el.style.transform=`translate(${x.toFixed(1)}px,${o.y.toFixed(1)}px) rotate(${(Math.sin(now/500+o.ph)*10).toFixed(1)}deg)`;
+      if(o.y>H+10&&!o.dead){o.dead=true;o.el.remove()}}
+    for(let i=L.length-1;i>=0;i--)if(!L[i].el.isConnected)L.splice(i,1);
+    $('#tbar').style.width=(100-el/dur*100).toFixed(1)+'%';raf=requestAnimationFrame(loop)}
+  function end(){if(!alive)return;alive=false;cancelAnimationFrame(raf);stop=null;L.forEach(o=>o.el.remove());
+    const f=Math.min(1,caught/20);finish('fall',f);if(caught>=20)award('fall20');if(wrongs===0&&caught>=10)award('fall0');
+    const idle=document.createElement('div');idle.className='idle';idle.innerHTML=`<span>Листопад окончен</span><b>${caught}</b><em>${plural(caught,['лист пойман','листа поймано','листьев поймано'])}</em>`;ar.appendChild(idle);
+    P.innerHTML=chHead(4,'окончен')+`<div class="result"><div class="big">${caught}</div>${starRow(f)}</div><p class="lead">${lives<=0?'Жизни закончились — чужие имена коварны.':'Время вышло.'} Ошибок: ${wrongs}. Для трёх звёзд нужно 20 листьев.</p>
+    <div class="row"><button class="btn" data-go="path">Глава 5: Путь имени</button><button class="btn ghost" id="again">Ещё раз</button></div>`;$('#again').onclick=()=>fallRun(e)}
+  stop=()=>{alive=false;cancelAnimationFrame(raf);L.forEach(o=>o.el.remove())};$('#quit').onclick=end;raf=requestAnimationFrame(loop)}
+
+/* ---------- глава 5: путь имени ---------- */
+function pathsOf(e){const out=[];const rec=(n,acc)=>{const a=[...acc,n];if(n.leaf){if(a.length>=3)out.push(a)}else n.k.forEach(c=>{if(c.l!=='par'&&c.l!=='wrd')rec(c,a)})};rec(e.t,[]);
+  const uniq=out.filter(a=>new Set(a.map(n=>norm(n.f))).size===a.length);return uniq.length?uniq:out}
+let W=null;
+function pathStart(){nav('path');const pool=D.filter(e=>pathsOf(e).length);const first=me&&pathsOf(me).length?me:null;
+  const rounds=[];const used=new Set();while(rounds.length<6){const e=rounds.length===0&&first?first:pick(pool);if(used.has(e.n)&&used.size<pool.length)continue;used.add(e.n);const ps=pathsOf(e);const nr=ps.filter(p=>p.at(-1).l!=='ru');rounds.push({e,p:pick(nr.length?nr:ps)})}
+  W={rounds,i:0,perfect:0};pathRound()}
+function pathScene(r,placed){const svg=$('#tree'),C=compact(),n=r.p.length;svg.classList.toggle('compact',C);svg.setAttribute('viewBox',C?'250 0 700 860':'0 0 1200 860');
+  const pts=r.p.map((_,i)=>({x:600+(i===0||i===n-1?0:(i%2?-1:1)*(C?150:230)),y:760-i*(660/(n-1))}));const R=rng(r.e.n+n),rr=(a,b)=>a+R()*(b-a);
+  let s=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#E8B84E" stop-opacity=".16"/><stop offset="1" stop-color="#E8B84E" stop-opacity="0"/></radialGradient><linearGradient id="bark" x1="0" x2="1"><stop offset="0" stop-color="#4A321F"/><stop offset=".5" stop-color="#8C6844"/><stop offset="1" stop-color="#3E2A1A"/></linearGradient><filter id="sh" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".45"/></filter></defs><ellipse cx="600" cy="420" rx="560" ry="420" fill="url(#glow)"/>`;
+  [[-150,40],[-70,62],[0,70],[80,58],[150,36]].forEach(([dx,dy])=>s+=`<path d="${taper({x:600+dx*.1,y:790},{x:600+dx*.6,y:795+dy*.5},{x:600+dx,y:790+dy},16,2)}" fill="#3A2818"/>`);
+  for(let i=0;i<n-1;i++){const a=pts[i],b=pts[i+1],q={x:(a.x+b.x)/2+(b.x-a.x)*.1,y:(a.y+b.y)/2+40};const done=i<placed-1;
+    s+=`<path d="${taper(a,q,b,40-i*(28/n),36-(i+1)*(28/n))}" fill="${done?'url(#bark)':'#2C3B36'}" opacity="${done?1:.6}"/>`;
+    if(done){for(let j=0;j<8;j++){const t=rr(.2,.9),u=1-t,px=u*u*a.x+2*u*t*q.x+t*t*b.x,py=u*u*a.y+2*u*t*q.y+t*t*b.y;s+=leafPath(px+rr(-14,14),py+rr(-14,14),rr(0,6.28),rr(14,22),GREENS[3+Math.floor(rr(0,4))])}}}
+  if(placed===n)s+=foliage(rr,pts[n-1].x,pts[n-1].y-20,70,40,110,.75);
+  const z=Z();r.p.forEach((nd,i)=>{const p=pts[i];if(i<placed){const lab=nd.f+(i===0&&nd.nat?'  '+nd.nat:''),w=Math.max(tw(lab,`800 ${z.bn}px 'Alegreya Sans'`),tw(lname(nd.l),`500 ${z.bl}px 'Alegreya Sans'`))+(C?48:40),h=z.h,c=i===0?'#E8B84E':COL[fam(nd.l)]||COL.lat;
+      const cx=Math.min((C?945:1195)-w/2,Math.max((C?255:5)+w/2,p.x));
+      s+=`<g class="pop" style="transform-origin:${cx}px ${p.y}px"><rect x="${cx-w/2}" y="${p.y-h/2}" width="${w}" height="${h}" rx="18" fill="${c}" stroke="rgba(255,255,255,.6)" filter="url(#sh)"/><text class="bn" x="${cx}" y="${p.y-h*.02}">${esc(lab)}</text><text class="bl" x="${cx}" y="${p.y+h*.35}">${i===0?'корень · ':''}${esc(lname(nd.l))}</text></g>`}
+    else s+=`<circle cx="${p.x}" cy="${p.y}" r="${C?34:28}" fill="rgba(255,255,255,.04)" stroke="var(--gold)" stroke-dasharray="6 6" stroke-width="2"/><text x="${p.x}" y="${p.y+(C?12:9)}" text-anchor="middle" style="font:700 ${C?32:26}px var(--f-b);fill:var(--gold2)">${i+1}</text>`});
+  svg.innerHTML=s;$('#legend').innerHTML='Снизу — древний корень, сверху — современная форма'}
+function pathRound(){const r=W.rounds[W.i];r.placed=0;r.miss=0;pathScene(r,0);const order=shuffle(r.p.map((_,i)=>i));const last=r.p.at(-1);
+  P.innerHTML=chHead(5)+`<div class="prog">${W.rounds.map((x,k)=>`<i class="${k<W.i?(x.miss?'bad':'ok'):k===W.i?'cur':''}"></i>`).join('')}</div>
+  <div class="meta"><span>Путь ${W.i+1} из ${W.rounds.length}</span><span>${esc(r.e.n)}</span></div>
+  <p class="q">Как имя <b>${esc(r.e.n)}</b> дошло до формы <b>${esc(last.f)}</b> (${esc(lname(last.l))})? Нажимайте шаги от самого древнего.</p>
+  <div class="steps">${order.map(i=>`<button class="step" data-i="${i}"><b>${esc(r.p[i].f)}</b><small>${esc(lname(r.p[i].l))}</small></button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  P.querySelectorAll('.step').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===r.placed){r.placed++;b.disabled=true;b.classList.add('done');b.querySelector('b').insertAdjacentHTML('beforebegin',`<span class="no">${r.placed}</span>`);pathScene(r,r.placed);
+      if(r.placed===r.p.length){if(!r.miss){W.perfect++;correct();addLeaves(2)}else addLeaves(1);
+        $('#fb').innerHTML=(r.miss?`<b class="n">Путь собран с ошибками: ${r.miss}.</b> `:'<b class="y">Путь собран без ошибок!</b> ')+`${r.p.map(n=>esc(n.f)).join(' → ')}`+`<div class="row"><button class="btn" id="nx">${W.i+1<W.rounds.length?'Следующий путь':'Итог главы'}</button></div>`;
+        $('#nx').onclick=()=>{W.i++;W.i<W.rounds.length?pathRound():pathEnd()};$('#nx').focus()}}
+    else{r.miss++;wrong();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#fb').innerHTML='<b class="n">Не этот шаг.</b> Какой язык древнее?'}})}
+function pathEnd(){const f=W.perfect/W.rounds.length;finish('path',f);award('path');if(W.perfect===W.rounds.length)award('path6');
+  P.innerHTML=chHead(5,'пройдена')+`<div class="result"><div class="big">${W.perfect}<small>/${W.rounds.length}</small></div>${starRow(f)}</div><p class="lead">Путей без ошибок. Имена путешествуют через языки веками — и почти всегда через несколько «пересадок».</p>
+  <div class="survey"><b>Все главы позади?</b> Помогите проекту — ответьте на 10 вопросов о своём имени.<div class="row" style="margin-top:10px"><a class="btn" href="${SURVEY}" target="_blank" rel="noopener">Пройти опрос</a><button class="btn ghost" data-go="awards">Мои награды</button></div></div>`}
+
+/* ---------- карточка имени ---------- */
+function ruPath(e){let res=null;const rec=(n,acc)=>{if(res)return;const a=[...acc,n];if(n.leaf){if(n.l==='ru')res=a}else n.k.forEach(c=>{if(c.l!=='par'&&c.l!=='wrd')rec(c,a)})};rec(e.t,[]);return res}
+function openCard(e){nav('card');drawTree(e);
+  if(!ST.seen.includes(e.n)){ST.seen.push(e.n);save();if(ST.seen.length>=10)award('group10')}
+  P.innerHTML=`<p class="ch">Карточка имени</p><h2>${esc(e.n)}</h2><p class="lead" style="margin-bottom:6px">${esc(e.m)}</p><p class="note" style="margin-top:0">Открыто карточек: ${ST.seen.length} из ${D.length}</p>
+  <div class="row"><button class="btn" id="pl1">Распустить это дерево</button><button class="btn ghost" id="pl4">Листопад</button><button class="btn ghost" data-go="names">Все имена</button></div>`;
+  $('#pl1').onclick=()=>{me=e;startTree(e)};$('#pl4').onclick=()=>fallStart(e);
+  const rt=e.t,rp=ruPath(e),ruLeaf=rp?rp.at(-1):null;
+  const byFam={};e.lv.forEach(x=>{const f=fam(x.l);(byFam[f]||(byFam[f]=[])).push(x)});
+  const kin=D.filter(o=>o!==e&&o.t.l===rt.l);
+  $('#cardBand').innerHTML=`<article class="ncardx"><header><div><p class="ch">Паспорт имени</p><h2 class="nm">${esc(e.n)}</h2><p class="lead">${e.g==='m'?'Мужское':'Женское'} имя · ${esc(e.alts.join(' · '))}</p></div>
+  <div class="rootbox"><small>Корень</small><b>${esc(rt.f)}</b>${rt.nat?`<span dir="auto">${esc(rt.nat)}</span>`:''}<em>${esc(lname(rt.l))}</em></div></header>
+  <div class="pgrid"><dl class="facts">
+   <div><dt>Значение</dt><dd>${esc(e.m)}</dd></div>
+   <div><dt>Происхождение</dt><dd>${esc(lname(rt.l))[0].toUpperCase()+esc(lname(rt.l)).slice(1)} язык · ${FAM[fam(rt.l)]}</dd></div>
+   ${rp?`<div><dt>Путь в русский язык</dt><dd class="trail">${rp.map((n,i)=>`<span>${esc(n.f)}<small>${esc(lname(n.l))}</small></span>`).join('<i>→</i>')}</dd></div>`:''}
+   ${ruLeaf?`<div><dt>Формы в русском</dt><dd>${esc([ruLeaf.f,...ruLeaf.v].join(', '))}</dd></div>`:''}
+   <div><dt>Языков в базе</dt><dd>${e.nl}</dd></div></dl>
+   <div><blockquote class="fq">${esc(e.f)}</blockquote>${kin.length?`<p class="ch" style="margin-top:18px">Тоже из языка «${esc(lname(rt.l))}»</p><div class="chips">${kin.map(o=>`<button class="chip" data-card="${o.id}">${esc(o.n)}</button>`).join('')}</div>`:''}</div></div>
+  <h3 class="h3">Как звучит в разных языках</h3><div class="fams">${Object.keys(byFam).map(f=>`<section><h4><i class="dot" style="background:${COL[f]}"></i>${FAM[f]}</h4>${byFam[f].map(x=>`<div class="fm"><span>${esc(lname(x.l))}</span><b>${esc([x.f,...x.v].join(', '))}</b></div>`).join('')}</section>`).join('')}</div></article>`;
+  $('#cardBand').querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{openCard(D[+b.dataset.card]);window.scrollTo({top:0,behavior:'smooth'})})}
+
+/* ---------- все имена ---------- */
+let famF='all';
+function namesView(){nav('names');renderNames()}
+function renderNames(){const q=norm($('#qAll').value),hits=q?new Set(search(q).map(x=>x.e.id)):null;const counts={};D.forEach(e=>counts[e.fam]=(counts[e.fam]||0)+1);
+  $('#famChips').innerHTML=[['all','Все',D.length],...Object.keys(counts).map(f=>[f,FAM[f],counts[f]])].map(([k,t,c])=>`<button class="chip" data-f="${k}" aria-pressed="${famF===k}">${t} · ${c}</button>`).join('');
+  $('#famChips').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{famF=b.dataset.f;renderNames()});
+  const list=D.filter(e=>(famF==='all'||e.fam===famF)&&(!hits||hits.has(e.id))).sort((a,b)=>a.n.localeCompare(b.n,'ru'));
+  $('#cat').innerHTML=list.length?list.map(e=>`<button class="ncard${ST.seen.includes(e.n)?' seen':''}" data-card="${e.id}"><span class="nt"><i class="dot" style="background:${COL[e.fam]}"></i>${esc(lname(e.t.l))}</span><b>${esc(e.n)}</b><span class="nm2">${esc(e.m)}</span><small>${e.nl} ${plural(e.nl,['язык','языка','языков'])}</small></button>`).join(''):'<p class="note">Такого имени нет в списке.</p>';
+  $('#cat').querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{openCard(D[+b.dataset.card]);window.scrollTo({top:0,behavior:'smooth'})})}
+$('#qAll').addEventListener('input',renderNames);
+
+/* ---------- награды ---------- */
+function awardsView(){nav('awards');const n=ST.leaves,r=rankOf(n),got=Object.keys(ST.aw).length;
+  $('#awardsBand').innerHTML=`<h2>Награды и ранг</h2><p class="lead">Каждый верный ответ — новый лист. Листья растят ваше дерево от семечка до древа мудрости. Награды сохраняются в этом браузере.</p>
+  <div class="ladder">${RANKS.map((x,i)=>`<div class="rung${i<=r?' on':''}${i===r?' cur':''}"><svg viewBox="0 0 40 40" width="${28+i*5}" height="${28+i*5}" aria-hidden="true"><circle cx="20" cy="16" r="${6+i*1.6}" fill="${i<=r?'#45BA60':'#2B3B3F'}"/><rect x="18.5" y="22" width="3" height="${10+i}" fill="${i<=r?'#8C6844':'#2B3B3F'}"/></svg><b>${x[1]}</b><small>от ${x[0]} ${plural(x[0],['листа','листьев','листьев'])}</small></div>`).join('')}</div>
+  <p class="note">Сейчас: <b style="color:var(--gold2)">${RANKS[r][1]}</b>, ${n} ${plural(n,['лист','листа','листьев'])}.${RANKS[r+1]?` До ранга «${RANKS[r+1][1]}» — ${RANKS[r+1][0]-n}.`:''} Наград: ${got} из ${AW.length}.</p>
+  <div class="medals">${AW.map(a=>`<div class="mcard${ST.aw[a.id]?' on':''}">${medal(a,!!ST.aw[a.id],72)}<b>${esc(a.t)}</b><small>${esc(a.d)}</small></div>`).join('')}</div>
+  <div class="survey" style="max-width:640px"><b>Помогите проекту</b> — ответьте на 10 вопросов о своём имени.<div class="row" style="margin-top:10px"><a class="btn" href="${SURVEY}" target="_blank" rel="noopener">Пройти опрос</a></div></div>`}
+
+/* ---------- инструменты атласа ---------- */
+$('#expandTree').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('.scene').requestFullscreen()}catch(e){toast('<div><b>Полноэкранный режим недоступен</b></div>')}};
+document.addEventListener('fullscreenchange',()=>{$('#expandTree').textContent=document.fullscreenElement?'Выйти из полноэкранного режима':'⛶ На весь экран'});
+$('#saveTree').onclick=()=>{const svg=$('#tree').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');const style=document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent=':root{--gold:#edc879;--gold2:#ffe0a0;--f-d:Georgia,serif;--f-b:Arial,sans-serif}.bn{font:800 22px Arial;fill:#10261E;text-anchor:middle}.bl{font:500 13.5px Arial;fill:#31483b;text-anchor:middle}.tl{font:500 15px Arial;fill:#CFE0D8;paint-order:stroke;stroke:#0B1C26;stroke-width:4px}'+(svg.classList.contains('compact')?'.bn{font-size:30px}.bl{font-size:18px}.tl{display:none}':'');svg.prepend(style);const bg=document.createElementNS('http://www.w3.org/2000/svg','rect');const [x,y,w,h]=svg.getAttribute('viewBox').split(' ');for(const [k,v] of Object.entries({x,y,width:w,height:h,fill:'#102c26'}))bg.setAttribute(k,v);svg.insertBefore(bg,style.nextSibling);const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));const a=document.createElement('a');a.href=url;a.download='Дерево-имён.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+/* ---------- старт ---------- */
+updRank();
+const boot=()=>{const h=(location.hash||'').slice(1);if(['kin','pairs','fall','path','names','awards'].includes(h))go(h);else home()};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot,boot);
+
+}
+</script>
+</body>
+</html>
