@@ -197,6 +197,10 @@ footer{border-top:1px solid var(--line);padding:22px max(3vw,16px) 34px;color:va
 body{background:radial-gradient(ellipse at 18% 18%,#203f31 0,transparent 48%),radial-gradient(ellipse at 95% 55%,#26372b 0,transparent 38%),#081a18;min-height:100vh}
 .top{position:sticky;top:0;z-index:20;background:#0b211deF;backdrop-filter:blur(20px);padding:16px max(3vw,20px);gap:12px 24px}.logo b{font-size:30px}.nav{justify-content:center;gap:3px}.nav button{font-size:15px;padding:8px 11px}.nav button[aria-current=true]{background:#dce7cf;color:#17342a}.nav button:hover{background:#ffffff0b}.stage{gap:26px;padding-top:34px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}.scene{border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at 50% 37%,#28533b66,transparent 62%),linear-gradient(155deg,#102c26,#0a201d);padding:20px 12px 16px;box-shadow:inset 0 0 70px #0002;overflow:hidden}.scene:before{content:'БОТАНИЧЕСКИЙ АТЛАС  /  ЖИВАЯ КАРТА ИМЁН';font-size:10px;letter-spacing:.18em;color:var(--mute);display:block;text-align:center;margin:0 0 4px}.scene svg{max-height:650px}.panel{padding:clamp(22px,3vw,42px);border-radius:28px;background:linear-gradient(145deg,#19372e,#102720);box-shadow:0 24px 70px #0003}.is-home .panel{background:transparent;border:0;box-shadow:none;padding:clamp(16px,2.4vw,36px)}.is-home h1{font-size:clamp(43px,4.7vw,72px);line-height:.98;letter-spacing:-.035em;margin:18px 0 22px}.eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}.eyebrow:before{content:'';height:1px;width:28px;background:var(--gold)}.is-home .lead{font-size:20px;line-height:1.45;margin-bottom:26px}.is-home .field{display:grid;grid-template-columns:1fr;gap:10px}.field input{background:#091e19;border-color:#75977a66;min-height:56px}.btn{background:linear-gradient(135deg,#ffe1a0,#d6ad58);border-radius:12px;box-shadow:0 5px 16px #0002;transition:transform .18s,filter .18s}.btn:hover{filter:brightness(1.09);transform:translateY(-2px)}.btn.ghost{box-shadow:none}.is-home .btn{min-height:56px}.chip{background:#17332b;border-color:#9bbf9d33}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}.stats div{display:flex;flex-direction:column}.stats b{font:400 33px/1 var(--f-d);color:var(--gold2)}.stats span{font-size:13px;color:var(--mute)}.band{padding-top:30px;padding-bottom:38px}.chgrid{gap:14px;grid-template-columns:repeat(5,minmax(0,1fr))}.chcard{background:linear-gradient(155deg,#1b392e,#102720);border-radius:20px;padding:20px;min-height:245px}.chcard h3{font-size:29px}.chcard .btn{width:100%;margin-top:16px}.cnum{border-radius:16px 4px 16px 4px}.chcard:nth-child(2) .cnum{background:#b4d7ac}.chcard:nth-child(3) .cnum{background:#c9c4e9}.chcard:nth-child(4) .cnum{background:#efac87}.chcard:nth-child(5) .cnum{background:#a9ced9}.ncard,.ncardx,.mcard,.fams section{background:linear-gradient(145deg,#1a342b,#102720)}.ncard{min-height:178px}.ncard:hover{box-shadow:0 10px 24px #0004}.cat{gap:16px}.opt,.step{background:#0b211b;border-color:#a6c5a43d}.opt:hover:not(:disabled),.step:hover:not(:disabled){background:#254535}.legend{padding:10px 12px 0;border-top:1px solid var(--line)}footer{font-size:14px}.tools{display:flex;gap:8px;justify-content:center;margin-top:10px}.tools button{background:#0b211d;border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;color:var(--soft)}.tools button:hover{border-color:var(--gold)}.scene:fullscreen{background:#102c26;display:flex;flex-direction:column;justify-content:center;align-items:center}.scene:fullscreen svg{max-height:85vh;width:auto;max-width:100%}.scene:fullscreen .legend{width:100%}.scene:fullscreen:before{display:none}
 @media(max-width:1100px){.chgrid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.top{gap:8px 14px}.nav{justify-content:flex-start}}@media(max-width:900px){.stage{grid-template-columns:1fr;padding-top:18px}.is-home .panel{padding:12px 4px}.is-home h1{font-size:clamp(43px,8vw,64px)}.scene svg{max-height:none}.scene{padding:14px 6px}.is-home .field{grid-template-columns:1fr auto}}@media(max-width:520px){.is-home .field{grid-template-columns:1fr}.chgrid{grid-template-columns:1fr 1fr;gap:9px}.chcard{padding:13px;min-height:220px}.chcard h3{font-size:24px}.chcard .btn{padding:8px}.top{padding:10px 12px}.logo b{font-size:24px}.panel{padding:19px}.scene:before{font-size:9px}.stats b{font-size:29px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Performance: one animation per decorative layer, not per leaf. */
+.decor-back{animation:decor-in .8s ease-out both}.decor-front{animation:decor-in .8s .35s ease-out both}
+@keyframes decor-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.decor-back,.decor-front{animation:none}}
 </style>
 </head>
 <body>
@@ -223,15 +227,15 @@ body{background:radial-gradient(ellipse at 18% 18%,#203f31 0,transparent 48%),ra
     <section class="scene" aria-label="Сцена">
       <svg id="tree" viewBox="0 0 1200 860" role="img" aria-label="Родословное дерево имени"></svg>
       <div id="arena" hidden></div>
-      <div class="legend" id="legend"></div><div class="tools" id="sceneTools"><button id="expandTree" type="button">⛶ На весь экран</button><button id="saveTree" type="button">↓ Сохранить дерево</button></div>
+      <div class="legend" id="legend"></div><p class="note" style="text-align:center;padding:0 12px">Ветви объединяют формы одной именной традиции; не каждая линия означает доказанный переход между языками.</p><div class="tools" id="sceneTools"><button id="expandTree" type="button">⛶ На весь экран</button><button id="saveTree" type="button">↓ Сохранить дерево</button></div>
     </section>
     <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
   <section class="band" id="chapters" hidden></section>
   <section class="band" id="cardBand" hidden></section>
   <section class="band" id="names" hidden>
-    <h2>Имена нашей группы</h2>
-    <p class="lead">Карточка каждого имени: откуда оно пришло, что значит, как добралось до русского языка и как звучит в других странах. Плюс Татьяна, Наталья и Зарина.</p>
+    <h2>Каталог имён</h2>
+    <p class="lead">Карточка каждого имени: откуда оно пришло, что значит, как добралось до русского языка и как звучит в других странах. Исследовательская выборка: 49 различных имён 59 студентов курса и имена преподавателей — Татьяна, Наталья и Зарина. Иван и Иосиф — дополнительные демонстрационные примеры, не входящие в исходную выборку.</p>
     <div class="field" style="max-width:520px"><input id="qAll" placeholder="Найти имя на любом языке" autocomplete="off" aria-label="Поиск имени"></div>
     <div class="chips" id="famChips"></div>
     <div class="cat" id="cat"></div>
@@ -244,7 +248,7 @@ body{background:radial-gradient(ellipse at 18% 18%,#203f31 0,transparent 48%),ra
 
 <footer>
   <p>Проект «Дерево имён» · Амирхан Шхацев и Илья Воронцов, РАНХиГС, 2026. Помогите проекту: <a href="https://forms.yandex.ru/u/6afcaba5ba5f025fddbffbe5" target="_blank" rel="noopener">пройдите опрос о вашем имени</a> (3 минуты).</p>
-  <p>Источники: Петровский Н. А. «Словарь русских личных имён»; Суперанская А. В. «Словарь русских имён»; Гафуров А. «Имя и история»; сайт <a href="https://www.behindthename.com" target="_blank" rel="noopener">Behind the Name</a>. Этимологии упрощены; у некоторых имён происхождение спорно — это указано в карточке. Формы на языках с нелатинским письмом даны в русской транскрипции.</p>
+  <p>Источники: Петровский Н. А. «Словарь русских личных имён»; Суперанская А. В. «Словарь русских имён»; Гафуров А. «Имя и история»; сайт <a href="https://www.behindthename.com" target="_blank" rel="noopener">Behind the Name</a>. Деревья показывают общую именную основу и параллельные формы, а не доказанные прямые заимствования между каждой парой узлов. ИЕ — индоевропейская семья. Спорные этимологии отмечены. Дополнительные источники: <a href="https://www.iranicaonline.org/articles/darius-i/">Iranica: Darius</a>, <a href="https://www.iranicaonline.org/articles/zarinaia/">Iranica: Zarinaia</a>, <a href="https://vasmer.narod.ru/">Фасмер</a>. Формы на языках с нелатинским письмом даны в русской транскрипции.</p>
 </footer>
 
 <script>
@@ -254,15 +258,16 @@ const LANGS = {
   heb:['древнееврейский','sem'], arc:['арамейский','sem'], he:['иврит','sem'], ar:['арабский','sem'],
   grc:['древнегреческий','grk'], el:['греческий','grk'],
   lat:['латынь','lat','it-IT'], fr:['французский','lat','fr-FR'], es:['испанский','lat','es-ES'], it:['итальянский','lat','it-IT'], pt:['португальский','lat','pt-PT'], ro:['румынский','lat','ro-RO'],
-  gem:['древнегерманский','lat'], non:['древнескандинавский','lat'], ang:['древнеанглийский','lat'],
-  en:['английский','lat','en-GB'], de:['немецкий','lat','de-DE'], nl:['нидерландский','lat','nl-NL'], sv:['шведский','lat','sv-SE'], no:['норвежский','lat','nb-NO'], da:['датский','lat','da-DK'], is:['исландский','lat','is-IS'],
-  ga:['ирландский','lat','ga-IE'], gd:['гэльский','lat'], cy:['валлийский','lat','cy-GB'], fi:['финский','lat','fi-FI'], hu:['венгерский','lat','hu-HU'],
+  gem:['древнегерманский','ger'], non:['древнескандинавский','ger'], ang:['древнеанглийский','ger'],
+  en:['английский','ger','en-GB'], de:['немецкий','ger','de-DE'], nl:['нидерландский','ger','nl-NL'], sv:['шведский','ger','sv-SE'], no:['норвежский','ger','nb-NO'], da:['датский','ger','da-DK'], is:['исландский','ger','is-IS'],
+  ga:['ирландский','cel','ga-IE'], gd:['гэльский','cel'], cy:['валлийский','cel','cy-GB'], fi:['финский','ura','fi-FI'], hu:['венгерский','ura','hu-HU'],
   cu:['церковнославянский','sla'], sla:['древнерусский','sla'], ru:['русский','sla','ru-RU'], uk:['украинский','sla','uk-UA'], be:['белорусский','sla'], bg:['болгарский','sla','bg-BG'], sr:['сербский','sla','sr-RS'], hr:['хорватский','sla','hr-HR'], bs:['боснийский','sla','bs-BA'], pl:['польский','sla','pl-PL'], cs:['чешский','sla','cs-CZ'], sk:['словацкий','sla','sk-SK'],
-  peo:['древнеперсидский','sem'], ka:['грузинский','grk'], hy:['армянский','grk'],
-  tur:['тюркский','sem'], tr:['турецкий','sem','tr-TR'], az:['азербайджанский','sem'], tt:['татарский','sem'], kk:['казахский','sem','kk-KZ'], uz:['узбекский','sem'], fa:['персидский','sem'],
-  cal:['перевод смысла','cal'], par:['смысловые параллели','cal'], wrd:['слова того же корня','cal']
+  lv:['латышский','bal'], lt:['литовский','bal'], et:['эстонский','ura'], sl:['словенский','sla'], mk:['македонский','sla'],
+  peo:['древнеперсидский','ira'], ka:['грузинский','kar'], hy:['армянский','arm'],
+  tur:['тюркский','trk'], tr:['турецкий','trk','tr-TR'], az:['азербайджанский','trk'], tt:['татарский','trk'], kk:['казахский','trk','kk-KZ'], uz:['узбекский','trk'], fa:['персидский','ira'],
+  mix:['арабско-тюркское образование','mix'], unk:['происхождение не установлено','unk'], fro:['старофранцузский','lat'], sla0:['общеславянский','sla'], cal:['перевод смысла','cal'], par:['смысловые параллели','cal'], wrd:['слова того же корня','cal']
 };
-const FAM = {lat:'Романские и германские', sla:'Славянские', grk:'Греческий и Кавказ', sem:'Семитские, тюркские, иранские', cal:'Перевод смысла'};
+const FAM = {lat:'Италийские / романские (ИЕ)',ger:'Германские (ИЕ)',sla:'Славянские (ИЕ)',grk:'Греческая ветвь (ИЕ)',ira:'Иранские (ИЕ)',arm:'Армянская ветвь (ИЕ)',cel:'Кельтские (ИЕ)',bal:'Балтийская ветвь (ИЕ)',sem:'Семитские (афразийские)',trk:'Тюркская семья',ura:'Уральская семья',kar:'Картвельская семья',mix:'Смешанное происхождение',unk:'Не установлено',cal:'Смысловые связи'};
 
 function leaves(s){
   return s.split(';').map(p=>p.trim()).filter(Boolean).map(p=>{
@@ -280,111 +285,120 @@ function T(l,f,nat,k){
 
 /* ---------- база имён ---------- */
 const D = [
-{n:'Захар',a:'Захария, Закария',g:'m',m:'«Яхве вспомнил»',f:'Захар — народная форма церковного Захария.',
- t:T('heb','Зехарья','זכריה',[T('grc','Захариас','Ζαχαρίας',[T('lat','Zacharias',null,'en:Zachary, Zach; de:Zacharias; fr:Zacharie; es:Zacarías; it:Zaccaria'),'ru:Захар, Захария; uk:Захар; el:Захариас']),T('ar','Закария','زكريا','tr:Zekeriya; az:Zəkəriyyə')])},
+{n:'Захар',a:'Захария, Закария',g:'m',m:'«Яхве вспомнил»',f:'Захар — народная форма церковного Захария; арабское Закария относится к той же библейской традиции.',
+ t:T('heb','Зехарья','זכריה',[T('grc','Захариас','Ζαχαρίας',[T('lat','Zacharias',null,'en:Zachary, Zach; de:Zacharias; fr:Zacharie; es:Zacarías; it:Zaccaria'),T('cu','Захария',null,'ru:Захар, Захария; uk:Захар'),'el:Захариас']),T('ar','Закария','زكريا','tr:Zekeriya; az:Zəkəriyyə')])},
 {n:'Виктория',a:'Вика, Victoria',g:'f',m:'«победа»',f:'Виктория — римская богиня победы. Её греческая «коллега» — Ника, поэтому имена Виктория и Ника близки по смыслу.',
  t:T('lat','Victoria',null,'en:Victoria, Vicky; de:Viktoria; fr:Victoire; es:Victoria; it:Vittoria; pt:Vitória; pl:Wiktoria; cs:Viktorie; hu:Viktória; ru:Виктория, Вика; uk:Вікторія; be:Вікторыя; bg:Виктория; el:Виктория')},
-{n:'Алина',a:'Aline, Adeline',g:'f',m:'происхождение спорно; чаще всего выводят из германского адал «благородный»',f:'Родственницы Алины — Аделина и Аделаида; во французском Aline — сокращение от Adeline.',
- t:T('gem','Адал','adal',[T('lat','Adelina',null,'en:Adeline; fr:Aline, Adeline; it:Alina; es:Alina; de:Adelina; pl:Alina; ru:Алина; uk:Аліна')])},
-{n:'Екатерина',a:'Катя, Catherine',g:'f',m:'происхождение спорно; позже сближено с катарос «чистый»',f:'Шведское Karin и ирландское Kathleen — формы Екатерины.',
- t:T('grc','Экатерине','Αἰκατερίνη',[T('lat','Catharina',null,'en:Catherine, Kate; de:Katharina; fr:Catherine; es:Catalina; it:Caterina; pt:Catarina; sv:Karin; pl:Katarzyna; cs:Kateřina; hu:Katalin; ga:Caitríona'),T('cu','Екатерина',null,'ru:Екатерина, Катя; uk:Катерина; be:Кацярына; bg:Екатерина'),'el:Экатерини; ka:Екатерине'])},
-{n:'Дарья',a:'Даша, Дарина',g:'f',m:'женская форма имени Дарий: древнеперсидское «владеющий благом»',f:'Дарья — «наследница» персидского царя Дария. В современном Иране мужское имя Дариуш — то же самое имя.',
- t:T('peo','Дараявауш','Dārayavauš',[T('grc','Дарейос','Δαρεῖος',[T('lat','Daria',null,'en:Daria; de:Daria; fr:Daria; it:Daria; pl:Daria; cs:Darja'),T('cu','Дарiя',null,'ru:Дарья, Даша; uk:Дарина, Дарія; be:Дар\'я')]),'fa:Дариуш'])},
-{n:'Эдуард',a:'Edward, Eduardo',g:'m',m:'«страж богатства»',f:'Одно из немногих популярных имён, пришедших из древнеанглийского языка.',
+{n:'Алина',a:'Alina',g:'f',m:'этимология неоднозначна; возможно сокращение имён Аделина и других имён на -алина',f:'Германское происхождение возможно через Аделину, но для конкретного имени Алина оно не установлено однозначно.',
+ t:T('unk','Алина',null,'ru:Алина; uk:Аліна; pl:Alina; de:Alina; it:Alina; es:Alina')},
+{n:'Екатерина',a:'Катя, Catherine',g:'f',m:'происхождение спорно; позже сближено с катарос «чистый»',f:'Шведское Karin и английское Kathleen (через ирландское Caitlín) относятся к той же именной традиции.',
+ t:T('grc','Экатерине','Αἰκατερίνη',[T('lat','Catharina',null,'en:Catherine, Kate; de:Katharina; fr:Catherine; es:Catalina; it:Caterina; pt:Catarina; sv:Karin; pl:Katarzyna; cs:Kateřina; hu:Katalin; ga:Caitríona, Caitlín; en:Kathleen'),T('cu','Екатерина',null,'ru:Екатерина, Катя; uk:Катерина; be:Кацярына; bg:Екатерина'),'el:Экатерини; ka:Екатерине'])},
+{n:'Дарья',a:'Даша, Дария',g:'f',m:'женская форма имени Дарий; древнеперсидское имя означает «удерживающий благо»',f:'Дарья связана с мужским именем Дарий; Дарина может иметь самостоятельное славянское происхождение от слова «дар».',
+ t:T('peo','Дараявауш','Dārayavauš',[T('grc','Дарейос','Δαρεῖος',[T('lat','Darius / Daria',null,'en:Daria; de:Daria; fr:Daria; it:Daria; pl:Daria; cs:Darja'),T('grc','Дария','Δαρία',[T('cu','Дария',null,'ru:Дарья, Даша; uk:Дарія; be:Дар\'я')])]),'fa:Дариуш'])},
+{n:'Эдуард',a:'Edward, Eduardo',g:'m',m:'«страж богатства»',f:'Древнеанглийское Ēadweard сочетает элементы «богатство, благополучие» и «страж». Русская форма пришла через западноевропейскую традицию; конкретный посредник здесь не установлен.',
  t:T('ang','Эадвеард','Ēadweard','en:Edward, Ed; de:Eduard; fr:Édouard; es:Eduardo; it:Edoardo; pt:Eduardo; pl:Edward; ru:Эдуард')},
 {n:'Илья',a:'Илия, Ильяс',g:'m',m:'«мой Бог — Яхве»',f:'Ильяс — арабская форма имени пророка Илии; в Коране он тоже упоминается.',
- t:T('heb','Элияху','אליהו',[T('grc','Илиас','Ἠλίας',[T('lat','Elias',null,'en:Elijah, Elias; de:Elias; fr:Élie; es:Elías; it:Elia; pl:Eliasz; hu:Illés'),T('cu','Илiя',null,'ru:Илья; uk:Ілля; bg:Илия; sr:Илија'),'el:Илиас; ka:Илья']),T('ar','Ильяс','إلياس','tr:İlyas; az:İlyas; tt:Ильяс; kk:Ілияс')])},
-{n:'Александр',a:'Саша, Искандер',g:'m',m:'«защитник людей»',f:'Слава Александра Македонского разнесла имя от Шотландии (Alasdair) до Средней Азии (Искандер).',
- t:T('grc','Александрос','Ἀλέξανδρος',[T('lat','Alexander',null,'en:Alexander, Alex; de:Alexander; fr:Alexandre; es:Alejandro; it:Alessandro; pt:Alexandre; pl:Aleksander; cs:Alexandr; hu:Sándor; ga:Alastar; gd:Alasdair'),T('cu','Александръ',null,'ru:Александр, Саша; uk:Олександр; be:Аляксандр; bg:Александър; sr:Александар'),'el:Александрос; ro:Alexandru; ka:Александре; hy:Александр',T('ar','Искандар','الإسكندر','fa:Эскандар; tr:İskender; tt:Искәндәр; kk:Ескендір; uz:Iskandar; ru:Искандер')])},
+ t:T('heb','Элияху','אליהו',[T('grc','Илиас','Ἠλίας',[T('lat','Elias',null,'en:Elias; de:Elias; fr:Élie; es:Elías; it:Elia; pl:Eliasz; hu:Illés'),T('cu','Илiя',null,'ru:Илья; uk:Ілля; bg:Илия; sr:Илија'),'el:Илиас; ka:Илья']),T('ar','Ильяс','إلياس','tr:İlyas; az:İlyas; tt:Ильяс; kk:Ілияс'),'en:Elijah'])},
+{n:'Александр',a:'Саша, Искандер',g:'m',m:'«защитник людей»',f:'Искандер и Александр имеют общий греческий источник. Фасмер указывает тюркское посредство для русского Искандер; цепочка между греческой и восточными формами здесь не реконструируется.',
+ t:T('grc','Александрос','Ἀλέξανδρος',[T('lat','Alexander',null,'en:Alexander, Alex; de:Alexander; fr:Alexandre; es:Alejandro; it:Alessandro; pt:Alexandre; pl:Aleksander; cs:Alexandr; hu:Sándor; ga:Alastar; gd:Alasdair'),T('cu','Александръ',null,'ru:Александр, Саша; uk:Олександр; be:Аляксандр; bg:Александър; sr:Александар'),'el:Александрос; ro:Alexandru; ka:Александре; hy:Александр',T('ar','Искандар','الإسكندر',['fa:Эскандар; tt:Искәндәр; kk:Ескендір; uz:Iskandar',T('tr','İskender',null,'ru:Искандер')])])},
 {n:'Софья',a:'София, Sophie',g:'f',m:'«мудрость»',f:'Арабское Сафия похоже, но не родственно: оно значит «чистая». Слово «философия» — «любовь к мудрости».',
  t:T('grc','София','Σοφία',[T('lat','Sophia',null,'en:Sophia, Sophie; de:Sophie; fr:Sophie; es:Sofía; it:Sofia; pl:Zofia; cs:Žofie; hu:Zsófia; sv:Sofia'),T('cu','Софiя',null,'ru:Софья, София; uk:Софія; be:Сафія; bg:София'),'el:София; ka:Софио'])},
 {n:'Анастасия',a:'Настя',g:'f',m:'«воскресение»',f:'Мужская пара — Анастасий; от того же корня греческое анастасис «воскрешение».',
  t:T('grc','Анастасия','Ἀναστασία',[T('lat','Anastasia',null,'en:Anastasia; fr:Anastasie; es:Anastasia; it:Anastasia; pl:Anastazja'),T('cu','Анастасiя',null,'ru:Анастасия, Настя; uk:Анастасія; be:Анастасія, Настасся'),'el:Анастасия; ka:Анастасия'])},
-{n:'Мария',a:'Марья, Маша, Марьям',g:'f',m:'значение спорно: «горькая», «желанная» или «любимая»',f:'Арабское Марьям и грузинское Мариам сохранили древнюю форму с конечным «м», которую в Европе потеряли.',
- t:T('heb','Мирьям','מרים',[T('grc','Мариам','Μαριάμ',[T('lat','Maria',null,'en:Mary; de:Maria; fr:Marie; es:María; it:Maria; pt:Maria; pl:Maria; cs:Marie; hu:Mária; ga:Máire; fi:Maija'),T('cu','Марiя',null,'ru:Мария, Марья, Маша; uk:Марія; be:Марыя; bg:Мария; sr:Марија'),'el:Мария; ka:Мариам; hy:Мариам']),T('ar','Марьям','مريم','tr:Meryem; az:Məryəm; fa:Марьям; tt:Мәрьям')])},
-{n:'Василиса',a:'Василина',g:'f',m:'«царица», от греческого басилисса',f:'Родственница имени Василий и слова «базилика». В сказках Василиса Премудрая — буквально «царица премудрая».',
- t:T('grc','Басилисса','Βασίλισσα',[T('lat','Basilissa',null,'it:Basilissa; fr:Basilisse; es:Basilisa'),T('cu','Василиса',null,'ru:Василиса; uk:Василина; be:Васіліса')])},
-{n:'Ольга',a:'Helga',g:'f',m:'«святая, священная»',f:'Женская пара к Олегу: княгиня Ольга носила скандинавское имя Хельга.',
+{n:'Мария',a:'Марья, Маша, Марьям',g:'f',m:'древнееврейское Мирьям; первоначальное значение не установлено',f:'Версии значения спорны. В греческой традиции засвидетельствованы формы Μαριάμ и Μαρία; Мариам и Марьям сохраняют конечный согласный.',
+ t:T('heb','Мирьям','מרים',[T('grc','Мариам / Мария','Μαριάμ / Μαρία',[T('lat','Maria',null,'en:Mary; de:Maria; fr:Marie; es:María; it:Maria; pt:Maria; pl:Maria; cs:Marie; hu:Mária; ga:Máire; fi:Maija'),T('cu','Марiя',null,'ru:Мария, Марья, Маша; uk:Марія; be:Марыя; bg:Мария; sr:Марија'),'el:Мария; ka:Мариам; hy:Мариам']),T('ar','Марьям','مريم','tr:Meryem; az:Məryəm; fa:Марьям; tt:Мәрьям')])},
+{n:'Василиса',a:'Василиса',g:'f',m:'«царица», от греческого басилисса',f:'Имя связано с греческим βασίλισσα «царица» и этимологически родственно Василию и слову «базилика». Василина — родственное, но не обязательно тождественное имя.',
+ t:T('grc','Басилисса','Βασίλισσα',[T('lat','Basilissa',null,'it:Basilissa; fr:Basilisse; es:Basilisa'),T('cu','Василиса',null,'ru:Василиса; be:Васіліса')])},
+{n:'Ольга',a:'Helga',g:'f',m:'«святая, священная»',f:'Русское Ольга восходит к древнескандинавскому Helga; мужское соответствие — Олег (Helgi).',
  t:T('non','Хельга','Helga','sv:Helga; no:Helga; de:Helga; is:Helga; ru:Ольга, Оля; uk:Ольга; be:Вольга; pl:Olga; cs:Olga; fr:Olga')},
-{n:'Валентина',a:'Валя, Valentine',g:'f',m:'«сильная, здоровая», от латинского valere',f:'Валентина Терешкова — первая женщина в космосе. Мужская пара — Валентин.',
- t:T('lat','Valentina',null,'en:Valentina; fr:Valentine; es:Valentina; it:Valentina; de:Valentina; pl:Walentyna; cs:Valentýna; ru:Валентина, Валя; uk:Валентина; bg:Валентина')},
+{n:'Валентина',a:'Валя, Valentine',g:'f',m:'от латинского Valentinus, производного от Valens «сильный, здоровый»',f:'Валентина Терешкова — первая женщина в космосе. Мужская пара — Валентин.',
+ t:T('lat','Valentina',null,['en:Valentina; fr:Valentine; es:Valentina; it:Valentina; de:Valentina; pl:Walentyna; cs:Valentýna',T('grc','Валентина','Οὐαλεντίνα',[T('cu','Валентина',null,'ru:Валентина, Валя; uk:Валентина; bg:Валентина')])])},
 {n:'Матвей',a:'Матфей, Matthew',g:'m',m:'«дар Яхве»',f:'Евангелист Матфей в русском народном произношении стал Матвеем.',
  t:T('heb','Маттитьяху','מתתיהו',[T('grc','Матфеос','Ματθαῖος',[T('lat','Matthaeus',null,'en:Matthew, Matt; de:Matthäus; fr:Matthieu; es:Mateo; it:Matteo; pt:Mateus; pl:Mateusz; cs:Matouš; hu:Máté'),T('cu','Матфей',null,'ru:Матвей; uk:Матвій; be:Мацвей'),'el:Матеос; ka:Мате'])])},
 {n:'Владислав',a:'Влад, László',g:'m',m:'«владеющий славой»',f:'Венгерское László — это Владислав: имя пришло к венграм от славян, а в Европе его записывали как Ladislaus.',
- t:T('sla','Володиславъ',null,['ru:Владислав, Влад; uk:Владислав; pl:Władysław; cs:Vladislav; sk:Vladislav; sr:Владислав; bg:Владислав; hu:László',T('lat','Ladislaus',null,'de:Ladislaus; it:Ladislao; es:Ladislao')])},
+ t:T('sla0','Владислав / Володислав',null,['ru:Владислав, Влад; uk:Владислав; pl:Władysław; cs:Vladislav; sk:Vladislav; sr:Владислав; bg:Владислав; hu:László',T('lat','Ladislaus',null,'de:Ladislaus; it:Ladislao; es:Ladislao')])},
 {n:'Роман',a:'Romain',g:'m',m:'«римский, римлянин»',f:'Слова «роман» (жанр) и «романтика» восходят к тому же Roma.',
- t:T('lat','Romanus',null,['en:Roman; fr:Romain; es:Román; it:Romano; pl:Roman; cs:Roman',T('grc','Романос','Ῥωμανός','ru:Роман; uk:Роман; el:Романос')])},
-{n:'Назар',a:'Назарий',g:'m',m:'от древнееврейского назир «посвящённый Богу»; по другой версии — «из Назарета»',f:'Назар — народная форма церковного Назарий. Во Франции то же имя звучит как Nazaire.',
- t:T('heb','Назир','נזיר',[T('grc','Назариос','Ναζάριος',[T('lat','Nazarius',null,'it:Nazario; es:Nazario; fr:Nazaire'),T('cu','Назарiй',null,'ru:Назар, Назарий; uk:Назар; be:Назар')])])},
-{n:'Ариадна',a:'Ариана, Ariane',g:'f',m:'вероятно, «очень чистая, святая» (критское имя в греческих мифах)',f:'«Нить Ариадны» помогла Тесею выбраться из лабиринта. Европейская ракета Ariane названа французской формой этого имени.',
+ t:T('lat','Romanus',null,['en:Roman; fr:Romain; es:Román; it:Romano; pl:Roman; cs:Roman',T('grc','Романос','Ῥωμανός',[T('cu','Роман',null,'ru:Роман; uk:Роман'),'el:Романос'])])},
+{n:'Назар',a:'Назарий',g:'m',m:'от позднелатинского Nazarius «из Назарета»; существует также спорное сближение с древнееврейским nāzīr',f:'Назар — народная форма Назария. Прямое происхождение от nāzīr «посвящённый» не установлено.',
+ t:T('lat','Nazarius',null,['it:Nazario; es:Nazario; fr:Nazaire',T('grc','Назариос','Ναζάριος',[T('cu','Назарий',null,'ru:Назар, Назарий; uk:Назар; be:Назар')])])},
+{n:'Ариадна',a:'Ariane, Arianna',g:'f',m:'вероятно, «очень чистая, святая» (критское имя в греческих мифах)',f:'Ariane — французская форма Ариадны. Этимологическое толкование древнего имени предположительно.',
  t:T('grc','Ариадне','Ἀριάδνη',[T('lat','Ariadna',null,'en:Ariadne; fr:Ariane; it:Arianna; es:Ariadna; de:Ariadne; pl:Ariadna'),'ru:Ариадна; uk:Аріадна; el:Ариадни'])},
 {n:'Владислава',a:'Влада',g:'f',m:'«владеющая славой»',f:'Женская пара к Владиславу. Короткая форма Влада стала самостоятельным именем.',
- t:T('sla','Володислава',null,'ru:Владислава, Влада; uk:Владислава; pl:Władysława; cs:Vladislava; sk:Vladislava; sr:Владислава')},
-{n:'Ангелина',a:'Angelina',g:'f',m:'«вестница», от греческого ангелос «вестник»',f:'От того же слова — «ангел» и английское angel.',
+ t:T('sla0','Владислава',null,'ru:Владислава, Влада; uk:Владислава; pl:Władysława; cs:Vladislava; sk:Vladislava; sr:Владислава')},
+{n:'Ангелина',a:'Angelina',g:'f',m:'производное от имени Angelus / Angelos, восходящего к греческому ἄγγελος «вестник»',f:'Ангелина и Анжела связаны через основу со значением «вестник»; это родственные производные, не обязательно варианты одного имени.',
  t:T('grc','Ангелос','ἄγγελος',[T('lat','Angelina',null,'en:Angelina; fr:Angeline; es:Angelina; it:Angelina; de:Angelina; pl:Angelina'),T('cu','Ангелина',null,'ru:Ангелина, Геля; uk:Ангеліна; bg:Ангелина; sr:Анђелина')])},
-{n:'Ярослав',a:'Слава, Jarosław',g:'m',m:'«яркая, сильная слава»',f:'В скандинавских сагах Ярослав Мудрый зовётся Ярицлейв (Jarizleifr) — так скандинавы переделали его имя.',
+{n:'Ярослав',a:'Слава, Jarosław',g:'m',m:'славянские основы яр- («сильный, яростный») и слав- («слава»); буквальное толкование условно',f:'В скандинавских сагах Ярослав Мудрый зовётся Ярицлейв (Jarizleifr) — так скандинавы переделали его имя.',
  t:T('sla','Ярославъ',null,'ru:Ярослав; uk:Ярослав; pl:Jarosław; cs:Jaroslav; sk:Jaroslav; sr:Јарослав; bg:Ярослав; non:Jarizleifr')},
 {n:'Даниил',a:'Данила, Даниял',g:'m',m:'«Бог — мой судья»',f:'Данила — народная русская форма книжного Даниил.',
  t:T('heb','Даниэль','דניאל',[T('grc','Даниил','Δανιήλ',[T('lat','Daniel',null,'en:Daniel, Dan; de:Daniel; fr:Daniel; es:Daniel; it:Daniele; pl:Daniel; hu:Dániel'),T('cu','Даниилъ',null,'ru:Даниил, Данила; uk:Данило; sr:Данило'),'el:Даниил; ka:Даниел']),T('ar','Даниял','دانيال','tr:Danyal')])},
 {n:'Данил',a:'Даниил, Данила',g:'m',m:'«Бог — мой судья» — народная форма имени Даниил',f:'Данил и Данила — народные русские формы библейского Даниила.',
  t:T('heb','Даниэль','דניאל',[T('grc','Даниил','Δανιήλ',[T('lat','Daniel',null,'en:Daniel, Dan; de:Daniel; fr:Daniel; es:Daniel; it:Daniele; pl:Daniel; hu:Dániel'),T('cu','Даниилъ',null,'ru:Данил, Даниил, Данила; uk:Данило; sr:Данило'),'el:Даниил; ka:Даниел']),T('ar','Даниял','دانيال','tr:Danyal')])},
-{n:'Таисия',a:'Тая, Thaïs',g:'f',m:'значение спорно: «принадлежащая Исиде» или «плодородная»',f:'Французская форма Thaïs дала название опере Массне «Таис».',
- t:T('grc','Таисия','Ταϊσία',['el:Таисия',T('lat','Thais',null,'fr:Thaïs; en:Thais; it:Taide'),'ru:Таисия, Тая; uk:Таїсія'])},
-{n:'Диана',a:'Diane',g:'f',m:'имя римской богини охоты; вероятно, от dius «божественный»',f:'С библейским именем Дина не родственна, хотя звучит похоже.',
+{n:'Таисия',a:'Тая',g:'f',m:'греческая форма имени; возможно египетское происхождение, точное значение спорно',f:'Таисия связана с греческими формами имени Таис; гипотеза о связи с Исидой не является установленным переводом.',
+ t:T('grc','Таисия','Ταϊσία','el:Таисия; ru:Таисия, Тая; uk:Таїсія')},
+{n:'Диана',a:'Diane',g:'f',m:'латинское имя богини; связано с представлением о божественном, точная реконструкция древней основы сложнее буквального перевода',f:'С библейским именем Дина не родственна, хотя звучит похоже.',
  t:T('lat','Diana',null,'en:Diana, Diane; fr:Diane; es:Diana; it:Diana; de:Diana; pl:Diana; ru:Диана; uk:Діана; bg:Диана')},
-{n:'Арсений',a:'Арсен, Arsène',g:'m',m:'«мужественный, зрелый»',f:'Знаменитый французский вор-джентльмен Арсен Люпен носит французскую форму этого имени.',
+{n:'Арсений',a:'Арсен, Arsène',g:'m',m:'от греческого ἀρσένιος «мужской, мужественный»',f:'Знаменитый французский вор-джентльмен Арсен Люпен носит французскую форму этого имени.',
  t:T('grc','Арсениос','Ἀρσένιος',[T('lat','Arsenius',null,'fr:Arsène; it:Arsenio; es:Arsenio'),T('cu','Арсенiй',null,'ru:Арсений, Арсен; uk:Арсеній; sr:Арсеније'),'hy:Арсен; ka:Арсен'])},
-{n:'Егор',a:'Георгий, Юрий',g:'m',m:'«земледелец» — народная русская форма имени Георгий',f:'Егор, Юрий и Георгий — одно имя. Из церковного Георгий в народной речи получились Егорий, а затем Егор.',
+{n:'Егор',a:'Георгий, Юрий',g:'m',m:'«земледелец» — народная русская форма имени Георгий',f:'Егор и Юрий — исторические народные формы Георгия; сегодня это самостоятельные имена (Петровский; Фасмер).',
  t:T('grc','Георгиос','Γεώργιος',[T('lat','Georgius',null,'en:George; de:Georg, Jürgen; fr:Georges; es:Jorge; it:Giorgio; pt:Jorge; nl:Joris; sv:Göran; fi:Yrjö; pl:Jerzy; cs:Jiří; hu:György'),T('cu','Георгiй',null,'ru:Егор, Георгий, Юрий; uk:Юрій; be:Юрый, Ягор; bg:Георги; sr:Ђорђе'),'el:Йоргос; ka:Гиорги; hy:Геворг; ro:Gheorghe'])},
-{n:'Тимур',a:'Темир, Demir',g:'m',m:'«железо»',f:'Тамерлан — искажённое персидское Тимур-ленг «Тимур Хромой».',
+{n:'Тимур',a:'Темир, Demir',g:'m',m:'«железо»',f:'Имя восходит к тюркскому слову «железо». Тамерлан — европейская передача персидского прозвания Тимур-и Ланг («Тимур Хромой»).',
  t:T('tur','Темир','temür','tr:Demir, Timur; az:Teymur, Dəmir; tt:Тимер; kk:Темір; uz:Temur; fa:Теймур; ru:Тимур')},
 {n:'Стефания',a:'Stephanie, Стефа',g:'f',m:'«венок, корона»',f:'Женская пара к Степану и Стефану: у них один греческий корень.',
  t:T('grc','Стефания','Στεφανία',[T('lat','Stephania',null,'en:Stephanie; fr:Stéphanie; es:Estefanía; it:Stefania; de:Stefanie; pl:Stefania'),'ru:Стефания; uk:Стефанія; el:Стефания'])},
-{n:'Азалия',a:'Azalea',g:'f',m:'по названию цветка азалии; греческое азалеос «сухой»',f:'Имя-цветок: в XX веке стало популярным в Татарстане и Башкирии.',
- t:T('grc','Азалеос','ἀζαλέος',[T('lat','Azalea',null,'en:Azalea; es:Azalea; it:Azalea; ru:Азалия; tt:Азалия')])},
-{n:'Николай',a:'Коля, Klaus',g:'m',m:'«победитель народов»',f:'Санта-Клаус — это Святой Николай: нидерландское Sinterklaas превратилось в американское Santa Claus.',
+{n:'Азалия',a:'Azalea',g:'f',m:'по названию цветка азалии; греческое азалеос «сухой»',f:'Имя образовано от названия растения; греческое слово ἀζαλέος лежит в основе научного ботанического названия. Данные о популярности не приводятся без статистики.',
+ t:T('grc','Азалеос','ἀζαλέος',[T('lat','Azalea (ботаническая латынь)',null,'en:Azalea; es:Azalea; it:Azalea; ru:Азалия; tt:Азалия')])},
+{n:'Николай',a:'Коля, Klaus',g:'m',m:'греческие основы νίκη «победа» и λαός «народ»; условно «победа народа»',f:'Санта-Клаус — это Святой Николай: нидерландское Sinterklaas превратилось в американское Santa Claus.',
  t:T('grc','Николаос','Νικόλαος',[T('lat','Nicolaus',null,'en:Nicholas, Nick; de:Nikolaus, Klaus; fr:Nicolas; es:Nicolás; it:Nicola; pt:Nicolau; nl:Klaas; sv:Nils; pl:Mikołaj; cs:Mikuláš; hu:Miklós'),T('cu','Николай',null,'ru:Николай, Коля; uk:Микола; be:Мікалай; bg:Николай; sr:Никола'),'el:Никос; ka:Николоз; ro:Nicolae'])},
-{n:'Ульяна',a:'Юлиания, Juliana',g:'f',m:'«из рода Юлиев»',f:'Ульяна — народная форма Юлиании, родственница Юлии. Английское Gillian — тоже из этого имени.',
+{n:'Ульяна',a:'Юлиания, Juliana',g:'f',m:'народная форма Юлиании, от латинского Iuliana, производного от Iulius',f:'Юлия и Ульяна имеют общую римскую именную основу Iulius; её более древняя этимология не установлена.',
  t:T('lat','Iuliana',null,['en:Juliana, Gillian; fr:Julienne; es:Juliana; it:Giuliana; de:Juliane; pl:Julianna',T('grc','Иулиане','Ἰουλιανή',[T('cu','Іуліанія',null,'ru:Ульяна, Юлиания; uk:Уляна; be:Ульяна')])])},
 {n:'Елизавета',a:'Лиза, Isabel',g:'f',m:'«Бог — клятва моя»',f:'Испанское Isabel и английское Elizabeth — одно имя. Isabel сложилось в Провансе и Испании.',
- t:T('heb','Элишева','אלישבע',[T('grc','Элисабет','Ἐλισάβετ',[T('lat','Elisabeth',null,'en:Elizabeth, Liz; de:Elisabeth, Elise; fr:Élisabeth; es:Isabel; it:Elisabetta; pt:Isabel; pl:Elżbieta; cs:Alžběta; hu:Erzsébet'),T('cu','Елисаветъ',null,'ru:Елизавета, Лиза; uk:Єлизавета; bg:Елисавета'),'el:Элисавет; ka:Элисабед'])])},
+ t:T('heb','Элишева','אלישבע',[T('grc','Элисабет','Ἐλισάβετ',[T('lat','Elisabeth',null,'en:Elizabeth, Liz; de:Elisabeth, Elise; fr:Élisabeth; es:Isabel; it:Elisabetta; pt:Isabel; pl:Elżbieta; cs:Alžběta; hu:Erzsébet'),T('cu','Елисавета',null,'ru:Елизавета, Лиза; uk:Єлизавета; bg:Елисавета'),'el:Элисавет; ka:Элисабед'])])},
 {n:'Степан',a:'Стефан, István',g:'m',m:'«венок, корона»',f:'Венгерское István — тоже Стефан: так звали первого короля Венгрии.',
  t:T('grc','Стефанос','Στέφανος',[T('lat','Stephanus',null,'en:Stephen, Steven; de:Stefan; fr:Étienne; es:Esteban; it:Stefano; pt:Estêvão; pl:Szczepan; cs:Štěpán; hu:István'),T('cu','Стефанъ',null,'ru:Степан, Стефан; uk:Степан; sr:Стефан'),'el:Стефанос; ka:Степане; hy:Степан'])},
 {n:'Александра',a:'Саша, Sandra',g:'f',m:'«защитница людей»',f:'Сандра — сокращение от Александры, ставшее отдельным именем.',
  t:T('grc','Александра','Ἀλεξάνδρα',[T('lat','Alexandra',null,'en:Alexandra, Sandra; de:Alexandra; fr:Alexandra; es:Alejandra; it:Alessandra; pl:Aleksandra; cs:Alexandra; hu:Alexandra'),T('cu','Александра',null,'ru:Александра, Саша; uk:Олександра; be:Аляксандра; sr:Александра'),'el:Александра'])},
-{n:'Ксения',a:'Оксана, Аксинья',g:'f',m:'«гостеприимство, чужестранка»',f:'Оксана — украинская форма Ксении, а Аксинья — старая русская народная.',
+{n:'Ксения',a:'Оксана, Аксинья',g:'f',m:'от греческого ξενία «гостеприимство», родственного ξένος «чужой, гость»',f:'Оксана — украинская форма Ксении, а Аксинья — старая русская народная.',
  t:T('grc','Ксения','Ξενία',[T('lat','Xenia',null,'en:Xenia; de:Xenia; pl:Ksenia'),T('cu','Ксенiя',null,'ru:Ксения, Аксинья; uk:Оксана; be:Ксенія'),'el:Ксения'])},
-{n:'Милана',a:'Мила',g:'f',m:'от славянского мил «милый, дорогой»',f:'С итальянским городом Милан не родственна: Милан — от латинского Mediolanum.',
- t:T('sla','Мила',null,'ru:Милана, Мила; uk:Мілана; sr:Милана; hr:Milana; cs:Milana; sk:Milana; bg:Милана')},
-{n:'Алиса',a:'Аделаида, Alice',g:'f',m:'«благородного рода», от германского Adalheidis',f:'Алиса и Аделаида — одно имя: старофранцузское Aaliz сократило Adelaide до Alice.',
- t:T('gem','Адалхейдис','Adalheidis',['de:Adelheid; ru:Аделаида',T('lat','Aaliz',null,'fr:Alice; en:Alice; it:Alice; es:Alicia; pl:Alicja; cs:Alice; ru:Алиса; uk:Аліса')])},
-{n:'Богдан',a:'Bogdan',g:'m',m:'«Богом данный»',f:'Тот же смысл есть в греческом Феодот, древнееврейском Натанэль, французском Dieudonné и тюрко-арабском Аллахверди: корни разные, а смысл общий.',
- t:T('sla','Богданъ',null,'ru:Богдан; uk:Богдан; pl:Bogdan; sr:Богдан; ro:Bogdan; cs:Bohdan')},
-{n:'Арина',a:'Ирина, Ярина, Irene',g:'f',m:'«мир, покой» — народная форма имени Ирина',f:'Арина — народная форма греческого Ирина. Так звали няню Пушкина, Арину Родионовну.',
- t:T('grc','Эйрене','Εἰρήνη',[T('lat','Irene',null,'en:Irene; de:Irene; fr:Irène; es:Irene; it:Irene; pl:Irena; cs:Irena; hu:Irén'),T('cu','Ирина',null,'ru:Арина, Ирина; uk:Ірина, Ярина; be:Ірына'),'el:Ирини; ka:Ирине'])},
+{n:'Милана',a:'Мила',g:'f',m:'от славянского мил «милый, дорогой»',f:'Славянское имя с основой мил-. Название итальянского города Милан имеет другое происхождение. Мила — также самостоятельное имя.',
+ t:T('sla0','мил-',null,'ru:Милана, Мила; uk:Мілана; sr:Милана; hr:Milana; cs:Milana; sk:Milana; bg:Милана')},
+{n:'Алиса',a:'Аделаида, Alice',g:'f',m:'«благородного рода», от германского Adalheidis',f:'Алиса и Аделаида восходят к германскому Adalheidis; старофранцузское Aaliz — сокращённая историческая форма, а не сокращение современного Adelaide.',
+ t:T('gem','Адалхейдис','Adalheidis',['de:Adelheid; ru:Аделаида',T('fro','Aaliz',null,'fr:Alice; en:Alice; it:Alice; es:Alicia; pl:Alicja; cs:Alice; ru:Алиса; uk:Аліса')])},
+{n:'Богдан',a:'Bogdan',g:'m',m:'«Богом данный»',f:'Феодот, Натанэль, Dieudonné и Аллахверди — смысловые соответствия, а не формы одного имени. Возможность калькирования не означает общего корня.',
+ t:T('sla0','Богдан',null,'ru:Богдан; uk:Богдан; pl:Bogdan; sr:Богдан; ro:Bogdan; cs:Bohdan')},
+{n:'Арина',a:'Ирина, Irene',g:'f',m:'«мир, покой» — народная форма имени Ирина',f:'Арина — народная форма Ирины; в современном употреблении это самостоятельное имя. Ярина может иметь также другое происхождение.',
+ t:T('grc','Эйрене','Εἰρήνη',[T('lat','Irene',null,'en:Irene; de:Irene; fr:Irène; es:Irene; it:Irene; pl:Irena; cs:Irena; hu:Irén'),T('cu','Ирина',null,'ru:Арина, Ирина; uk:Ірина; be:Ірына'),'el:Ирини; ka:Ирине'])},
 {n:'Марк',a:'Mark, Marco',g:'m',m:'римское имя, вероятно связанное с богом Марсом',f:'Марко Поло — венецианский Марк. Сербское и украинское Марко — та же форма.',
  t:T('lat','Marcus',null,['en:Mark, Marcus; de:Markus; fr:Marc; es:Marcos; it:Marco; pt:Marcos; pl:Marek; cs:Marek; hu:Márk',T('grc','Маркос','Μάρκος',[T('cu','Маркъ',null,'ru:Марк; uk:Марко; sr:Марко'),'el:Маркос'])])},
-{n:'Фёдор',a:'Феодор, Theodore',g:'m',m:'«дар Бога»',f:'Дорофей (Dorothy) — те же два корня в обратном порядке: «дар» + «Бог».',
+{n:'Фёдор',a:'Феодор, Theodore',g:'m',m:'«дар Бога»',f:'Дорофей и Фёдор содержат общие греческие основы в обратном порядке; Dorothy восходит к женскому имени Dorothea.',
  t:T('grc','Теодорос','Θεόδωρος',[T('lat','Theodorus',null,'en:Theodore, Ted; de:Theodor; fr:Théodore; es:Teodoro; it:Teodoro; pl:Teodor; hu:Tivadar'),T('cu','Ѳеодоръ',null,'ru:Фёдор, Федя; uk:Федір; be:Фёдар; bg:Тодор; sr:Тодор'),'el:Теодорос; ka:Тевдоре'])},
-{n:'Артём',a:'Артемий, Artemio',g:'m',m:'«посвящённый Артемиде» или «невредимый»',f:'Одно из трёх самых популярных мужских имён у новорождённых в России в 2025 году.',
+{n:'Артём',a:'Артемий, Artemio',g:'m',m:'от греческого Ἀρτέμιος, производного от имени богини Артемиды; этимология самого имени богини спорна',f:'Артём — историческая народная форма Артемия; ныне самостоятельное имя. Статистика популярности требует отдельного источника.',
  t:T('grc','Артемиос','Ἀρτέμιος',[T('lat','Artemius',null,'it:Artemio; es:Artemio'),T('cu','Артемiй',null,'ru:Артём, Артемий; uk:Артем; be:Арцём'),'el:Артемиос'])},
 {n:'Георгий',a:'Юрий, Егор, George',g:'m',m:'«земледелец»',f:'Юрий и Егор — народные русские формы Георгия.',
  t:T('grc','Георгиос','Γεώργιος',[T('lat','Georgius',null,'en:George; de:Georg, Jürgen; fr:Georges; es:Jorge; it:Giorgio; pt:Jorge; nl:Joris; sv:Göran; fi:Yrjö; pl:Jerzy; cs:Jiří; hu:György'),T('cu','Георгiй',null,'ru:Георгий, Юрий, Егор; uk:Юрій; be:Юрый, Ягор; bg:Георги; sr:Ђорђе'),'el:Йоргос; ka:Гиорги; hy:Геворг; ro:Gheorghe'])},
-{n:'Жасмин',a:'Ясмина, Yasmin',g:'f',m:'по названию цветка жасмина; персидское ясамин',f:'Цветок и имя пришли в Европу из персидского через арабский.',
- t:T('fa','Ясамин','یاسمین',[T('ar','Ясмин','ياسمين',['tr:Yasemin; az:Yasəmən; en:Yasmin',T('lat','Iasminum',null,'fr:Jasmine; en:Jasmine; es:Jazmín; it:Gelsomina; ru:Жасмин')])])},
-{n:'Ева',a:'Хава',g:'f',m:'«жизнь, живая»',f:'Хава — арабская и тюркская форма имени Евы, ближе к древнееврейскому оригиналу.',
- t:T('heb','Хава','חוה',[T('grc','Эва','Εὕα',[T('lat','Eva',null,'en:Eve; de:Eva; fr:Ève; es:Eva; it:Eva; pl:Ewa; cs:Eva; hu:Éva'),'ru:Ева']),T('ar','Хавва','حواء','tr:Havva; az:Həvva; tt:Хава')])},
-{n:'Амирхан',a:'Emirhan',g:'m',m:'амир (араб.) «повелитель» + хан (тюрк.) «правитель»',f:'Имя-гибрид: арабский корень и тюркский титул в одном имени. Такие сочетания типичны для Кавказа, Поволжья и Турции.',
- t:T('ar','Амир','أمير',[T('tur','Амир + хан',null,'tr:Emirhan; az:Əmirxan; tt:Әмирхан; kk:Әмірхан; uz:Amirxon; ru:Амирхан')])},
-{n:'Андрей',a:'Andrew, André',g:'m',m:'«мужественный», от анер «муж, мужчина»',f:'Апостол Андрей — покровитель и Шотландии, и России: Андреевский флаг и флаг Шотландии несут один крест.',
+{n:'Жасмин',a:'Ясмина, Yasmin',g:'f',m:'по названию цветка жасмина; персидское ясамин',f:'Основа — персидское название растения; европейские формы связаны с распространением названия цветка через арабский и европейские языки.',
+ t:T('fa','Ясамин','یاسمین',[T('ar','Ясмин','ياسمين',['tr:Yasemin; az:Yasəmən; en:Yasmin',T('fr','Jasmin',null,'en:Jasmine; es:Jazmín; ru:Жасмин')])])},
+{n:'Ева',a:'Хава',g:'f',m:'древнееврейское חוה; традиционно связывается с жизнью, точная этимология обсуждается',f:'Хавва — арабская форма, Хава — одна из форм в других языках; они связаны с библейским именем Ева.',
+ t:T('heb','Хава','חוה',[T('grc','Эва','Εὕα',[T('lat','Eva',null,'en:Eve; de:Eva; fr:Ève; es:Eva; it:Eva; pl:Ewa; cs:Eva; hu:Éva'),T('cu','Ева',null,'ru:Ева')]),T('ar','Хавва','حواء','tr:Havva; az:Həvva; tt:Хава')])},
+{n:'Амирхан',a:'Emirhan',g:'m',m:'амир (араб.) «повелитель» + хан (тюрк.) «правитель»',f:'Составное имя: арабский элемент амир и титул хан, распространённый в тюркских и монгольских языках. Имя целиком не является арабским.',
+ t:T('mix','амир + хан',null,'tr:Emirhan; az:Əmirxan; tt:Әмирхан; kk:Әмірхан; uz:Amirxon; ru:Амирхан')},
+{n:'Андрей',a:'Andrew, André',g:'m',m:'«мужественный», от анер «муж, мужчина»',f:'Имя связано с греческой основой ἀνδρ- «мужчина». Андреевский крест связан с традицией почитания апостола Андрея.',
  t:T('grc','Андреас','Ἀνδρέας',[T('lat','Andreas',null,'en:Andrew, Andy; de:Andreas; fr:André; es:Andrés; it:Andrea; pt:André; pl:Andrzej; cs:Ondřej; hu:András; gd:Anndra'),T('cu','Андрей',null,'ru:Андрей; uk:Андрій; be:Андрэй; bg:Андрей; sr:Андрија'),'el:Андреас; ka:Андриа; ro:Andrei'])},
-{n:'Татьяна',a:'Таня, Tatiana',g:'f',m:'от римского имени Tatius (сабинский царь Тит Таций)',f:'Имя прославил «Евгений Онегин»; в Западную Европу оно в основном пришло из России.',
- t:T('lat','Tatiana',null,'ru:Татьяна, Таня; uk:Тетяна; be:Тацяна; bg:Татяна; en:Tatiana; fr:Tatiana; es:Tatiana; it:Tatiana')},
-{n:'Наталья',a:'Наташа, Nathalie',g:'f',m:'«рождественская», от dies natalis «день рождения»',f:'Французское Noël (Рождество) — от того же латинского слова.',
- t:T('lat','Natalia',null,'en:Natalie; fr:Nathalie; es:Natalia; it:Natalia; de:Natalie; pl:Natalia; ru:Наталья, Наташа; uk:Наталія; be:Наталля')},
-{n:'Зарина',a:'Zarina',g:'f',m:'«золотая», от персидского зар «золото»',f:'Зарина созвучна русскому «заря», но не родственна ему: её корень — персидское зар «золото».',
- t:T('fa','Зар','زر',[T('fa','Заррин','زرین','tt:Зарина; kk:Зарина; uz:Zarina; ru:Зарина')])}
+{n:'Татьяна',a:'Таня, Tatiana',g:'f',m:'от латинского Tatianus / Tatiana, производного от римского имени Tatius; более глубокая этимология неизвестна',f:'Русская форма распространялась через христианскую именную традицию; литературная известность не доказывает конкретный путь каждого заимствования.',
+ t:T('lat','Tatiana',null,['en:Tatiana; fr:Tatiana; es:Tatiana; it:Tatiana',T('grc','Татиана','Τατιανή',[T('cu','Татиана',null,'ru:Татьяна, Таня; uk:Тетяна; be:Тацяна; bg:Татяна')])])},
+{n:'Наталья',a:'Наташа, Nathalie',g:'f',m:'от латинского natalis «относящийся к рождению»; в христианской традиции — к Рождеству',f:'Французское Noël (Рождество) — от того же латинского слова.',
+ t:T('lat','Natalia',null,['en:Natalie; fr:Nathalie; es:Natalia; it:Natalia; de:Natalie; pl:Natalia',T('grc','Наталия','Ναταλία',[T('cu','Наталия',null,'ru:Наталья, Наталия, Наташа; uk:Наталія; be:Наталля')])])},
+{n:'Зарина',a:'Zarina',g:'f',m:'вероятно, связано с персидским zarrīn «золотой»; конкретный путь распространения не установлен',f:'Иранская этимология вероятна. Древнее имя Заринаия также связывают с иранским *zari- «золотой», но прямую преемственность современного имени нельзя считать доказанной.',
+ t:T('fa','Заррин (вероятная основа)','زرین','tt:Зарина; kk:Зарина; uz:Zarina; ru:Зарина')},
+{n:'Иван',a:'Иоанн, Ваня, John, Jean, Juan, Giovanni, Johannes',g:'m',extra:true,m:'древнееврейское Йоханан — «Яхве проявил милость»',f:'Иван — историческая русская форма церковного имени Иоанн. Греческое Ἰωάννης и латинское Iohannes связаны с распространением библейского имени. John, Jean, Juan, Giovanni, Seán и Juhani — соответствия в разных языковых традициях, а не заимствования из русского Ивана. Арабское Юханна — форма христианской традиции; кораническое Яхья обозначает того же библейского персонажа, но не включено в дерево как бесспорный этимологический вариант.',
+ t:T('heb','Йоханан','יוֹחָנָן',[T('grc','Иоаннес','Ἰωάννης',[T('lat','Iohannes',null,'en:John, Johnny; de:Johann, Johannes, Hans; fr:Jean; es:Juan; it:Giovanni, Gianni; pt:João; nl:Jan, Johan; da:Jens, Johan; sv:Johan, Jan; no:Johan, Jens; is:Jón; ga:Seán, Eoin; gd:Iain; cy:Ieuan, Evan; fi:Juhani, Jussi; et:Jaan, Juhan; hu:János; pl:Jan; cs:Jan, Honza; sk:Ján; lv:Jānis; lt:Jonas; ro:Ioan, Ion; sl:Janez, Jan'),T('cu','Иоанн',null,'ru:Иван, Иоанн, Ваня; uk:Іван; be:Іван; bg:Иван, Йоан; sr:Јован, Иван; mk:Јован, Иван; hr:Ivan'), 'el:Яннис, Иоаннис; ka:Иване; hy:Ованнес']), 'he:Йоханан; ar:Юханна'])},
+{n:'Иосиф',a:'Осип, Есип, Ося, Joseph, José, Giuseppe, József, Юсуф',g:'m',extra:true,m:'древнееврейское Йосеф — «он (Бог) прибавит»',f:'Древнееврейское יוֹסֵף (Йосеф) связано с глаголом «прибавлять, умножать». В греческой библейской традиции засвидетельствовано Ἰωσήφ, в латинской — Ioseph. Русские Осип и Есип — исторические разговорные формы Иосифа. Арабское Юсуф (يوسف) относится к той же библейской именной традиции и распространено в мусульманских культурах. Национальные формы и краткие производные сгруппированы по языковым традициям; дерево не утверждает прямое заимствование между каждым узлом.',
+ t:T('heb','Йосеф','יוֹסֵף',[T('grc','Иосеф','Ἰωσήφ',[T('lat','Ioseph',null,'en:Joseph, Joe, Joey; de:Josef, Joseph, Sepp; fr:Joseph; es:José, Pepe; it:Giuseppe, Beppe; pt:José, Zé; nl:Jozef, Joep; da:Josef; sv:Josef; no:Josef; is:Jósef; ga:Seosamh; gd:Seòsaidh; fi:Jooseppi, Juuso; et:Joosep; hu:József, Jóska; pl:Józef; cs:Josef; sk:Jozef; lv:Jāzeps; lt:Juozapas, Juozas; sl:Jožef, Jože; hr:Josip, Joško'),T('cu','Иосиф',null,'ru:Иосиф, Осип, Есип, Ося; uk:Йосип, Йосиф; be:Іосіф; bg:Йосиф; sr:Јосиф; mk:Јосиф'),'el:Иосиф; ro:Iosif; ka:Иосеб, Сосо; hy:Овсеп']), 'he:Йосеф',T('ar','Юсуф','يوسف','tr:Yusuf; az:Yusif; tt:Йосыф; uz:Yusuf; fa:Юсеф; bs:Jusuf')])}
 ];
+
+
+const PEOPLE={"Захар": ["Захар Прилепин — писатель (литературное имя)"], "Виктория": ["Виктория Азаренко — теннисистка", "Виктория Токарева — писательница"], "Алина": ["Алина Загитова — фигуристка"], "Екатерина": ["Екатерина II — российская императрица", "Екатерина Дашкова — деятельница Просвещения"], "Дарья": ["Дарья Домрачева — биатлонистка"], "Эдуард": ["Эдуард Успенский — писатель", "Эдуард Стрельцов — футболист"], "Илья": ["Илья Репин — художник", "Илья Мечников — биолог, нобелевский лауреат"], "Александр": ["Александр Пушкин — поэт", "Александр Суворов — полководец"], "Софья": ["Софья Ковалевская — математик", "Софья Палеолог — великая княгиня московская"], "Анастасия": ["Анастасия Цветаева — писательница"], "Мария": ["Мария Склодовская-Кюри — физик и химик", "Мария Ермолова — актриса"], "Василиса": ["Василиса Кожина — участница сопротивления в войне 1812 года"], "Ольга": ["Княгиня Ольга — правительница Руси", "Ольга Берггольц — поэтесса"], "Валентина": ["Валентина Терешкова — космонавт", "Валентина Толкунова — певица"], "Матвей": ["Матвей Казаков — архитектор", "Матвей Платов — военачальник"], "Владислав": ["Владислав Третьяк — хоккеист", "Владислав Крапивин — писатель"], "Роман": ["Роман Кармен — кинодокументалист", "Роман Виктюк — театральный режиссёр"], "Назар": ["Назар Наджми — башкирский поэт (литературное имя)"], "Ариадна": ["Ариадна Эфрон — переводчица и художница"], "Владислава": ["Владислава Уразова — гимнастка, олимпийская чемпионка"], "Ангелина": ["Ангелина Вовк — телеведущая", "Ангелина Мельникова — гимнастка"], "Ярослав": ["Ярослав Мудрый — великий князь киевский", "Ярослав Гашек — чешский писатель"], "Даниил": ["Даниил Хармс — писатель (литературное имя)", "Даниил Гранин — писатель"], "Данил": ["Данил Круговой — футболист"], "Таисия": ["Таисия Повалий — певица"], "Диана": ["Диана Арбенина — певица и автор песен", "Диана Спенсер — принцесса Уэльская"], "Арсений": ["Арсений Тарковский — поэт и переводчик"], "Егор": ["Егор Гайдар — экономист и государственный деятель", "Егор Летов — музыкант (сценическое имя)"], "Тимур": ["Тимур — среднеазиатский правитель", "Тимур Бекмамбетов — кинорежиссёр"], "Стефания": ["Стефания Сандрелли — итальянская актриса"], "Азалия": ["Азалия Долгова — юрист и криминолог"], "Николай": ["Николай Гоголь — писатель", "Николай Вавилов — генетик"], "Ульяна": ["Ульяна Лопаткина — балерина"], "Елизавета": ["Елизавета Петровна — российская императрица", "Елизавета Глинка — врач и общественная деятельница"], "Степан": ["Степан Макаров — флотоводец и океанограф", "Степан Разин — предводитель восстания"], "Александра": ["Александра Коллонтай — дипломат", "Александра Пахмутова — композитор"], "Ксения": ["Ксения Петербургская — православная святая", "Ксения Собчак — журналистка"], "Милана": ["Милана Дадашева — спортсменка, вольная борьба"], "Алиса": ["Алиса Фрейндлих — актриса"], "Богдан": ["Богдан Хмельницкий — гетман", "Богдан Ступка — актёр"], "Арина": ["Арина Родионовна — няня А. С. Пушкина, известная по его творчеству"], "Марк": ["Марк Шагал — художник", "Марк Твен — писатель (литературный псевдоним)"], "Фёдор": ["Фёдор Достоевский — писатель", "Фёдор Шаляпин — оперный певец"], "Артём": ["Артём Дзюба — футболист", "Артём Боровик — журналист"], "Георгий": ["Георгий Жуков — военачальник", "Георгий Данелия — кинорежиссёр"], "Жасмин": ["Жасмин Тринка — итальянская актриса (Jasmine Trinca)", "Жасмин — российская певица (сценическое имя)"], "Ева": ["Ева Грин — французская актриса", "Ева Перон — аргентинская общественная и политическая деятельница"], "Амирхан": ["Амирхан Еники — татарский писатель"], "Андрей": ["Андрей Сахаров — физик и общественный деятель", "Андрей Тарковский — кинорежиссёр"], "Татьяна": ["Татьяна Лиознова — кинорежиссёр", "Татьяна Тарасова — тренер по фигурному катанию"], "Наталья": ["Наталья Гончарова — художница-авангардистка", "Наталья Бехтерева — нейрофизиолог"], "Зарина": ["Зарина Дияс — казахстанская теннисистка"], "Иван": ["Иван Тургенев — писатель", "Иван Павлов — физиолог, нобелевский лауреат", "Иван Шишкин — художник"], "Иосиф": ["Иосиф Бродский — поэт, нобелевский лауреат", "Иосиф Кобзон — певец", "Иосиф Гамель — учёный, исследователь и академик"]};
+const CARD_REFS={"Захар": [["Петровский / Суперанская: Захар", "https://lexicography.online/onomastics/з/захар"]], "Егор": [["Фасмер: Егор", "https://lexicography.online/etymology/vasmer/е/егор"], ["Петровский: Егор", "https://lexicography.online/onomastics/е/егор"]], "Георгий": [["Фасмер: Егор (народные формы)", "https://lexicography.online/etymology/vasmer/е/егор"]], "Ольга": [["Фасмер: Ольга", "https://lexicography.online/etymology/vasmer/о/ольга"]], "Александр": [["Фасмер: Искандер", "https://lexicography.online/etymology/и/искандер"], ["Encyclopaedia Iranica: Eskandar-nāma", "https://www.iranicaonline.org/articles/eskandar-nama/"]], "Дарья": [["Schmitt: Darius i. The Name (мужская основа)", "https://www.iranicaonline.org/articles/darius-i/"], ["Петровский / Суперанская: Дарья", "https://lexicography.online/onomastics/д/дарья"]], "Ульяна": [["Петровский / Суперанская: Ульяна", "https://lexicography.online/onomastics/у/ульяна"]], "Назар": [["Петровский / Суперанская: Назар", "https://lexicography.online/onomastics/н/назар"]], "Зарина": [["Schmitt: Zarinaia (древнее имя, не доказательство современного)", "https://www.iranicaonline.org/articles/zarinaia/"]], "Иван": [["Фасмер: Иван", "https://lexicography.online/etymology/vasmer/и/иван"], ["Копенгагенский университет: Johannes", "https://names.ku.dk/selectednames/johannes"], ["Behind the Name: John (справочные формы)", "https://www.behindthename.com/name/john"]], "Иосиф": [["Петровский и Суперанская: Иосиф", "https://www.lexicography.online/и/Иосиф"], ["Behind the Name: Joseph (значение и справочные формы)", "https://www.behindthename.com/name/joseph"], ["Behind the Name: дерево родственных форм", "https://www.behindthename.com/name/joseph/tree"]]};
+const BIO_REFS={"Азалия": "https://www.law.msu.ru/news/ushla_iz_zhizni_azaliya_ivanovna_dolgova_2020-04-24-4464", "Данил": "https://www.rfs.ru/team/25/players/krugovoy-danil", "Амирхан": "https://libmap.bashnl.ru/index.php/literaturnye-psevdonimy?catid=193&id=227%3Aeniki-amirkhan-nigmetzyanovich&view=article", "Владислава": "https://infosport.ru/person/12651", "Жасмин": "https://www.jasmin.ru/biographi"};
 
 const PAIRS = [
  ['Егор','Георгий',1,'Егор и Юрий — народные русские формы греческого Георгия.'],
@@ -397,11 +411,11 @@ const PAIRS = [
  ['Тимур','Тамерлан',1,'Тамерлан — искажённое персидское Тимур-ленг, «Тимур Хромой».'],
  ['Владислав','László',1,'Венгерское László пришло от славян и восходит к Владиславу.'],
  ['Степан','István',1,'Венгерское István — форма греческого Стефанос.'],
- ['Алиса','Аделаида',1,'Старофранцузское Aaliz сократило Аделаиду до Алисы.'],
+ ['Алиса','Аделаида',1,'Алиса и Аделаида восходят к германскому Adalheidis через разные исторические формы.'],
  ['Дарья','Дарий',1,'Дарья — женская форма имени персидского царя Дария.'],
  ['Ульяна','Юлия',1,'Ульяна — народная форма Юлиании; оба имени — от римского рода Юлиев.'],
  ['Захар','Закария',1,'Оба восходят к древнееврейскому Зехарья «Яхве вспомнил».'],
- ['Ева','Хава',1,'Хава — арабская и тюркская форма имени Евы, она ближе к оригиналу.'],
+ ['Ева','Хава',1,'Хава и Ева восходят к общей библейской именной традиции; арабская форма — Хавва.'],
  ['Мария','Марьям',1,'Марьям — арабская форма, сохранившая древнее окончание на «м».'],
  ['Елизавета','Isabel',1,'Испанское Isabel сложилось из имени Elisabeth.'],
  ['Ангелина','Анжела',1,'Оба имени — от греческого ангелос «вестник».'],
@@ -422,10 +436,10 @@ const PAIRS = [
  ['Диана','Дина',0,'Диана — римская богиня, Дина — библейское имя (др.-евр. «суд»).'],
  ['Марк','Мария',0,'Марк — римское имя, Мария — от древнееврейского Мирьям.'],
  ['Милана','Милан',0,'Город Милан — от латинского Mediolanum, а Милана — от славянского «милый».'],
- ['Зарина','заря',0,'Зарина — от персидского зар «золото», а «заря» — исконно славянское слово.'],
+ ['Захар','заря',0,'Захар восходит к древнееврейскому имени, заря — славянское слово.'],
  ['Виктория','Ника',0,'Смысл один — «победа», но корни разные: латинский и греческий.'],
  ['Богдан','Феодот',0,'Оба значат «Богом данный», но это перевод смысла, а не общий корень.'],
- ['Ева','Эвелина',0,'Эвелина — от старофранцузского Aveline германского происхождения, с Евой не связана.'],
+ ['Ева','Евгения',0,'Ева восходит к древнееврейскому имени, Евгения — к греческому имени со значением благородного происхождения.'],
  ['Тимур','Тимофей',0,'Тимур — тюркское «железо», Тимофей — греческое «почитающий Бога».']
 ];
 
@@ -441,7 +455,7 @@ const pick=a=>a[Math.random()*a.length|0];
 const plural=(n,f)=>{const m=n%10,h=n%100;return f[(m===1&&h!==11)?0:(m>=2&&m<=4&&(h<10||h>=20))?1:2]};
 const lname=l=>(LANGS[l]||[l])[0];
 const fam=l=>(LANGS[l]||['','lat'])[1];
-const COL={lat:'#9ED6B4',sla:'#F2C46B',grk:'#A6CBFA',sem:'#F4987F',cal:'#CDB5F2'};
+const COL={lat:'#9ED6B4',sla:'#F2C46B',grk:'#A6CBFA',sem:'#F4987F',cal:'#CDB5F2',ger:'#B6D59A',ira:'#E6B0D0',arm:'#C8B3EA',cel:'#A9D7D0',bal:'#E9C0A2',trk:'#E9A66B',ura:'#B5C9E8',kar:'#D5C0A1',mix:'#E7CB90',unk:'#C8CBC4'};
 
 /* ---------- индексы ---------- */
 const INDEX=[],BYLANG={};const ALL_LANGS=new Set();
@@ -458,11 +472,12 @@ D.forEach((e,i)=>{
   });
   e.fam=fam(e.t.l);e.nl=new Set(e.lv.map(x=>x.l)).size;
 });
-function search(q){const k=norm(q);if(!k)return[];const a=[],b=[],seen=new Set(),out=[];
+function search(q,limit=7){const k=norm(q);if(!k)return[];const a=[],b=[],seen=new Set(),out=[];
   for(const it of INDEX){if(it.k.startsWith(k))a.push(it);else if(it.k.includes(k))b.push(it)}
   a.sort((x,y)=>(y.main?1:0)-(x.main?1:0)||x.k.length-y.k.length);
-  for(const it of[...a,...b]){if(seen.has(it.e.id))continue;seen.add(it.e.id);out.push(it);if(out.length>=7)break}return out}
-const exact=q=>{const k=norm(q);const it=INDEX.find(i=>i.k===k);return it?it.e:null};
+  for(const it of[...a,...b]){if(seen.has(it.e.id))continue;seen.add(it.e.id);out.push(it);if(out.length>=limit)break}return out}
+const EXACT=new Map();for(const i of INDEX)if(!EXACT.has(i.k)||(!EXACT.get(i.k).main&&i.main))EXACT.set(i.k,i);
+const exact=q=>EXACT.get(norm(q))?.e||null;
 
 /* ---------- голос ---------- */
 const canSpeak='speechSynthesis' in window;
@@ -470,7 +485,9 @@ function speak(t,l){const c=(LANGS[l]||[])[2];if(!canSpeak||!c)return;try{const 
 
 /* ---------- ширина подписей ---------- */
 const mctx=document.createElement('canvas').getContext('2d');
-function tw(t,font){mctx.font=font;return mctx.measureText(t).width}
+const textWidths=new Map();
+function tw(t,font){const key=font+'\u0000'+t;if(textWidths.has(key))return textWidths.get(key);mctx.font=font;const w=mctx.measureText(t).width;if(textWidths.size>=4096)textWidths.clear();textWidths.set(key,w);return w}
+if(document.fonts)document.fonts.addEventListener('loadingdone',()=>textWidths.clear());
 const compact=()=>matchMedia('(max-width:640px)').matches;
 const Z=()=>compact()?{bn:30,bl:18,h:70,bs:1.45,pf:34,pl:18,ph:84}:{bn:22,bl:13.5,h:54,bs:1,pf:26,pl:13,ph:64};
 const badgeW0=(n,l)=>Math.max(tw(n,"800 22px 'Alegreya Sans'"),tw(l,"500 13.5px 'Alegreya Sans'"))+34;
@@ -478,14 +495,15 @@ const badgeW=(n,l)=>{const z=Z();return Math.max(tw(n,`800 ${z.bn}px 'Alegreya S
 
 /* ---------- раскладка дерева ---------- */
 const KEEP=['ru','en','fr','es','it','de','pl','uk','el','ka','hy','ar','tr','fa','he','tt','ga','hu','cs','sr','nl','sv','pt','az','ro','bg','be','fi','kk','uz','non','sk','hr','bs','cy','gd','da','no','is'];
-function layout(e){
+function layout(e,page=0){
   // копия дерева без «параллелей» и «слов»
   const copy=(n,d,p)=>{const o={l:n.l,f:n.f,nat:n.nat,leaf:!!n.leaf,v:n.v||[],d,p,k:[]};
     if(!n.leaf)o.k=n.k.filter(c=>c.l!=='par'&&c.l!=='wrd').map(c=>copy(c,d+1,o));return o};
   const root=copy(e.t,0,null);
   let L=[];const coll=n=>{if(n.leaf)L.push(n);n.k.forEach(coll)};coll(root);
   const MAX=compact()?10:16;
-  if(L.length>MAX){const pr=x=>{const i=KEEP.indexOf(x.l);return i<0?99:i};const keep=new Set([...L].sort((a,b)=>pr(a)-pr(b)).slice(0,MAX));L.forEach(x=>{if(!keep.has(x))x.cut=true})}
+  const total=L.length,pages=Math.ceil(total/MAX);page=Math.max(0,Math.min(pages-1,page));
+  if(L.length>MAX){const pr=x=>{const i=KEEP.indexOf(x.l);return i<0?99:i};const keep=new Set([...L].sort((a,b)=>pr(a)-pr(b)).slice(page*MAX,(page+1)*MAX));L.forEach(x=>{if(!keep.has(x))x.cut=true})}
   const prune=n=>{n.k=n.k.filter(c=>!c.cut);n.k.forEach(prune);n.k=n.k.filter(c=>c.leaf||c.k.length)};prune(root);
   L=[];coll(root);
   const C=compact(),CX=600,CY=C?420:395,RX=C?300:530,RY=C?385:335,n=L.length,xmin=C?252:0,xmax=C?948:1200;
@@ -496,7 +514,7 @@ function layout(e){
   const RD=[0,.3,.5,.64,.72];
   const place=n=>{if(!n.leaf&&n.d>0){const r=RD[Math.min(n.d,4)];n.x=CX+RX*r*Math.cos(n.a);n.y=CY+RY*r*Math.sin(n.a)}n.k.forEach(place)};
   root.x=600;root.y=575;place(root);
-  return{root,L};
+  return{root,L,total,pages,page};
 }
 
 /* ---------- рисование ---------- */
@@ -508,7 +526,7 @@ function taper(P,Q,C,w0,w1){const N=18,A=[],B=[];
 const GREENS=['#14532F','#1C6B3A','#248A47','#2FA352','#45BA60','#6CD077','#9BE38A'];
 const LIGHT=['#9BE38A','#C4F2A0','#B6EC7E'],SHADE=['#0B3A20','#0F4528'];
 // пышная листва: тень, масса, блики
-function foliage(rr,cx,cy,r,n,sp,op,anim){let s='';const c=(x,y,rad,fill,o)=>`<circle class="${anim?'gw':''}" style="${anim?anim(x,y):''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" fill="${fill}" opacity="${o.toFixed(2)}"/>`;
+function foliage(rr,cx,cy,r,n,sp,op,anim){let s='';const c=(x,y,rad,fill,o)=>{if(anim)anim(x,y);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" fill="${fill}" opacity="${o.toFixed(2)}"/>`};
   for(let i=0;i<Math.ceil(n/3);i++){const a=rr(0,6.28),d=rr(0,sp),x=cx+Math.cos(a)*d+r*.18,y=cy+Math.sin(a)*d*.8+r*.22;s+=c(x,y,rr(r*.6,r),SHADE[i%2],op*.9)}
   for(let i=0;i<n;i++){const a=rr(0,6.28),d=rr(0,sp),x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*.8;s+=c(x,y,rr(r*.5,r),GREENS[1+Math.floor(rr(0,6))],Math.min(1,op*rr(.75,1.15)))}
   for(let i=0;i<Math.ceil(n/3);i++){const a=rr(0,6.28),d=rr(0,sp*.8),x=cx+Math.cos(a)*d-r*.25,y=cy+Math.sin(a)*d*.8-r*.3;s+=c(x,y,rr(r*.2,r*.45),LIGHT[i%3],op*.45)}
@@ -521,7 +539,7 @@ function badgeSVG(x,miss){const z=Z(),w=x.w,h=z.h,c=COL[fam(x.l)]||COL.lat;
   `<rect class="ring" x="${-w/2-5}" y="${-h/2-5}" width="${w+10}" height="${h+10}" rx="19" fill="none" stroke="none"/>`+
   `<text class="bn pop" y="${(-h*.02).toFixed(0)}">${esc(x.f)}</text><text class="bl pop" y="${(h*.35).toFixed(0)}">${esc(lname(x.l))}${miss?' · ✗':''}</text>`}
 function drawTree(e,opt={}){
-  const {root,L}=layout(e),R=rng(e.n),rr=(a,b)=>a+R()*(b-a),svg=$('#tree'),C0y=compact()?330:300;
+  const {root,L,total,pages,page}=layout(e,opt.page||0),R=rng(e.n),rr=(a,b)=>a+R()*(b-a),svg=$('#tree'),C0y=compact()?330:300;
   const mode=opt.mode||'full',open=opt.open||new Set(),miss=opt.miss||new Set();
   let back='',br='',fr='',lab='',lf='';
   const dl=(d)=>`animation-delay:${d}ms`;
@@ -570,11 +588,18 @@ function drawTree(e,opt={}){
    <radialGradient id="soil"><stop offset="0" stop-color="#3C2D1E"/><stop offset="1" stop-color="#3C2D1E" stop-opacity="0"/></radialGradient>
    <linearGradient id="bark" x1="0" x2="1"><stop offset="0" stop-color="#4A321F"/><stop offset=".45" stop-color="#7A5A3A"/><stop offset=".6" stop-color="#8C6844"/><stop offset="1" stop-color="#3E2A1A"/></linearGradient>
    <radialGradient id="bud" cx=".35" cy=".35"><stop offset="0" stop-color="#C9EBB0"/><stop offset=".6" stop-color="#5AA866"/><stop offset="1" stop-color="#2A6342"/></radialGradient>
-   <filter id="sh" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".45"/></filter></defs>`+back+br+fr+lab+lf+ff;
+   <filter id="sh" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".45"/></filter></defs>`+`<g class="decor-back">${back}</g>`+br+`<g class="decor-front">${fr.replace(/class="gw" style="[^"]*"/g,'')}</g>`+lab+lf+ff;
   svg.setAttribute('aria-label','Родословное дерево имени '+e.n);svg.setAttribute('viewBox',compact()?'250 0 700 860':'0 0 1200 860');svg.classList.toggle('compact',compact());
   svg.querySelectorAll('.lf').forEach(g=>g.addEventListener('click',()=>{if(!g.classList.contains('open'))return;const x=L[+g.dataset.i];speak(x.f,x.l)}));
   const fams=[...new Set(L.map(x=>fam(x.l)))];
   $('#legend').innerHTML=fams.map(f=>`<span><i class="dot" style="background:${COL[f]}"></i>${FAM[f]}</span>`).join('')+(canSpeak?'<span>· нажмите на распустившийся лист, чтобы услышать имя</span>':'');
+  if(e.extra&&pages>1&&mode==='full'){
+    const note=document.createElement('span');note.textContent=`Ветви ${page+1} из ${pages} · показано ${L.length} из ${total} языков`;$('#legend').appendChild(note);
+    const controls=document.createElement('div');controls.className='tools';controls.style.width='100%';
+    const prev=document.createElement('button');prev.type='button';prev.textContent='← Предыдущие ветви';prev.disabled=page===0;prev.onclick=()=>drawTree(e,{...opt,page:page-1});
+    const next=document.createElement('button');next.type='button';next.textContent='Следующие ветви →';next.disabled=page===pages-1;next.onclick=()=>drawTree(e,{...opt,page:page+1});
+    controls.append(prev,next);$('#legend').appendChild(controls);
+  }
   return{L};
 }
 function bloom(x,m){const g=$('#lf-'+x.i);if(!g)return;g.classList.add('open');if(m)g.classList.add('miss');g.classList.remove('ask');g.innerHTML=badgeSVG(x,m)}
@@ -628,6 +653,7 @@ function questions(e,L){const qs=[];const used=new Set();
 const KEY='derevo-imen-v2';
 const ST={leaves:0,aw:{},best:{},seen:[],falseOk:0};
 try{Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(err){}
+ST.seen=ST.seen.filter(n=>D.some(e=>e.n===n));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(err){}};
 let streak=0,me=null,stop=null;
 const RANKS=[[0,'Семечко'],[5,'Росток'],[15,'Саженец'],[30,'Молодое дерево'],[50,'Могучий дуб'],[80,'Древо мудрости']];
@@ -685,8 +711,8 @@ const chHead=(i,extra='')=>{const c=CH[i-1];return`<div class="chead"><span clas
 /* ---------- навигация ---------- */
 const P=$('#panel');
 const VIEWS={home:['stage','chapters'],tree:['stage'],kin:['stage'],pairs:['stage'],fall:['stage'],path:['stage'],card:['stage','cardBand'],names:['names'],awards:['awardsBand']};
-let activeView='home', treeTimer;
-function nav(v){activeView=v;clearTimeout(treeTimer);$('#sceneTools').hidden=v==='fall';if(stop){stop();stop=null}
+let activeView='home', treeTimer;const bloomTimers=new Set();
+function nav(v){activeView=v;clearTimeout(treeTimer);bloomTimers.forEach(clearTimeout);bloomTimers.clear();$('#sceneTools').hidden=v==='fall';if(stop){stop();stop=null}
   const cur=v==='card'?'names':v==='home'?'':v;
   document.querySelectorAll('.nav button').forEach(b=>{const on=b.dataset.go===cur;b.setAttribute('aria-current',on);if(on)b.parentElement.scrollLeft=b.offsetLeft-b.parentElement.offsetLeft-16});
   ['stage','chapters','cardBand','names','awardsBand'].forEach(id=>$('#'+id).hidden=!VIEWS[v].includes(id));
@@ -697,16 +723,16 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if
 $('#rank').addEventListener('click',()=>go('awards'));
 
 /* ---------- главная ---------- */
-const DEMO=D.find(e=>e.n==='Мария');
+const DEMO=D.find(e=>e.n==='Иван');
 function home(focus){nav('home');drawTree(me||DEMO);
   P.innerHTML=`<div class="eyebrow">Интерактивный атлас имён</div><h1>У каждого имени<br>есть <span style="color:var(--gold2)">свои корни.</span></h1>
   <p class="lead">Узнайте, откуда пришло ваше имя, как оно звучит в других странах и какие истории скрывают его корни. Исследуйте мир языков в пяти играх.</p>
   <form class="field" id="fHome" autocomplete="off"><input id="qHome" placeholder="Ваше имя, например Амирхан" aria-label="Ваше имя"><button class="btn">Вырастить моё дерево →</button></form><div class="row" style="margin:8px 0 16px"><button class="btn ghost" data-go="names">Открыть каталог имён</button><button class="btn ghost" id="randomName">Случайное имя</button></div>
-  <div class="chips" id="hChips"></div><p class="note" id="hNote">${D.length} ${plural(D.length,['имя','имени','имён'])} нашей группы, ${ALL_LANGS.size} ${plural(ALL_LANGS.size,['язык','языка','языков'])}, 5 глав и ${AW.length} наград.</p><div class="stats"><div><b>${D.length}</b><span>имён в атласе</span></div><div><b>${ALL_LANGS.size}</b><span>языков</span></div><div><b>${CH.length}</b><span>игровых глав</span></div></div>`;
+  <div class="chips" id="hChips"></div><p class="note" id="hNote">${D.length} ${plural(D.length,['имя','имени','имён'])} в атласе (52 в исследовательской выборке и 2 дополнительных примера), ${ALL_LANGS.size} ${plural(ALL_LANGS.size,['язык','языка','языков'])}, 5 глав и ${AW.length} наград.</p><div class="stats"><div><b>${D.length}</b><span>имён в атласе</span></div><div><b>${ALL_LANGS.size}</b><span>языков</span></div><div><b>${CH.length}</b><span>игровых глав</span></div></div>`;
   $('#randomName').onclick=()=>openCard(pick(D));
   const inp=$('#qHome');
   const choose=(e,raw)=>{if(e){me=e;startTree(e);return}const s=search(raw||inp.value);
-    $('#hNote').innerHTML=`Имени «${esc(raw||inp.value)}» нет в списке группы. ${s.length?'Может быть, '+s.slice(0,3).map(x=>`<button class="chip" data-n="${x.e.id}">${esc(x.e.n)}</button>`).join(' ')+'?':'Выберите имя ниже.'}`;
+    $('#hNote').innerHTML=`Имени «${esc(raw||inp.value)}» нет в каталоге. ${s.length?'Может быть, '+s.slice(0,3).map(x=>`<button class="chip" data-n="${x.e.id}">${esc(x.e.n)}</button>`).join(' ')+'?':'Выберите имя ниже.'}`;
     $('#hNote').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{me=D[+b.dataset.n];startTree(me)})};
   attach(inp,choose);$('#fHome').addEventListener('submit',ev=>{ev.preventDefault();choose(exact(inp.value),inp.value)});
   ['Амирхан','Илья','Виктория','Александр','Дарья','Ярослав','Зарина','Назар','Татьяна','Наталья'].forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>{me=D.find(e=>e.n===n);startTree(me)};$('#hChips').appendChild(b)});
@@ -733,7 +759,7 @@ function ask(){const {e,qs,i,res}=G,q=qs[i];document.querySelectorAll('.lf.ask')
     $('#fb').innerHTML=(ok?'<b class="y">Бутон раскрылся!</b> ':'<b class="n">Не угадали.</b> ')+`${esc(lname(q.x.l))}: <b>${esc(q.x.f)}</b>${q.x.v.length?' (ещё '+esc(q.x.v.join(', '))+')':''}.`+
       `<div class="row"><button class="btn" id="nx">${i+1<qs.length?'Следующий бутон':'Раскрыть всё дерево'}</button></div>`;
     $('#nx').onclick=()=>{G.i++;G.i<qs.length?ask():treeEnd()};$('#nx').focus()})}
-function treeEnd(){const {e,L,qs,res}=G;const asked=new Set(qs.map(q=>q.x.i));L.filter(x=>!asked.has(x.i)).forEach((x,k)=>setTimeout(()=>bloom(x),k*70));
+function treeEnd(){const {e,L,qs,res}=G;const asked=new Set(qs.map(q=>q.x.i));L.filter(x=>!asked.has(x.i)).forEach((x,k)=>{const id=setTimeout(()=>{bloomTimers.delete(id);bloom(x)},k*70);bloomTimers.add(id)});
   const s=res.filter(Boolean).length,f=s/qs.length;finish('tree',f);award('ch1');if(s===qs.length)award('ch1p');
   P.innerHTML=chHead(1,'пройдена')+`<div class="result"><div class="big">${s}<small>/${qs.length}</small></div>${starRow(f)}</div>
   <p class="lead">${s===qs.length?'Безупречно: вы узнаёте своё имя в любом наряде.':f>=.6?'Хороший результат — некоторые формы правда трудно узнать.':'Неожиданно, правда? Посмотрите, как сильно имя менялось в пути.'}</p>
@@ -749,7 +775,7 @@ function kinStart(){nav('kin');K={i:0,n:8,ok:0,q:kinRound()};kinAsk()}
 function kinAsk(){const q=K.q;kinCard(q);
   P.innerHTML=chHead(2)+`<div class="prog">${Array.from({length:K.n},(_,k)=>`<i class="${k<K.i?(K['r'+k]?'ok':'bad'):k===K.i?'cur':''}"></i>`).join('')}</div>
   <div class="meta"><span>Лист ${K.i+1} из ${K.n}</span><span>${streak>1?'Серия '+streak:'Угадано '+K.ok}</span></div>
-  <p class="q">Лист <b>${esc(q.x.f)}</b> (${esc(lname(q.x.l))}) упал с дерева. С какого?</p>
+  <p class="q">Лист <b>${esc(q.x.f)}</b> (${esc(lname(q.x.l))}) упал с дерева. На каком дереве атласа он представлен?</p>
   <div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.n)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
   P.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=q.opts[+b.dataset.k]===q.e;K['r'+K.i]=ok;if(ok){K.ok++;correct();addLeaves(1)}else wrong();
     P.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(q.opts[+o.dataset.k]===q.e)o.classList.add('right');else if(o===b)o.classList.add('wrong')});
@@ -797,22 +823,23 @@ function fallRun(e){const ar=$('#arena');ar.querySelectorAll('.fl,.idle').forEac
     b.addEventListener('pointerdown',ev=>{ev.preventDefault();if(o.dead||!alive)return;o.dead=true;
       if(o.ok){caught++;correct();addLeaves(1);b.classList.add('got')}else{lives--;wrongs++;wrong();b.classList.add('bad')}
       hud();setTimeout(()=>b.remove(),520);if(lives<=0)end()});L.push(o)}
+  const timerBar=$('#tbar');let arenaHeight=ar.clientHeight;const arenaObserver=new ResizeObserver(()=>{arenaHeight=ar.clientHeight});arenaObserver.observe(ar);
   function loop(now){if(!alive)return;const dt=Math.min(.05,(now-last)/1000);last=now;const el=now-t0;
     if(el>=dur)return end();if(now>=next){spawn(el);next=now+900-480*el/dur}
-    const H=ar.clientHeight;for(const o of L){if(o.dead&&!o.el.isConnected)continue;if(!o.dead)o.y+=o.vy*dt;
+    const H=arenaHeight;for(const o of L){if(o.dead&&!o.el.isConnected)continue;if(!o.dead)o.y+=o.vy*dt;
       const x=o.x+Math.sin(now/650+o.ph)*o.a;o.el.style.transform=`translate(${x.toFixed(1)}px,${o.y.toFixed(1)}px) rotate(${(Math.sin(now/500+o.ph)*10).toFixed(1)}deg)`;
       if(o.y>H+10&&!o.dead){o.dead=true;o.el.remove()}}
     for(let i=L.length-1;i>=0;i--)if(!L[i].el.isConnected)L.splice(i,1);
-    $('#tbar').style.width=(100-el/dur*100).toFixed(1)+'%';raf=requestAnimationFrame(loop)}
-  function end(){if(!alive)return;alive=false;cancelAnimationFrame(raf);stop=null;L.forEach(o=>o.el.remove());
+    timerBar.style.width=(100-el/dur*100).toFixed(1)+'%';raf=requestAnimationFrame(loop)}
+  function end(){if(!alive)return;alive=false;cancelAnimationFrame(raf);arenaObserver.disconnect();stop=null;L.forEach(o=>o.el.remove());
     const f=Math.min(1,caught/20);finish('fall',f);if(caught>=20)award('fall20');if(wrongs===0&&caught>=10)award('fall0');
     const idle=document.createElement('div');idle.className='idle';idle.innerHTML=`<span>Листопад окончен</span><b>${caught}</b><em>${plural(caught,['лист пойман','листа поймано','листьев поймано'])}</em>`;ar.appendChild(idle);
     P.innerHTML=chHead(4,'окончен')+`<div class="result"><div class="big">${caught}</div>${starRow(f)}</div><p class="lead">${lives<=0?'Жизни закончились — чужие имена коварны.':'Время вышло.'} Ошибок: ${wrongs}. Для трёх звёзд нужно 20 листьев.</p>
     <div class="row"><button class="btn" data-go="path">Глава 5: Путь имени</button><button class="btn ghost" id="again">Ещё раз</button></div>`;$('#again').onclick=()=>fallRun(e)}
-  stop=()=>{alive=false;cancelAnimationFrame(raf);L.forEach(o=>o.el.remove())};$('#quit').onclick=end;raf=requestAnimationFrame(loop)}
+  stop=()=>{alive=false;cancelAnimationFrame(raf);arenaObserver.disconnect();L.forEach(o=>o.el.remove())};$('#quit').onclick=end;raf=requestAnimationFrame(loop)}
 
 /* ---------- глава 5: путь имени ---------- */
-function pathsOf(e){const out=[];const rec=(n,acc)=>{const a=[...acc,n];if(n.leaf){if(a.length>=3)out.push(a)}else n.k.forEach(c=>{if(c.l!=='par'&&c.l!=='wrd')rec(c,a)})};rec(e.t,[]);
+function pathsOf(e){const out=[];const rec=(n,acc)=>{const a=[...acc,n];if(n.leaf){if(a.length>=3 && n.l==='ru' && !['Алина','Зарина','Таисия','Азалия','Жасмин','Александр','Алиса','Дарья','Валентина','Ангелина','Назар','Стефания','Татьяна','Наталья','Ульяна','Мария'].includes(e.n))out.push(a)}else n.k.forEach(c=>{if(c.l!=='par'&&c.l!=='wrd')rec(c,a)})};rec(e.t,[]);
   const uniq=out.filter(a=>new Set(a.map(n=>norm(n.f))).size===a.length);return uniq.length?uniq:out}
 let W=null;
 function pathStart(){nav('path');const pool=D.filter(e=>pathsOf(e).length);const first=me&&pathsOf(me).length?me:null;
@@ -830,52 +857,56 @@ function pathScene(r,placed){const svg=$('#tree'),C=compact(),n=r.p.length;svg.c
       const cx=Math.min((C?945:1195)-w/2,Math.max((C?255:5)+w/2,p.x));
       s+=`<g class="pop" style="transform-origin:${cx}px ${p.y}px"><rect x="${cx-w/2}" y="${p.y-h/2}" width="${w}" height="${h}" rx="18" fill="${c}" stroke="rgba(255,255,255,.6)" filter="url(#sh)"/><text class="bn" x="${cx}" y="${p.y-h*.02}">${esc(lab)}</text><text class="bl" x="${cx}" y="${p.y+h*.35}">${i===0?'корень · ':''}${esc(lname(nd.l))}</text></g>`}
     else s+=`<circle cx="${p.x}" cy="${p.y}" r="${C?34:28}" fill="rgba(255,255,255,.04)" stroke="var(--gold)" stroke-dasharray="6 6" stroke-width="2"/><text x="${p.x}" y="${p.y+(C?12:9)}" text-anchor="middle" style="font:700 ${C?32:26}px var(--f-b);fill:var(--gold2)">${i+1}</text>`});
-  svg.innerHTML=s;$('#legend').innerHTML='Снизу — древний корень, сверху — современная форма'}
+  svg.innerHTML=s;$('#legend').innerHTML='Снизу — исходная форма, сверху — современная; схема упрощена'}
 function pathRound(){const r=W.rounds[W.i];r.placed=0;r.miss=0;pathScene(r,0);const order=shuffle(r.p.map((_,i)=>i));const last=r.p.at(-1);
   P.innerHTML=chHead(5)+`<div class="prog">${W.rounds.map((x,k)=>`<i class="${k<W.i?(x.miss?'bad':'ok'):k===W.i?'cur':''}"></i>`).join('')}</div>
   <div class="meta"><span>Путь ${W.i+1} из ${W.rounds.length}</span><span>${esc(r.e.n)}</span></div>
-  <p class="q">Как имя <b>${esc(r.e.n)}</b> дошло до формы <b>${esc(last.f)}</b> (${esc(lname(last.l))})? Нажимайте шаги от самого древнего.</p>
+  <p class="q">Как расположены исторические формы имени <b>${esc(r.e.n)}</b> до формы <b>${esc(last.f)}</b> (${esc(lname(last.l))})? Нажимайте шаги от самого древнего.</p>
   <div class="steps">${order.map(i=>`<button class="step" data-i="${i}"><b>${esc(r.p[i].f)}</b><small>${esc(lname(r.p[i].l))}</small></button>`).join('')}</div><div class="fb" id="fb"></div>`;
   P.querySelectorAll('.step').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===r.placed){r.placed++;b.disabled=true;b.classList.add('done');b.querySelector('b').insertAdjacentHTML('beforebegin',`<span class="no">${r.placed}</span>`);pathScene(r,r.placed);
       if(r.placed===r.p.length){if(!r.miss){W.perfect++;correct();addLeaves(2)}else addLeaves(1);
         $('#fb').innerHTML=(r.miss?`<b class="n">Путь собран с ошибками: ${r.miss}.</b> `:'<b class="y">Путь собран без ошибок!</b> ')+`${r.p.map(n=>esc(n.f)).join(' → ')}`+`<div class="row"><button class="btn" id="nx">${W.i+1<W.rounds.length?'Следующий путь':'Итог главы'}</button></div>`;
         $('#nx').onclick=()=>{W.i++;W.i<W.rounds.length?pathRound():pathEnd()};$('#nx').focus()}}
-    else{r.miss++;wrong();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#fb').innerHTML='<b class="n">Не этот шаг.</b> Какой язык древнее?'}})}
+    else{r.miss++;wrong();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#fb').innerHTML='<b class="n">Не этот шаг.</b> Какой этап предшествует следующему в этой схеме?'}})}
 function pathEnd(){const f=W.perfect/W.rounds.length;finish('path',f);award('path');if(W.perfect===W.rounds.length)award('path6');
-  P.innerHTML=chHead(5,'пройдена')+`<div class="result"><div class="big">${W.perfect}<small>/${W.rounds.length}</small></div>${starRow(f)}</div><p class="lead">Путей без ошибок. Имена путешествуют через языки веками — и почти всегда через несколько «пересадок».</p>
+  P.innerHTML=chHead(5,'пройдена')+`<div class="result"><div class="big">${W.perfect}<small>/${W.rounds.length}</small></div>${starRow(f)}</div><p class="lead">Путей без ошибок. Имена могут распространяться через разные языки и культурные традиции. В игре показаны упрощённые схемы, а не доказанные цепочки каждого заимствования.</p>
   <div class="survey"><b>Все главы позади?</b> Помогите проекту — ответьте на 10 вопросов о своём имени.<div class="row" style="margin-top:10px"><a class="btn" href="${SURVEY}" target="_blank" rel="noopener">Пройти опрос</a><button class="btn ghost" data-go="awards">Мои награды</button></div></div>`}
 
 /* ---------- карточка имени ---------- */
 function ruPath(e){let res=null;const rec=(n,acc)=>{if(res)return;const a=[...acc,n];if(n.leaf){if(n.l==='ru')res=a}else n.k.forEach(c=>{if(c.l!=='par'&&c.l!=='wrd')rec(c,a)})};rec(e.t,[]);return res}
 function openCard(e){nav('card');drawTree(e);
   if(!ST.seen.includes(e.n)){ST.seen.push(e.n);save();if(ST.seen.length>=10)award('group10')}
-  P.innerHTML=`<p class="ch">Карточка имени</p><h2>${esc(e.n)}</h2><p class="lead" style="margin-bottom:6px">${esc(e.m)}</p><p class="note" style="margin-top:0">Открыто карточек: ${ST.seen.length} из ${D.length}</p>
+  P.innerHTML=`<p class="ch">${e.extra?'Дополнительный пример · карточка имени':'Карточка имени'}</p><h2>${esc(e.n)}</h2><p class="lead" style="margin-bottom:6px">${esc(e.m)}</p><p class="note" style="margin-top:0">Открыто карточек: ${ST.seen.length} из ${D.length}</p>
   <div class="row"><button class="btn" id="pl1">Распустить это дерево</button><button class="btn ghost" id="pl4">Листопад</button><button class="btn ghost" data-go="names">Все имена</button></div>`;
   $('#pl1').onclick=()=>{me=e;startTree(e)};$('#pl4').onclick=()=>fallStart(e);
   const rt=e.t,rp=ruPath(e),ruLeaf=rp?rp.at(-1):null;
   const byFam={};e.lv.forEach(x=>{const f=fam(x.l);(byFam[f]||(byFam[f]=[])).push(x)});
   const kin=D.filter(o=>o!==e&&o.t.l===rt.l);
-  $('#cardBand').innerHTML=`<article class="ncardx"><header><div><p class="ch">Паспорт имени</p><h2 class="nm">${esc(e.n)}</h2><p class="lead">${e.g==='m'?'Мужское':'Женское'} имя · ${esc(e.alts.join(' · '))}</p></div>
-  <div class="rootbox"><small>Корень</small><b>${esc(rt.f)}</b>${rt.nat?`<span dir="auto">${esc(rt.nat)}</span>`:''}<em>${esc(lname(rt.l))}</em></div></header>
+  $('#cardBand').innerHTML=`<article class="ncardx"><header><div><p class="ch">${e.extra?'Дополнительный пример (вне исследовательской выборки)':'Паспорт имени'}</p><h2 class="nm">${esc(e.n)}</h2><p class="lead">${e.g==='m'?'Мужское':'Женское'} имя · ${esc(e.alts.join(' · '))}</p></div>
+  <div class="rootbox"><small>Исходная форма / основа</small><b>${esc(rt.f)}</b>${rt.nat?`<span dir="auto">${esc(rt.nat)}</span>`:''}<em>${esc(lname(rt.l))}</em></div></header>
   <div class="pgrid"><dl class="facts">
    <div><dt>Значение</dt><dd>${esc(e.m)}</dd></div>
    <div><dt>Происхождение</dt><dd>${esc(lname(rt.l))[0].toUpperCase()+esc(lname(rt.l)).slice(1)} язык · ${FAM[fam(rt.l)]}</dd></div>
-   ${rp?`<div><dt>Путь в русский язык</dt><dd class="trail">${rp.map((n,i)=>`<span>${esc(n.f)}<small>${esc(lname(n.l))}</small></span>`).join('<i>→</i>')}</dd></div>`:''}
+   ${rp?`<div><dt>Упрощённая схема русской именной традиции</dt><dd class="trail">${rp.map((n,i)=>`<span>${esc(n.f)}<small>${esc(lname(n.l))}</small></span>`).join('<i>·</i>')}</dd><p class="note">Порядок отражает общую историю имени; конкретное посредство не всегда установлено.</p></div>`:''}
    ${ruLeaf?`<div><dt>Формы в русском</dt><dd>${esc([ruLeaf.f,...ruLeaf.v].join(', '))}</dd></div>`:''}
    <div><dt>Языков в базе</dt><dd>${e.nl}</dd></div></dl>
    <div><blockquote class="fq">${esc(e.f)}</blockquote>${kin.length?`<p class="ch" style="margin-top:18px">Тоже из языка «${esc(lname(rt.l))}»</p><div class="chips">${kin.map(o=>`<button class="chip" data-card="${o.id}">${esc(o.n)}</button>`).join('')}</div>`:''}</div></div>
-  <h3 class="h3">Как звучит в разных языках</h3><div class="fams">${Object.keys(byFam).map(f=>`<section><h4><i class="dot" style="background:${COL[f]}"></i>${FAM[f]}</h4>${byFam[f].map(x=>`<div class="fm"><span>${esc(lname(x.l))}</span><b>${esc([x.f,...x.v].join(', '))}</b></div>`).join('')}</section>`).join('')}</div></article>`;
+  <h3 class="h3">Известные носители имени</h3><div class="fams"><section>${PEOPLE[e.n].map(p=>`<div class="fm">${esc(p)}</div>`).join('')}${BIO_REFS[e.n]?`<p class="note"><a href="${esc(BIO_REFS[e.n])}" target="_blank" rel="noopener">Биографическая справка (один из примеров)</a></p>`:''}</section></div>
+  <h3 class="h3">Источники и степень проверки</h3><p class="note">${CARD_REFS[e.n]?'Для отдельных элементов этой карточки найдены словарные или научные подтверждения.':'Именные формы приведены как справочные соответствия; индивидуальная сверка по словарным статьям ещё не завершена.'} Приведённые источники не подтверждают автоматически все иностранные варианты и каждый переход.</p><div class="chips">${(CARD_REFS[e.n]||[]).map(([t,u])=>`<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}<a class="chip" href="https://lexicography.online/onomastics/" target="_blank" rel="noopener">Петровский и Суперанская — словари</a><a class="chip" href="https://doi.org/10.1093/acref/9780198610601.001.0001" target="_blank" rel="noopener">Oxford Dictionary of First Names</a></div>
+  <h3 class="h3">Соответствующие формы в разных языках</h3><p class="note">Справочные параллели, краткие формы и исторические варианты. Наличие в одной ветви не означает непосредственного заимствования из соседнего языка.</p><div class="fams">${Object.keys(byFam).map(f=>`<section><h4><i class="dot" style="background:${COL[f]}"></i>${FAM[f]}</h4>${byFam[f].map(x=>`<div class="fm"><span>${esc(lname(x.l))}</span><b>${esc([x.f,...x.v].join(', '))}</b></div>`).join('')}</section>`).join('')}</div></article>`;
   $('#cardBand').querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{openCard(D[+b.dataset.card]);window.scrollTo({top:0,behavior:'smooth'})})}
 
 /* ---------- все имена ---------- */
-let famF='all';
+let famF='all';const catalogSorted=D.slice().sort((a,b)=>a.n.localeCompare(b.n,'ru'));const catalogCounts={};D.forEach(e=>catalogCounts[e.fam]=(catalogCounts[e.fam]||0)+1);
 function namesView(){nav('names');renderNames()}
-function renderNames(){const q=norm($('#qAll').value),hits=q?new Set(search(q).map(x=>x.e.id)):null;const counts={};D.forEach(e=>counts[e.fam]=(counts[e.fam]||0)+1);
+function renderNames(){const q=norm($('#qAll').value),hits=q?new Set(search(q,Infinity).map(x=>x.e.id)):null;const counts=catalogCounts;
   $('#famChips').innerHTML=[['all','Все',D.length],...Object.keys(counts).map(f=>[f,FAM[f],counts[f]])].map(([k,t,c])=>`<button class="chip" data-f="${k}" aria-pressed="${famF===k}">${t} · ${c}</button>`).join('');
-  $('#famChips').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{famF=b.dataset.f;renderNames()});
-  const list=D.filter(e=>(famF==='all'||e.fam===famF)&&(!hits||hits.has(e.id))).sort((a,b)=>a.n.localeCompare(b.n,'ru'));
-  $('#cat').innerHTML=list.length?list.map(e=>`<button class="ncard${ST.seen.includes(e.n)?' seen':''}" data-card="${e.id}"><span class="nt"><i class="dot" style="background:${COL[e.fam]}"></i>${esc(lname(e.t.l))}</span><b>${esc(e.n)}</b><span class="nm2">${esc(e.m)}</span><small>${e.nl} ${plural(e.nl,['язык','языка','языков'])}</small></button>`).join(''):'<p class="note">Такого имени нет в списке.</p>';
-  $('#cat').querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{openCard(D[+b.dataset.card]);window.scrollTo({top:0,behavior:'smooth'})})}
+
+  const list=catalogSorted.filter(e=>(famF==='all'||e.fam===famF)&&(!hits||hits.has(e.id)));
+  $('#cat').innerHTML=list.length?list.map(e=>`<button class="ncard${ST.seen.includes(e.n)?' seen':''}" data-card="${e.id}"><span class="nt"><i class="dot" style="background:${COL[e.fam]}"></i>${esc(lname(e.t.l))}${e.extra?' · доп. пример':''}</span><b>${esc(e.n)}</b><span class="nm2">${esc(e.m)}</span><small>${e.nl} ${plural(e.nl,['язык','языка','языков'])}</small></button>`).join(''):'<p class="note">Такого имени нет в списке.</p>';
+}
+$('#cat').addEventListener('click',ev=>{const b=ev.target.closest('[data-card]');if(b){openCard(D[+b.dataset.card]);window.scrollTo({top:0,behavior:'smooth'})}});
+$('#famChips').addEventListener('click',ev=>{const b=ev.target.closest('[data-f]');if(b){famF=b.dataset.f;renderNames()}});
 $('#qAll').addEventListener('input',renderNames);
 
 /* ---------- награды ---------- */
@@ -893,7 +924,7 @@ $('#saveTree').onclick=()=>{const svg=$('#tree').cloneNode(true);svg.setAttribut
 /* ---------- старт ---------- */
 updRank();
 const boot=()=>{const h=(location.hash||'').slice(1);if(['kin','pairs','fall','path','names','awards'].includes(h))go(h);else home()};
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot,boot);
+Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(resolve=>setTimeout(resolve,700))]).then(boot,boot);
 
 }
 </script>
